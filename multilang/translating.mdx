@@ -1,42 +1,53 @@
 ---
 title: "Translating"
-description: "Learn how to translate entities, inventories, and plugin messages using MultiLang's translation system"
+description: "Learn how to translate entities, inventories, items, boss bars, and plugin messages using MultiLang's translation system"
 ---
 
 # Translating
 
-MultiLang makes it easy to translate entities, inventories, and plugin messages. This guide will show you how to use the translation system.
+MultiLang makes it easy to translate entities, inventories, items, boss bars, and plugin messages. This guide will show you how to use the translation system.
 
 ## Overview
 
 With MultiLang, you can translate:
 
-- Entity names (mobs, items, etc.)
-- Inventory titles and item names
-- Plugin messages
-- Any text sent to players
+| Element          | Details                                                                                                    |
+| :--------------- | :--------------------------------------------------------------------------------------------------------- |
+| Chat messages    | System and plugin messages. Signed player messages (1.19+) are only translated by [RealTime](/multilang/realtime) |
+| Inventory titles | Titles of menus and other inventories                                                                      |
+| Items            | Display names and lore of the items in any inventory                                                       |
+| Entity names     | Custom names of living entities, including armor stands, within 50 blocks. Updated every 6 seconds          |
+| Boss bars        | Titles of boss bars                                                                                        |
 
 <Info>
   Remember to install
   [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) or the
-  translations won't work. ProtocolLib is required for packet manipulation.
+  pattern won't work. ProtocolLib is required for packet manipulation.
 </Info>
 
 ## How It Works
 
-MultiLang handles all packets that the server sends to the client and translates them automatically. This means you can translate:
+MultiLang edits the packets that the server sends to the client, so every player sees the text in their own language while the original text on the server does not change.
 
-- Chat messages
-- Inventory titles
-- Entity names
-- Item names
-- And more!
+<Note>
+  Items are not translated for players in creative mode, because creative clients
+  send their items back to the server and the translated text would replace the
+  original one.
+</Note>
 
 ## Using the Translation Pattern
 
 To translate text, you need to use a special pattern: `<lang>identifier</lang>`
 
 Replace `identifier` with the identifier of your translation string (defined in `config.yml`).
+
+<Warning>
+  Identifiers used in this pattern can only contain letters and numbers.
+  `<lang>menutitle</lang>` works, `<lang>menu_title</lang>` and
+  `<lang>menu-title</lang>` don't.
+</Warning>
+
+Translations support color codes (e.g., `&a`). If the identifier does not exist, `Translation not found` is shown instead. If the string exists but is not translated in the player's language, its `default` text is shown.
 
 ### Basic Example
 
@@ -69,7 +80,7 @@ If you're using a menu plugin like [DeluxeMenus](https://www.spigotmc.org/resour
 **Menu Config:**
 
 ```yaml
-menu_title: "<lang>menu_title</lang>"
+menu_title: "<lang>menutitle</lang>"
 ```
 
 **MultiLang Config:**
@@ -77,7 +88,7 @@ menu_title: "<lang>menu_title</lang>"
 ```yaml
 strings:
   1:
-    identifier: "menu_title"
+    identifier: "menutitle"
     default: "Main Menu"
     locales:
       italiano: "Menu Principale"
@@ -133,12 +144,12 @@ The `{0}` and `{1}` are placeholders that will be replaced with actual values (e
 
 ### Custom Plugin Messages
 
-Here's an example for creating custom plugin messages:
+Keep the placeholders of the other plugin outside the `<lang>` pattern. They are replaced before MultiLang adds the translation, so they would not be replaced inside a translated string.
 
 **Plugin Message:**
 
 ```
-<lang>player_joined</lang> <lang>the_server</lang>!
+{player} <lang>playerjoined</lang>
 ```
 
 **MultiLang Config:**
@@ -146,28 +157,50 @@ Here's an example for creating custom plugin messages:
 ```yaml
 strings:
   1:
-    identifier: "player_joined"
-    default: "{player} joined"
+    identifier: "playerjoined"
+    default: "joined the server"
     locales:
-      italiano: "{player} si è unito"
-      español: "{player} se unió"
+      italiano: "si è unito al server"
+      español: "se unió al servidor"
+```
+
+### Items
+
+You can translate the name and the lore of an item, for example in a menu:
+
+**Menu Config:**
+
+```yaml
+display_name: "<lang>shopname</lang>"
+lore:
+  - "<lang>shoplore</lang>"
+```
+
+**MultiLang Config:**
+
+```yaml
+strings:
+  1:
+    identifier: "shopname"
+    default: "&aShop"
+    locales:
+      italiano: "&aNegozio"
 
   2:
-    identifier: "the_server"
-    default: "the server"
+    identifier: "shoplore"
+    default: "&7Click to open"
     locales:
-      italiano: "al server"
-      español: "al servidor"
+      italiano: "&7Clicca per aprire"
 ```
 
 ### Entity Names
 
 You can translate entity names in the game:
 
-**Entity Config:**
+**Entity Name:**
 
-```yaml
-entity_name: "<lang>zombie</lang>"
+```
+<lang>zombie</lang>
 ```
 
 **MultiLang Config:**
@@ -185,7 +218,7 @@ strings:
 
 ## Best Practices
 
-1. **Use descriptive identifiers** - Choose clear names (e.g., `welcome`, `menu_title`, `player_joined`)
+1. **Use descriptive identifiers** - Choose clear names (e.g., `welcome`, `menutitle`, `playerjoined`)
 
 2. **Break down complex messages** - Split long messages into multiple translation strings for better flexibility
 
@@ -203,21 +236,21 @@ A: Make sure:
 - ProtocolLib is installed and enabled
 - The translation identifier exists in your `config.yml`
 - The `<lang>identifier</lang>` pattern is correct
-- Players have selected a language (or autodetect is working)
+- The string has a translation for the player's language
 
 **Q: Some text isn't translating**  
 A: Check:
 
 - The text uses the `<lang>identifier</lang>` pattern
-- The identifier is defined in your strings
+- The identifier is defined in your strings and only contains letters and numbers
 - ProtocolLib is properly installed
+- For items, the player is not in creative mode
 
 **Q: Placeholders aren't working**  
 A: Make sure:
 
-- Placeholders like `{0}`, `{1}` are used correctly
+- Placeholders like `{0}`, `{1}` are outside the `<lang>` pattern
 - The plugin sending the message supports placeholders
-- MultiLang is processing the packets correctly
 
 ## Related Guides
 
@@ -229,6 +262,6 @@ A: Make sure:
 
 <Info>
   Not sure about something? Join our [Discord
-  server](https://discord.io/RocketPlugins) - we'll help you set up
+  server](https://to.lorenzo0111.me/discord) - we'll help you set up
   translations!
 </Info>

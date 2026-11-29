@@ -1,179 +1,197 @@
 ---
 title: "RealTime Translation"
-description: "Learn how to configure real-time translation using Google or Bing translation APIs"
+description: "Learn how to configure real-time translation using DeepL, LibreTranslate or Azure AI Translator"
 ---
 
 # RealTime Translation
 
-MultiLang supports real-time translation using external translation APIs. This allows you to automatically translate text that hasn't been manually translated yet.
-
-## Overview
-
-RealTime translation uses external APIs to translate text on-the-fly. This is useful for:
-
-- Translating plugin messages that haven't been manually translated
-- Providing translations for new content automatically
-- Supporting languages you haven't manually added translations for
-
-## Choosing an API
-
-You have two API options:
-
-1. **Google Translate API** - Free but may not always work reliably
-2. **Bing Microsoft Translator API** - More reliable, requires a free API key
+RealTime automatically translates chat messages to each player's language using an external translation provider.
 
 <Info>
-  We personally suggest using Bing because Google may not work reliably.
-  However, both options are available.
+  RealTime requires [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/).
 </Info>
 
-If you know another good translation API, feel free to suggest it on our [Discord server](https://discord.io/RocketPlugins).
+<Warning>
+  This feature sends messages to the translation provider you select. Refer to
+  the provider's privacy policy for more information.
+</Warning>
 
-## Creating an API Key (Bing)
+## Choosing a Provider
 
-You only need an API key if you're using Bing. Google doesn't require an API key (but may be less reliable).
+| Provider                                                                                | `id`             | API key                         | Notes                                                          |
+| :-------------------------------------------------------------------------------------- | :--------------- | :------------------------------ | :------------------------------------------------------------- |
+| [DeepL](https://www.deepl.com/pro-api)                                                   | `deepl`          | Required                        | Best quality. The free plan includes 500,000 characters/month  |
+| [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate)                       | `libretranslate` | Only if your instance needs one | Open source, can be self-hosted for free                       |
+| [Azure AI Translator](https://azure.microsoft.com/products/ai-services/ai-translator)    | `azure`          | Required                        | The free tier includes 2,000,000 characters/month              |
 
-### Step 1: Subscribe to the API
-
-Subscribe for a free API key at [RapidAPI - Microsoft Translator](https://rapidapi.com/microsoft-azure-org-microsoft-cognitive-services/api/microsoft-translator-text/pricing).
-
-### Step 2: Retrieve Your Key
-
-After subscribing, retrieve your API key at [RapidAPI Developer Dashboard](https://rapidapi.com/developer/new).
-
-### Visual Guide
-
-Here's a simple guide showing how to retrieve your API key:
-
-![API Key Guide](https://i.imgur.com/CGHcV4T.gif)
+Free plan limits are set by the providers and may change.
 
 ## Configuration
 
-Once you have your API key (if using Bing), configure it in your `config.yml`:
+RealTime is configured in the `real-time` section of `plugins/MultiLang/config.yml`:
 
 ```yaml
-realtime:
-  enabled: true
-  api: "bing" # or "google"
-  api-key: "your-api-key-here" # Only needed for Bing
+real-time:
+  enabled: false
+  provider:
+    id: "deepl"
+    api-key: ""
+    url: "http://localhost:5000"
+    region: ""
   cache: true
+  server-messages: false
+  ignore:
+    - "ignoreme"
+    - "\\/"
 ```
 
 ### Configuration Options
 
-**`enabled`** - Enable or disable real-time translation
+| Option             | Description                                                                                             |
+| :----------------- | :------------------------------------------------------------------------------------------------------ |
+| `enabled`          | Enable or disable real-time translation                                                                 |
+| `provider.id`      | The provider to use: `deepl`, `libretranslate` or `azure`                                               |
+| `provider.api-key` | The API key of the provider                                                                             |
+| `provider.url`     | The URL of your LibreTranslate instance. Only used by `libretranslate`                                  |
+| `provider.region`  | The region of your Translator resource. Only used by `azure`, leave it empty for global resources       |
+| `cache`            | Reuse translations that have already been requested                                                     |
+| `server-messages`  | Also translate messages sent by the server and by plugins. See [What is translated](#what-is-translated) |
+| `ignore`           | List of regular expressions. A message is not translated if any of them matches a part of it            |
 
-**`api`** - Choose between `"google"` or `"bing"`
+After editing the configuration, run `/multilangadmin reload`.
 
-**`api-key`** - Your API key (only required for Bing)
+<Note>
+  The default `"\\/"` entry ignores every message that contains a slash.
+</Note>
 
-**`cache`** - Enable or disable caching (highly recommended)
+## Provider Setup
 
-## Should I Use Cache?
+### DeepL
+
+1. Create an account with a [DeepL API plan](https://www.deepl.com/pro-api)
+2. Copy the API key from your account
+3. Set it in the configuration:
+
+```yaml
+real-time:
+  enabled: true
+  provider:
+    id: "deepl"
+    api-key: "your-api-key"
+```
+
+Keys ending with `:fx` automatically use the free API endpoint, all the other keys use the pro endpoint.
+
+### LibreTranslate
+
+1. Host a [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) instance, or get access to an existing one
+2. Set its base URL, without `/translate` at the end:
+
+```yaml
+real-time:
+  enabled: true
+  provider:
+    id: "libretranslate"
+    url: "http://localhost:5000"
+    api-key: "" # Only if your instance requires a key
+```
 
 <Info>
-  **Yes, absolutely!** Caching will significantly reduce delay and API usage. It
-  stores translated text so it doesn't need to be translated again.
+  Your instance must have all the languages you want to use, plus English and
+  Italian, which are used for the [connection test](#connection-test).
 </Info>
 
-**Benefits of caching:**
+### Azure AI Translator
 
-- Faster translation (instant for cached text)
-- Reduced API usage
-- Lower costs (if using paid API)
-- Better performance
+1. Create a [Translator resource](https://azure.microsoft.com/products/ai-services/ai-translator) in the Azure portal
+2. Copy one of its keys and its region
+3. Set them in the configuration:
 
-**How it works:**
+```yaml
+real-time:
+  enabled: true
+  provider:
+    id: "azure"
+    api-key: "your-api-key"
+    region: "westeurope" # Leave empty for global resources
+```
 
-- First time a text is translated: API call is made, result is cached
-- Subsequent times: Translation is retrieved from cache instantly
+## What is Translated
 
-## Database Size Management
+- **Player chat on servers with signed chat (1.19+):** every player receives the message in their own language. The sender always sees the original message.
+- **System and plugin messages:** translated only if `server-messages` is `true`. This includes chat plugins that send player messages as system messages.
+- **Player chat on older versions:** cannot be told apart from server messages, so it also requires `server-messages: true`.
 
-### My database size is too big. What should I do?
+Messages that only contain a URL are left unchanged.
 
-If your cache database becomes too large, you can clear it using:
+### Target Language
+
+The target language is the first part of the locale code set in [`languages`](/multilang/configuration#languages). For example, `it_it` becomes `it` and `pt_br` becomes `pt`, so regional variants of the same language are not distinguished.
+
+## Connection Test
+
+When RealTime is enabled, MultiLang sends a test translation to the provider on startup and on `/multilangadmin reload`. If it fails, the error is logged to the console and RealTime is disabled until the next reload or restart.
+
+## Cache
+
+Keep `cache` enabled to reduce both delays and API usage: a cached translation is reused instead of being requested again.
+
+Cached translations are saved to the database when the plugin is reloaded or the server stops, and loaded again about a minute after startup. To clear both the cached and the saved translations, run:
 
 ```
 /multilangadmin clearCache
 ```
 
-This command clears all cached translations. New translations will be cached again as they're requested.
-
-<Info>
-  Regularly clearing the cache can help manage database size, but remember that
-  cleared translations will need to be translated again (using API calls).
-</Info>
+The command only works when both RealTime and its cache are enabled.
 
 ## Performance
 
-### Will it cause lag?
+Chat translations are requested asynchronously, so they don't block the main thread. A message that is not cached is delayed until it has been translated. Each request times out after 5 seconds.
 
-No, all translation tasks are executed asynchronously. This means they don't block the main server thread.
+The connection test is the only request that runs on the main thread, so a slow provider can make a startup or a reload take up to 5 seconds longer.
 
-**However:**
+## Failed Requests and Quota Limits
 
-- There may be a slight delay before your message is sent (while translation is happening)
-- If you use cache, this delay only happens the first time a text is translated
-- Subsequent translations of the same text are instant (from cache)
+If a request fails while the server is running, for example because you reached the quota of your plan, the error is logged to the console and the original message is sent. RealTime is not disabled, so the next messages are still sent to the provider.
 
-## API Quota Limits
+[Manual translations](/multilang/translating) keep working even if the provider is unavailable.
 
-### What will happen when I reach my quota limit?
+## Upgrading from Older Versions
 
-When you reach your API quota limit:
+The Google, Bing and custom MultiLang endpoints have been removed. Existing `real-time` sections are not migrated automatically, so add the `provider` section to your config and remove the old `key` option if present:
 
-- RealTime translation will be automatically disabled
-- Manual translations will still work
-- You'll need to wait for quota reset or upgrade your API plan
+```yaml
+real-time:
+  enabled: true
+  provider:
+    id: "deepl"
+    api-key: "your-api-key"
+    url: "http://localhost:5000"
+    region: ""
+```
 
-<Info>
-  If you find an API without quota limits, please suggest it on our [Discord
-  server](https://discord.io/RocketPlugins)!
-</Info>
-
-## Best Practices
-
-1. **Use caching** - Always enable cache to improve performance and reduce API usage
-
-2. **Monitor API usage** - Keep an eye on your API usage to avoid hitting limits
-
-3. **Combine with manual translations** - Use real-time translation as a fallback, but manually translate common messages for better performance
-
-4. **Clear cache periodically** - If your database grows too large, clear the cache occasionally
-
-5. **Use Bing for reliability** - If possible, use Bing API for more reliable translations
+If the `provider` section is missing, MultiLang uses DeepL without an API key, so the [connection test](#connection-test) fails and RealTime is disabled.
 
 ## Troubleshooting
 
 **Q: Translations aren't working**  
 A: Make sure:
 
-- RealTime is enabled in config
-- API is set correctly ("google" or "bing")
-- If using Bing, API key is correct
-- You haven't exceeded your API quota
+- ProtocolLib is installed
+- `real-time.enabled` is `true`
+- `real-time.provider.id` is `deepl`, `libretranslate` or `azure`
+- The console does not contain any `translation failed` error
+- The message does not match an `ignore` expression
+- `server-messages` is `true` if your chat plugin sends system messages, or if your server is older than 1.19
 
-**Q: Translations are slow**  
-A: Enable caching! The first translation may be slow, but cached translations are instant.
+**Q: `no api key set in real-time.provider.api-key`**  
+A: DeepL and Azure require an API key.
 
-**Q: Database is too large**  
-A: Use `/multilangadmin clearCache` to clear the cache database.
+**Q: LibreTranslate reports an invalid url**  
+A: Check `real-time.provider.url`. It must be a complete URL, including `http://` or `https://`.
 
-**Q: API quota exceeded**  
-A: Wait for quota reset, upgrade your API plan, or switch to manual translations.
-
-## Example Configuration
-
-Here's a complete example configuration:
-
-```yaml
-realtime:
-  enabled: true
-  api: "bing"
-  api-key: "your-bing-api-key-here"
-  cache: true
-```
+**Q: I want to see what is sent to the provider**  
+A: Set `debug.default` to `true` in `config.yml`, then reload the plugin. Requests and responses will be printed to the console.
 
 ## Related Guides
 
@@ -183,6 +201,6 @@ realtime:
 ## Need Help?
 
 <Info>
-  Still need help? Join our [Discord server](https://discord.io/RocketPlugins)
+  Still need help? Join our [Discord server](https://to.lorenzo0111.me/discord)
   for support!
 </Info>

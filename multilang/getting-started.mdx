@@ -36,24 +36,72 @@ MultiLang also requires **[RocketPlaceholders](https://www.spigotmc.org/resource
 RocketPlaceholders is used by MultiLang to provide the translation placeholders. Make sure it's installed and enabled.
 </Info>
 
-### Step 3: Install MultiLang
+### Step 3: Install ProtocolLib (Optional)
+
+Install **[ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)** to use the [`<lang>` pattern](/multilang/translating) and [RealTime](/multilang/realtime). It's not required if you only use placeholders.
+
+### Step 4: Install MultiLang
 
 1. Download MultiLang from the [official release page](https://github.com/Lorenzo0111/MultiLang/releases/latest)
 2. Place the `.jar` file in your server's `plugins` folder
 3. Restart your server
 
-### Step 4: Verify Installation
+<Info>
+MultiLang downloads its libraries on the first startup, so it might take a few minutes.
+</Info>
+
+### Step 5: Verify Installation
 
 After installation, MultiLang will create configuration files in `plugins/MultiLang/`. You should see:
 - `config.yml` - Main configuration file
 - `messages.yml` - Plugin messages
-- `gui.yml` - GUI configuration (optional)
+- `gui.yml` - GUI configuration
 
 ## Quick Start
 
 Once installed, MultiLang is ready to use! Players can change their language using:
 - `/lang` - Open the language selection GUI
-- `/lang set <language>` - Set a specific language
+- `/lang <language>` or `/lang edit <language>` - Set a specific language
+
+## Commands
+
+### Player Commands
+
+The aliases of `/multilang` are `/lang`, `/mlang` and `/changelang`.
+
+| Command                      | Description                         |
+| :--------------------------- | :---------------------------------- |
+| `/multilang`                 | Open the language selection GUI     |
+| `/multilang gui`             | Open the language selection GUI     |
+| `/multilang edit <language>` | Set your language                   |
+| `/multilang <language>`      | Set your language                   |
+| `/multilang get`             | View your language                  |
+| `/multilang get <player>`    | View the language of another player |
+| `/multilang help`            | View the available commands         |
+
+### Admin Commands
+
+The aliases of `/multilangadmin` are `/alang` and `/adminlang`.
+
+| Command                                   | Description                                                                                           |
+| :---------------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| `/multilangadmin reload`                  | Reload the plugin                                                                                     |
+| `/multilangadmin detect <player>`         | Force the language detection for an online player                                                     |
+| `/multilangadmin clearCache`              | Clear the [RealTime cache](/multilang/realtime#cache)                                                 |
+| `/multilangadmin debug <cache/save/debug>` | Print the players cache, save it to a file, or print debug information to the console                |
+| `/multilangadmin help`                    | View the available commands                                                                           |
+
+## Permissions
+
+| Permission                    | Default  | Description                                                                      |
+| :---------------------------- | :------- | :------------------------------------------------------------------------------- |
+| `multilang.default`           | Everyone | Includes `multilang.command` and its `get`, `gui` and `edit` children             |
+| `multilang.command`           | Everyone | Use `/multilang`                                                                 |
+| `multilang.command.get`       | Everyone | Use `/multilang get`                                                             |
+| `multilang.command.gui`       | Everyone | Use `/multilang gui`                                                             |
+| `multilang.command.edit`      | Everyone | Use `/multilang edit`                                                            |
+| `multilang.command.get.other` | OP       | View the language of another player                                              |
+| `multilang.admin`             | OP       | Use `/multilangadmin`, receive update notifications. Includes `multilang.command.get.other` |
 
 ## What's Next?
 
@@ -67,4 +115,4 @@ Now that you've installed MultiLang, check out these guides:
 
 ## Support
 
-Need help? Join our [Discord server](https://discord.io/RocketPlugins) for support!
+Need help? Join our [Discord server](https://to.lorenzo0111.me/discord) for support!

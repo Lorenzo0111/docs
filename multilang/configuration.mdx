@@ -21,7 +21,16 @@ The plugin prefix shown in all messages. All messages have this prefix at their 
 
 **Example:**
 ```yaml
-prefix: "&9MultiLang &8»&r"
+prefix: "&8[&9MultiLang&8] &r"
+```
+
+### debug
+
+Print debug information to the console.
+
+```yaml
+debug:
+  default: false
 ```
 
 ### storage
@@ -30,11 +39,11 @@ The storage type for player language preferences.
 
 **Options:**
 - `MYSQL` - Store languages in MySQL database (synchronizes across servers)
-- `FILE` - Store languages in local files
+- `FILE` - Store languages in a local SQLite database
 
 **Example:**
 ```yaml
-storage: MYSQL
+storage: "FILE"
 ```
 
 <Info>
@@ -48,11 +57,12 @@ MySQL database settings. Only required if `storage: MYSQL`.
 **Configuration:**
 ```yaml
 mysql:
-  host: "localhost"
+  ip: "localhost"
   port: 3306
-  database: "multilang"
   username: "root"
   password: "yourpassword"
+  database: "multilang"
+  ssl: false
 ```
 
 <Info>
@@ -61,7 +71,7 @@ If you choose FILE storage, you don't need to configure MySQL settings.
 
 ### default
 
-The default language for players who haven't selected a language yet.
+The language used when a player has not selected one and their client language is not in the [`languages`](#languages) list. It must be the name of a language in that list, written in lowercase.
 
 **Example:**
 ```yaml
@@ -70,11 +80,11 @@ default: "english"
 
 ### default-base
 
-Default language base64 for the GUI. See the [GUI guide](/multilang/gui) for more information.
+Base64 texture used in the GUI for the languages that don't have one. See the [GUI guide](/multilang/gui) for more information.
 
 **Example:**
 ```yaml
-default-base: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvIn19fQ=="
+default-base: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTI4OWQ1YjE3ODYyNmVhMjNkMGIwYzNkMmRmNWMwODVlODM3NTA1NmJmNjg1YjVlZDViYjQ3N2ZlODQ3MmQ5NCJ9fX0="
 ```
 
 ### languages
@@ -91,14 +101,19 @@ languages:
   deutsch: "de_de"
 ```
 
-#### How does autodetect work?
+<Warning>
+Use lowercase language names here, in [`default`](#default) and in the `locales` of your [`strings`](#strings).
+</Warning>
+
+#### How does the autodetect work?
 
 You need to put the Locale code of that language. You can view a list of Minecraft locale codes [here](https://minecraft.fandom.com/wiki/Language#Languages).
 
 **How it works:**
-- When a player joins, MultiLang checks their client language
-- If their language matches one in the `languages` list, it's automatically selected
-- Players can still manually change their language using `/lang`
+- If a player has not selected a language, MultiLang uses their client language if its code is in the `languages` list, otherwise the `default` language
+- Players can change their language using `/lang`, or detect it again with the `Current language` item of the [GUI](/multilang/gui)
+- Admins can detect the language of an online player with `/multilangadmin detect <player>`
+- To detect the language again on every join, see [`auto-detect`](#auto-detect)
 
 **Example:**
 ```yaml
@@ -110,6 +125,37 @@ languages:
   deutsch: "de_de"      # German
 ```
 
+### real-time
+
+Automatically translate chat messages using an external provider. See the [RealTime guide](/multilang/realtime) for all the options.
+
+```yaml
+real-time:
+  enabled: false
+  provider:
+    id: "deepl" # deepl, libretranslate or azure
+    api-key: "" # Required for DeepL and Azure, optional for LibreTranslate
+    url: "http://localhost:5000" # Only used by LibreTranslate
+    region: "" # Only used by Azure
+  cache: true
+  server-messages: false
+  ignore:
+    - "ignoreme"
+    - "\\/"
+```
+
+### auto-detect
+
+Detect the language of the players that already have a saved language again when they join. Disabled by default.
+
+```yaml
+auto-detect: false
+```
+
+<Warning>
+This feature is experimental and may not work with some languages. When it's enabled, a language selected manually is replaced on the next join if it's different from the client language.
+</Warning>
+
 ### strings
 
 All translated strings that can be used in placeholders.
@@ -119,7 +165,7 @@ All translated strings that can be used in placeholders.
 strings:
   1:
     identifier: "example"        # Placeholder identifier (%multilang_example%)
-    default: "Hello world"       # Default string if language not selected or not translated
+    default: "Hello world"       # Text used if there is no translation
     locales:
       italiano: "Ciao mondo"     # Italian translation
       español: "Hola mundo"       # Spanish translation
@@ -147,32 +193,56 @@ strings:
 ```
 
 **How to use:**
-- The placeholder will be `%multilang_example%` (PlaceholderAPI) or `{multilang_example}` (MVdWPlaceholderAPI)
+- The placeholder will be `%multilang_example%` (PlaceholderAPI)
+- With ProtocolLib you can also use the [`<lang>example</lang>` pattern](/multilang/translating)
 - If a player's language is translated, they see the translated text
-- If not translated or language not selected, they see the `default` text
+- If it's not translated in the player's language, they see the `default` text
+
+<Warning>
+All the languages used in `locales` must exist in the [`languages`](#languages) section. Identifiers used in the `<lang>` pattern can only contain letters and numbers.
+</Warning>
 
 ## Complete Example Configuration
 
 ```yaml
-prefix: "&9MultiLang &8»&r"
+prefix: "&8[&9MultiLang&8] &r"
 
-storage: FILE  # or MYSQL
+debug:
+  default: false
+
+storage: "FILE" # or MYSQL
 
 mysql:
-  host: "localhost"
+  ip: "localhost"
   port: 3306
-  database: "multilang"
   username: "root"
   password: ""
+  database: "multilang"
+  ssl: false
 
 default: "english"
-default-base: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvIn19fQ=="
+default-base: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTI4OWQ1YjE3ODYyNmVhMjNkMGIwYzNkMmRmNWMwODVlODM3NTA1NmJmNjg1YjVlZDViYjQ3N2ZlODQ3MmQ5NCJ9fX0="
 
 languages:
   english: "en_us"
   italiano: "it_it"
   español: "es_es"
   français: "fr_fr"
+
+real-time:
+  enabled: false
+  provider:
+    id: "deepl"
+    api-key: ""
+    url: "http://localhost:5000"
+    region: ""
+  cache: true
+  server-messages: false
+  ignore:
+    - "ignoreme"
+    - "\\/"
+
+auto-detect: false
 
 strings:
   1:
@@ -194,7 +264,7 @@ strings:
 
 ## Best Practices
 
-1. **Use descriptive identifiers** - Choose clear names for your translation strings (e.g., `welcome`, `server_name`, `player_count`)
+1. **Use descriptive identifiers** - Choose clear names for your translation strings (e.g., `welcome`, `servername`, `playercount`)
 
 2. **Always provide defaults** - Always include a `default` value for each string
 
@@ -214,5 +284,5 @@ strings:
 ## Still Confused?
 
 <Info>
-Need help configuring MultiLang? Join our [Discord server](https://discord.io/RocketPlugins) - we'll help you configure the plugin!
+Need help configuring MultiLang? Join our [Discord server](https://to.lorenzo0111.me/discord) - we'll help you configure the plugin!
 </Info>
