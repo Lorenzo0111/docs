@@ -201,6 +201,16 @@
       "github": "https://github.com/Lorenzo0111"
     }
   },
+  "redirects": [
+    {
+      "source": "/rocketjoin/bungeecord",
+      "destination": "/rocketjoin/proxy"
+    },
+    {
+      "source": "/qav",
+      "destination": "/qualityarmoryvehicles/getting-started"
+    }
+  ],
   "integrations": {
     "posthog": {
       "apiKey": "phc_BoG4SjreNrz7MTMcyGbQREyiHTMMWfkBShreNyzbnBt",
