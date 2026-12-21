@@ -123,6 +123,20 @@ The `me.zombie_striker.qg.api.QualityArmory` class provides static methods for i
 
 **Returns**: `true` if allowed, `false` otherwise. Returns `true` if no protection hooks deny it or if hooks fail.
 
+### `allowGunsInRegion(Location loc, @Nullable Entity source, @Nullable Entity target)`
+
+**Description**: Same as `allowGunsInRegion(Location)`, but also tells the protection hooks who is using the gun and who would be hit. Hooks use this for checks such as GriefPrevention claim trust (see `hooks.GriefPrevention` in the [main configuration](/qualityarmory/config/main#griefprevention)).
+
+**Parameters**:
+
+- `loc`: The `Location` to check.
+- `source`: The entity using the gun, or `null` if unknown.
+- `target`: The entity that would be hit, or `null` if unknown.
+
+**Returns**: `true` if allowed, `false` otherwise. Returns `true` if no protection hooks deny it or if hooks fail.
+
+**Note**: Available from 2.2.2.
+
 ### `sendHotbarGunAmmoCount(final Player p, final CustomBaseObject gun, ItemStack usedItem, boolean reloading)`
 
 **Description**: Sends the ammo count/status message above the player's hotbar. Uses the format defined in `config.yml`.

@@ -123,3 +123,41 @@ Below you can find a list of all the options that you can configure and their ex
 * **restoreOffHand**: `false` - If `true`, restores the off-hand item after iron sights are unaimed.
 * **hitDistance**: `5` - The maximum distance (in blocks) at which a gun can register melee hits on entities when using the gun to hit directly.
 * **enableUnloadingOnDrop**: `false` - If `true`, allows players to unload their gun's magazine by pressing their drop key (default 'Q') while holding a gun.
+
+## Protection hooks
+
+QualityArmory works with WorldGuard, Towny, Residence, GriefPrevention and Kingdoms to stop guns, grenades and explosives working where those plugins protect an area. Each hook is turned on or off under `hooks`:
+
+* **hooks.WorldGuard**: `false` - Respects WorldGuard regions.
+* **hooks.Towny**: `true` - Respects Towny towns.
+* **hooks.Residence**: `true` - Respects Residence areas.
+* **hooks.Kingdoms**: `true` - Respects Kingdoms land.
+* **hooks.GriefPrevention**: `true` - Respects GriefPrevention claims. Can also be a section with the settings below.
+
+A hook only loads if its plugin is installed. Instead of `true` or `false`, a hook can be a section. A section turns the hook on unless it contains `Enabled: false`.
+
+### GriefPrevention
+
+With `hooks.GriefPrevention: true`, weapons are blocked inside every claim for everyone, the claim owner included. To change that, replace `true` with a section. Any option you leave out keeps its default, and changes apply with `/qa reload`:
+
+```yaml
+hooks:
+  GriefPrevention:
+    Enabled: true
+    BypassTrust: Build
+    ProtectPlayers: true
+    ProtectEntities: true
+    ProtectBlocks: true
+    ProtectExplosions: true
+```
+
+* **Enabled**: `true` - Turns the hook on or off.
+* **BypassTrust**: `None` - The trust a player needs in a claim to use weapons there with no restrictions. One of `None` (nobody), `Access` (`/accesstrust`), `Container` (`/containertrust`), `Build` (`/trust`), `Manage` (`/permissiontrust`) or `Owner`. Higher trust also counts: `Access` also lets container and build trusted players through, and `Build` lets players trusted with `/trust` through. `Manage` is separate from the others, so it only lets managers through. The claim owner, and admins in `/ignoreclaims` mode, are always let through unless this is `None`.
+* **ProtectPlayers**: `true` - Stops weapons from hurting players inside claims.
+* **ProtectEntities**: `true` - Stops weapons from hurting mobs and other entities inside claims. A player riding an entity is still covered by `ProtectPlayers`.
+* **ProtectBlocks**: `true` - Stops bullets from breaking blocks inside claims.
+* **ProtectExplosions**: `true` - Stops grenades, rockets and other explosions inside claims.
+
+<Note>
+The GriefPrevention section is available from QualityArmory 2.2.2. Older versions only accept `true` or `false`.
+</Note>
