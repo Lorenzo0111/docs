@@ -53,7 +53,7 @@ Below you can find a list of all the options that you can configure and their ex
 * **enableReloadOnlyWhenSwapToOffhand**: `false` - If `true`, reloading is _only_ possible using the swap-to-offhand key ('F'), disabling other methods like right-click (if applicable).
 * **allowGunHitEntities**: `true` - If `true`, allows guns to register melee damage when hitting entities directly.
 * **preventHiddenPlayers**: `true` - If `true`, players hidden with the hidePlayer api method will not be able to be hit by bullets.
-* **bulletsPassThroughNPCs**: `false` - If `true`, bullets pass through NPCs (entities with the `NPC` metadata, such as Citizens NPCs) instead of hitting them.
+* **bulletsPassThroughNPCs**: `false` - If `true`, bullets pass through NPCs (entities with the `NPC` metadata, such as Citizens NPCs) instead of hitting them. From 2.2.2, NPCs that are not protected still take damage, and the bullet keeps going to whatever is behind them. See [Making NPCs damageable](/qualityarmory/developers/api#making-npcs-damageable).
 * **preventGunsInHoppers**: `true` - If `true`, guns cannot be moved with hoppers, this feature prevents some exploits related to item duplication.
 * **showOutOfAmmoOnTitle**: `false` - If `true`, displays a large title message on the screen when the player tries to shoot with an empty gun.
 * **showReloadingTitle**: `false` - If `true`, displays a large title message on the screen while the player is reloading.
@@ -70,7 +70,7 @@ Below you can find a list of all the options that you can configure and their ex
 * **enableCrafting**: `true` - Enables the `/qa craft` command and the crafting system for QualityArmory items.
 * **enableShop**: `true` - Enables the `/qa shop` command and the GUI shop for buying QualityArmory items.
 * **AUTO-UPDATE**: `true` - If `true`, the plugin will attempt to automatically download and install updates on server start.
-* **Swap-Reload-and-Shooting-Controls**: `false` - If `true`, swaps the default mouse button actions (e.g., makes right-click shoot and left-click aim/reload).
+* **Swap-Reload-and-Shooting-Controls**: `false` - If `true`, swaps the default mouse button actions (e.g., makes right-click shoot and left-click aim/reload). From 2.2.2, right-clicking a door, trapdoor, button or lever with a gun uses the block instead of the gun, unless the player is sneaking. Iron doors and trapdoors are not included.
 * **Order-Shop-By-Price**: `false` - If `true`, items listed in the `/qa shop` GUI will be sorted by their configured price.
 * **enable\_lore\_gun-info\_messages**: `true` - If `true`, displays weapon statistics like damage, ammo type, etc., in the item's lore text.
 * **enable\_lore\_control-help\_messages**: `true` - If `true`, displays basic control instructions (e.g., "\[LMB] Shoot") in the item's lore text.
@@ -128,17 +128,33 @@ Below you can find a list of all the options that you can configure and their ex
 
 QualityArmory works with WorldGuard, Towny, Residence, GriefPrevention and Kingdoms to stop guns, grenades and explosives working where those plugins protect an area. Each hook is turned on or off under `hooks`:
 
-* **hooks.WorldGuard**: `false` - Respects WorldGuard regions.
+* **hooks.WorldGuard**: `false` - Respects WorldGuard region flags. See [WorldGuard](#worldguard) below.
 * **hooks.Towny**: `true` - Respects Towny towns.
 * **hooks.Residence**: `true` - Respects Residence areas.
 * **hooks.Kingdoms**: `true` - Respects Kingdoms land.
 * **hooks.GriefPrevention**: `true` - Respects GriefPrevention claims. Can also be a section with the settings below.
 
-A hook only loads if its plugin is installed. Instead of `true` or `false`, a hook can be a section. A section turns the hook on unless it contains `Enabled: false`.
+A hook only loads if its plugin is installed. Instead of `true` or `false`, a hook can be a section. A section turns the hook on unless it contains `Enabled: false`. Turning a hook on or off needs a server restart.
+
+From 2.2.2, a grenade, smoke grenade, flashbang, incendiary grenade or molotov thrown where explosions are not allowed is disarmed and stays in the player's hand.
+
+### WorldGuard
+
+The hook is off by default. Set `hooks.WorldGuard` to `true` to use these region flags:
+
+* **pvp**: `deny` stops weapons from hurting players, mobs and other entities in the region.
+* **other-explosion**: `deny` stops grenades, rockets and other explosions in the region.
+* **block-break**: `deny` stops bullets from breaking blocks in the region.
+
+A flag that is not set counts as allowed.
+
+<Note>
+From QualityArmory 2.2.2, flags are resolved the same way WorldGuard does it: region priority, parent regions, region groups and the `__global__` region all apply. For example, a `pvp allow` arena with a higher priority works inside a `pvp deny` spawn. In older versions, a single region with `deny` blocked weapons whatever its priority, and `__global__` was ignored.
+</Note>
 
 ### GriefPrevention
 
-With `hooks.GriefPrevention: true`, weapons are blocked inside every claim for everyone, the claim owner included. To change that, replace `true` with a section. Any option you leave out keeps its default, and changes apply with `/qa reload`:
+With `hooks.GriefPrevention: true`, weapons are blocked inside every claim for everyone, the claim owner included. To change that, replace `true` with a section. Any option you leave out keeps its default. Changes apply with `/qa reload`, except `Enabled`, which needs a server restart:
 
 ```yaml
 hooks:

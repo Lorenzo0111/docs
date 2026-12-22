@@ -232,6 +232,24 @@ The `me.zombie_striker.qg.api.QualityArmory` class provides static methods for i
     - `entity`: The `HumanEntity` (usually a `Player`) to give the item to.
     - `item`: The `ItemStack` to give.
 
+## Making NPCs damageable
+
+When `bulletsPassThroughNPCs` is `true` in the [main configuration](/qualityarmory/config/main), bullets ignore protected NPCs. To let bullets damage one of your NPCs, mark it as not protected. The bullet damages the NPC and keeps going, so players cannot use it as cover.
+
+**Citizens NPCs**: Citizens NPCs are protected by default. Turn the protection off on the NPC:
+
+```java
+npc.setProtected(false);
+```
+
+**Other NPCs**: For entities that have the `NPC` metadata but are not Citizens NPCs, set the `QA_Protected` metadata to `false`:
+
+```java
+entity.setMetadata("QA_Protected", new FixedMetadataValue(plugin, false));
+```
+
+**Note**: Available from 2.2.2. `QA_Protected` is ignored for Citizens NPCs, only their own protection setting counts. Metadata is not saved, so set it again each time the entity is spawned or loaded.
+
 ## Item & Utility Methods
 
 - **`getCustomItemAsItemStack(String name)`**: Retrieves a `CustomBaseObject` by its internal name and returns a fresh `ItemStack` representation of it.
