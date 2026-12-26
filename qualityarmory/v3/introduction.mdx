@@ -1,0 +1,78 @@
+---
+title: "Introduction"
+description: "Install QualityArmory 3.0 and find your way around its files"
+icon: "flag"
+---
+
+<Warning>
+QualityArmory 3.0 is in development. These pages follow the `dev/v3` branch and can change before the release. For the current release, switch to **2.x** in the version menu.
+</Warning>
+
+QualityArmory (QA) adds guns, ammo, armor, grenades and other items to your server. Every item is a small YAML file, so you can change the default ones or create as many new ones as you want. A resource pack gives them their 3D models.
+
+3.0 adds attachments, skins, body armor, real ballistics, fire modes and an in-game editor. See [What's new](/qualityarmory/v3/whats-new).
+
+## Installation
+
+<Steps>
+  <Step title="Download the plugin">
+    Get the latest jar from [Modrinth](https://modrinth.com/plugin/qualityarmory), or a [dev build](https://ci.codemc.io/job/ZombieStriker/job/QualityArmory/) for 3.0.
+  </Step>
+  <Step title="Install it">
+    Put the jar in the `plugins` folder of your server. QualityArmory has no required dependencies.
+  </Step>
+  <Step title="Start the server">
+    The plugin creates its folder with the configuration and the default items. Coming from 2.x? Your files are converted automatically, see [Updating from 2.x](/qualityarmory/v3/whats-new#updating-from-2x).
+  </Step>
+  <Step title="Join and accept the resource pack">
+    Players are asked to download the resource pack when they join. Without it, guns look like the vanilla item they are based on. See [Resource pack](/qualityarmory/v3/configuration/resource-pack).
+  </Step>
+</Steps>
+
+## Optional plugins
+
+These plugins are not needed, but QualityArmory uses them when they are installed:
+
+| Plugin | What it adds |
+| --- | --- |
+| [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) | Smoother recoil |
+| [Vault](https://www.spigotmc.org/resources/vault.34315/) | Money for the shop. Needs an economy plugin such as [EssentialsX](https://www.spigotmc.org/resources/9089/) |
+| [ViaVersion](https://www.spigotmc.org/resources/viaversion.19254/) | Sends each player the resource pack made for their Minecraft version |
+| [LightAPI](https://www.spigotmc.org/resources/lightapi.4510/) | Muzzle flashes that light up the area |
+| [Parties](https://www.spigotmc.org/resources/parties-an-advanced-parties-manager.3709/) | Turns off friendly fire between party members |
+| WorldGuard, Towny, Residence, GriefPrevention, Kingdoms | Stop weapons in protected areas. See [Protection](/qualityarmory/v3/configuration/protection) |
+| [MythicMobs](https://mythiccraft.io/) | Mobs that hold and shoot guns. See [MythicMobs](/qualityarmory/v3/integrations/mythicmobs) |
+| [ItemBridge](https://www.spigotmc.org/resources/77080/) | Lets other plugins use QualityArmory items |
+| Citizens, Sentinel | NPCs that use guns |
+
+## The plugin folder
+
+| File or folder | What it contains |
+| --- | --- |
+| `config.yml` | The main settings. See [config.yml](/qualityarmory/v3/configuration/config) |
+| `menu.yml` | The layout of the shop and crafting menus. See [Menus](/qualityarmory/v3/configuration/menus) |
+| `lang/` | The messages, in `messages_<language>.yml` files |
+| `newGuns/` | One file per gun. See [Guns](/qualityarmory/v3/items/guns) |
+| `ammo/` | One file per ammo type. See [Ammo](/qualityarmory/v3/items/ammo) |
+| `armor/` | Vests, leg armor and helmets. See [Armor](/qualityarmory/v3/items/armor) |
+| `misc/` | Grenades, medkits, armor plates and other items. See [Misc items](/qualityarmory/v3/items/misc) |
+| `attachments/` | Attachments, skins, kill counters and gun variants. See [Attachments](/qualityarmory/v3/items/attachments) and [Skins](/qualityarmory/v3/items/skins) |
+
+After changing a file, run `/qa reload`, or change items in game with [`/qa editor`](/qualityarmory/v3/gameplay/editor).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="What's new in 3.0" icon="sparkles" href="/qualityarmory/v3/whats-new">
+    The new features and how to update
+  </Card>
+  <Card title="Item editor" icon="pen-ruler" href="/qualityarmory/v3/gameplay/editor">
+    Create and change items without leaving the game
+  </Card>
+  <Card title="Create a gun" icon="gun" href="/qualityarmory/v3/items/guns">
+    Every option of a gun file
+  </Card>
+  <Card title="Configuration" icon="gear" href="/qualityarmory/v3/configuration/config">
+    Tune the plugin for your server
+  </Card>
+</CardGroup>

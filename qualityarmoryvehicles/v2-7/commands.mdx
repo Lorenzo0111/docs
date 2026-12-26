@@ -1,0 +1,82 @@
+---
+title: "Commands and permissions"
+description: "Every QualityArmoryVehicles command and the permissions that control them"
+icon: "terminal"
+---
+
+The main command is `/qualityarmoryvehicles`, or `/qav`. Run it alone to see the commands you can use.
+
+## Player commands
+
+| Command | Description | Permission |
+| --- | --- | --- |
+| `/qav shop` | Opens the vehicle shop | `qualityarmoryvehicles.shop` |
+| `/qav list` | Lists the loaded vehicles | None |
+| `/qav garage` or `/garage` | Opens your [garage](/qualityarmoryvehicles/v2-7/features/garage). Needs `enable_UnlockableVehicles` | `qualityarmoryvehicles.garage` |
+| `/garage <player>` | Opens the garage of another player | `qualityarmoryvehicles.garage.other` |
+| `/qav callback [radius]` | Picks up the vehicles you own within the radius (default 6 blocks) | `qualityarmoryvehicles.callback` |
+| `/qav getresourcepack` | Sends the link of the resource pack | None |
+| `/qav getresourcepack installed` | Tells the plugin you installed the pack on your own, so menus use its graphics | None |
+| `/qav race [join\|leave\|respawn]` | Opens the [races](/qualityarmoryvehicles/v2-7/features/races), or joins and leaves one | `qualityarmoryvehicles.race` |
+| `/qav station buy <fuel\|mechanic>` | Buys a [station](/qualityarmoryvehicles/v2-7/features/stations) to place | `qualityarmoryvehicles.station.buy` |
+
+## Admin commands
+
+| Command | Description | Permission |
+| --- | --- | --- |
+| `/qav give <vehicle> [player]` | Gives a vehicle item. `repair` gives the repair item | `qualityarmoryvehicles.give` |
+| `/qav spawnVehicle <vehicle> [x y z]` | Spawns a vehicle where you are, or at a position | `qualityarmoryvehicles.spawnvehicle` |
+| `/qav removeVehicle <vehicle> [player]` | Removes every vehicle of a type, also from garages. With a player, only theirs | `qualityarmoryvehicles.removevehicle` |
+| `/qav removeNearbyVehicles [radius]` | Removes the vehicles near you | `qualityarmoryvehicles.removevehicle` |
+| `/qav removeBugged` | Removes broken vehicle parts left in the world | `qualityarmoryvehicles.removebugged` |
+| `/qav callbackAll` | Picks up every vehicle whose owner is online, and gives it back to them | `qualityarmoryvehicles.callbackAll` |
+| `/qav overrideWhitelist` | Lets you drive and ride any vehicle, until you run it again | `qualityarmoryvehicles.overrideWhitelistCommand` |
+| `/qav editor` | Edits the vehicle you look at. See [Vehicle editor](/qualityarmoryvehicles/v2-7/features/editor) | `qualityarmoryvehicles.editor` |
+| `/qav race <create\|delete\|checkpoint\|start\|undo\|preview\|vehicle> <race>` | Creates and changes [races](/qualityarmoryvehicles/v2-7/features/races#creating-a-race) | `qualityarmoryvehicles.race.admin` |
+| `/qav station <create\|remove\|list\|give>` | Places and removes [stations](/qualityarmoryvehicles/v2-7/features/stations#server-stations) | `qualityarmoryvehicles.station.admin` |
+| `/qav tracks` | Manages [train tracks](/qualityarmoryvehicles/v2-7/vehicles/trains) | `qualityarmoryvehicles.tracks.admin` |
+| `/qav reload` | Reloads the config and the vehicles | `qualityarmoryvehicles.reload` |
+| `/qav hitbox` | Shows the [hitboxes](/qualityarmoryvehicles/v2-7/vehicles/hitboxes) of nearby vehicles | `qualityarmoryvehicles.debug` |
+| `/qav debug` | Turns debug messages on or off for you | `qualityarmoryvehicles.debug` |
+| `/qav dumpVehicle` | Shows the internal state of the vehicle you ride | `qualityarmoryvehicles.debug` |
+
+## Permissions
+
+### Groups
+
+| Permission | Default | Gives |
+| --- | --- | --- |
+| `qualityarmoryvehicles.*` | OP | Everything |
+| `qualityarmoryvehicles.admin` | OP | Every admin permission, `qualityarmoryvehicles.unlimitedvehicles` and `qualityarmoryvehicles.default` |
+| `qualityarmoryvehicles.default` | Everyone | The player permissions below |
+
+### Player permissions
+
+These are in `qualityarmoryvehicles.default`, so every player has them unless you take them away.
+
+| Permission | Lets players |
+| --- | --- |
+| `qualityarmoryvehicles.use` | Drive and ride vehicles |
+| `qualityarmoryvehicles.usevehiclegui` | Open the vehicle menu |
+| `qualityarmoryvehicles.pickupvehicle` | Pick up their vehicles from the menu |
+| `qualityarmoryvehicles.shop` | Use `/qav shop` |
+| `qualityarmoryvehicles.craft` | Craft vehicles |
+| `qualityarmoryvehicles.garage` | Use their garage |
+| `qualityarmoryvehicles.callback` | Use `/qav callback` |
+| `qualityarmoryvehicles.hitch` | Hitch animals to [carriages](/qualityarmoryvehicles/v2-7/vehicles/carriages) |
+| `qualityarmoryvehicles.paint` | Paint their vehicles |
+| `qualityarmoryvehicles.plate` | Change the license plate of their vehicles |
+| `qualityarmoryvehicles.station.use` | Buy fuel and repairs at stations |
+| `qualityarmoryvehicles.station.buy` | Buy their own station |
+| `qualityarmoryvehicles.race` | Join races |
+| `qualityarmoryvehicles.vehiclelimit.1` | Own one vehicle, when the limiter is on |
+
+### Permissions for options
+
+| Permission | Used when |
+| --- | --- |
+| `qualityarmoryvehicles.vehiclelimit.<amount>` | `enable_VehicleLimiter` is on: the most vehicles a player can own |
+| `qualityarmoryvehicles.unlimitedvehicles` | `enable_VehicleLimiter` is on: no limit |
+| `qualityarmoryvehicles.candrive.<vehicle>` | `enable_RequirePermsToDriveType` or `enable_RequirePermToBuyVehicle` is on: drive or buy that vehicle |
+| `qualityarmoryvehicles.overrideWhitelist` | Always: drive and ride any vehicle, even those of others |
+| `qualityarmoryvehicles.tuning` | Always: buy [upgrades](/qualityarmoryvehicles/v2-7/features/customization#upgrades) for any vehicle. In the admin group, so only OPs by default |

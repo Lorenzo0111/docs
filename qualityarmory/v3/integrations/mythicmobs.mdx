@@ -1,0 +1,44 @@
+---
+title: "MythicMobs"
+description: "Let your MythicMobs mobs hold and shoot QualityArmory guns"
+icon: "skull"
+---
+
+QualityArmory adds two mechanics to [MythicMobs](https://mythiccraft.io/index.php?pages/official-mythicmobs-download/) 5, so your mobs can hold and shoot guns.
+
+```yaml
+Soldier:
+  Type: ZOMBIE
+  Display: '&cSoldier'
+  Health: 40
+  Skills:
+  - qaequip{item=ak47} @self ~onSpawn
+  - qashoot{sway=2} @target ~onTimer:10
+```
+
+<Info>
+Mobs don't use ammo and don't reload. The fire rate comes from the timer of the skill.
+</Info>
+
+## qaequip
+
+Gives a QualityArmory item to the mob.
+
+| Attribute | Aliases | Description | Default |
+| --- | --- | --- | --- |
+| `item` | `i`, `gun`, `g` | The name of the item | Required |
+| `slot` | `s` | `HAND`, `OFFHAND` or `HEAD` | `HAND` |
+| `dropchance` | | Chance to drop it on death, from `0.0` to `1.0` | `0` |
+
+## qashoot
+
+Shoots a gun at the target entity or location.
+
+| Attribute | Aliases | Description | Default |
+| --- | --- | --- | --- |
+| `gun` | `g`, `weapon` | The name of the gun. Leave it out to use the gun in the mob's hand | |
+| `sway` | | Multiplies the gun's sway. `1.0` is as accurate as a player standing still, `0` never misses, higher is less accurate | `1.0` |
+
+<Warning>
+Guns with custom projectiles, such as the RPG or the flamethrower, shoot normal bullets when used by mobs.
+</Warning>

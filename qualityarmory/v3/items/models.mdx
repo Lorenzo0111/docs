@@ -1,0 +1,65 @@
+---
+title: "Models"
+description: "Create a 3D model for your item and add it to the resource pack"
+icon: "cube"
+---
+
+Every item finds its model in the resource pack from its `material` and `id`. To give a new gun its own look, make a model and register it under a free `id`.
+
+## 1. Make the model
+
+Use [Blockbench](https://blockbench.net). It handles groups and display settings, which you need for first person and for the iron sights. For simple guns, MrCrayfish's Model Creator also works.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/wm-giZnkUk4"
+  title="Creating a model"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>
+
+Export the model as a `.json` file named like the gun, for example `ak47.json`. From 1.12, file names must be lowercase.
+
+### Iron sights
+
+QualityArmory shows the aimed gun with the **off-hand** display, but it appears in the right hand. To make aiming look right:
+
+- set the first person **off-hand** display of the model, and
+- set its third person display.
+
+The models of the default pack are a good reference.
+
+## 2. Add it to the resource pack
+
+Put your model in `assets/minecraft/models/item/`, then point the item at it.
+
+<Tabs>
+  <Tab title="1.14 and newer">
+    Items use `CustomModelData`. Open the model of the item's `material`, for example `assets/minecraft/models/item/crossbow.json`, and add an override:
+
+    ```json
+    {
+      "predicate": { "custom_model_data": 120 },
+      "model": "item/my_rifle"
+    }
+    ```
+
+    `120` is the `id` of the item, and `item/my_rifle` is your model without `.json`.
+  </Tab>
+  <Tab title="1.9 to 1.13">
+    Items use durability. Open `assets/minecraft/models/item/diamond_axe.json` and add an override:
+
+    ```json
+    {
+      "predicate": { "damaged": 0, "damage": 0.0172 },
+      "model": "item/my_rifle"
+    }
+    ```
+
+    The `damage` value is the `id` divided by `1561`, the durability of a diamond axe, rounded down: `id` 27 is `0.0172`. Keep the overrides sorted by `damage`.
+  </Tab>
+</Tabs>
+
+## 3. Use it
+
+Set the same `material` and `id` in the item file, send the new pack to your players (see [Resource pack](/qualityarmory/v3/configuration/resource-pack)) and run `/qa reload`.

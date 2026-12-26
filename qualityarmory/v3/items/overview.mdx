@@ -1,0 +1,87 @@
+---
+title: "How items work"
+description: "The basics shared by every QualityArmory item file"
+icon: "cubes"
+---
+
+Every QualityArmory item is a `.yml` file in the plugin folder. The folder decides what the item is:
+
+| Folder | Items | Page |
+| --- | --- | --- |
+| `newGuns/` | Guns | [Guns](/qualityarmory/v3/items/guns) |
+| `ammo/` | Ammo | [Ammo](/qualityarmory/v3/items/ammo) |
+| `armor/` | Vests, leg armor and helmets | [Armor](/qualityarmory/v3/items/armor) |
+| `misc/` | Grenades, mines, medkits, armor plates... | [Misc items](/qualityarmory/v3/items/misc) |
+| `attachments/` | Attachments, skins, kill counters and gun variants | [Attachments](/qualityarmory/v3/items/attachments), [Skins](/qualityarmory/v3/items/skins) |
+
+## Creating an item
+
+<Tabs>
+  <Tab title="In game">
+    Run [`/qa editor`](/qualityarmory/v3/gameplay/editor), right click an item to copy it, then change its settings in the menu and try it on the test range.
+  </Tab>
+  <Tab title="By file">
+    1. Copy a default file in the same folder and give it a new file name.
+    2. Change `name`, and pick a `material` and `id` that no other item uses (`/qa listItemIds` shows the used ones).
+    3. Change its options: see the page of the item type.
+    4. Run `/qa reload`, then `/qa give <name>` to try it.
+  </Tab>
+</Tabs>
+
+## Options of every item
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `version` | | The format of the file. `1` in 3.0. Leave it as it is |
+| `name` | Required | The unique name of the item, used in commands such as `/qa give`. Use lowercase letters, numbers and `_` |
+| `display-name` | The name | The name shown in game. Supports `&` colors |
+| `lore` | None | Lines shown under the name. Supports `&` colors |
+| `material` | `DIAMOND_AXE` | The vanilla item it is based on |
+| `id` | `0` | Which model of the resource pack it uses. See [Models](#models-and-ids) |
+| `variant` | `0` | Tells apart items with the same `material` and `id` |
+| `invalid` | `false` | `true` skips the file, to turn an item off without deleting it |
+| `price` | `100` | Price in the shop. `-1` hides it from the shop |
+| `allow-in-shop` | `true` | Whether it can be bought |
+| `crafting-requirements` | None | The ingredients for `/qa craft`. See [Crafting](#crafting) |
+| `crafting-return-amount` | `1` | How many items one craft gives |
+| `max-item-stack` | Depends on the type | The max stack size |
+
+## Models and ids
+
+The resource pack finds the model of an item from its `material` and `id`:
+
+- **1.14 and newer**: `id` is the `CustomModelData` of the item.
+- **1.13 and older**: `id` is the durability (damage value) of the item.
+
+Two items with the same `material` and `id` look the same, so give each model its own `id`. To add your own model, see [Models](/qualityarmory/v3/items/models).
+
+## Crafting
+
+Each line of `crafting-requirements` is `MATERIAL,DATA,AMOUNT`. `DATA` is the old data value, `0` on modern versions:
+
+```yaml
+crafting-requirements:
+  - IRON_INGOT,0,12
+  - REDSTONE,0,4
+crafting-return-amount: 1
+```
+
+## Keys renamed in 3.0
+
+Item files without a `version` are converted on startup. The values stay the same, only the keys change:
+
+| 2.x key | 3.0 key |
+| --- | --- |
+| `displayname` | `display-name` |
+| `craftingRequirements` | `crafting-requirements` |
+| `craftingReturnAmount` | `crafting-return-amount` |
+| `allowInShop` | `allow-in-shop` |
+| `maxItemStack`, `maxAmount` | `max-item-stack` |
+| `MiscType` | `misc-type` |
+| `Version_18_Support` | `version-18-support` |
+
+The keys of each item type are listed on its page.
+
+<Info>
+Default files that you edited keep your values: QualityArmory only updates the default files you never changed.
+</Info>

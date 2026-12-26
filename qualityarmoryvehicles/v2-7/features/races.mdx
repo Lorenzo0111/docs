@@ -1,0 +1,88 @@
+---
+title: "Races"
+description: "Build race tracks with checkpoints and laps, and race other players for prizes"
+icon: "flag-checkered"
+---
+
+Races have checkpoints, laps, a starting grid and a countdown. While racing, players see their lap, position, time and the distance to the next checkpoint, and the best times of every track are kept.
+
+Players need `qualityarmoryvehicles.race`, and admins `qualityarmoryvehicles.race.admin`. Races are saved in `races.yml`. Turn them off with `races.enabled: false`.
+
+## Joining a race
+
+<Steps>
+  <Step title="Get in a vehicle">
+    Drive close to the start of the race.
+  </Step>
+  <Step title="Join">
+    Run `/qav race` and pick the race, or `/qav race join <race>`. Other players are told that you're looking for opponents.
+  </Step>
+  <Step title="Wait for the start">
+    When enough players have joined, the vehicles are brought to the grid and the countdown starts.
+  </Step>
+  <Step title="Race">
+    Drive through every checkpoint. The last one is the finish line.
+  </Step>
+</Steps>
+
+| Command | Description |
+| --- | --- |
+| `/qav race` | Opens the list of races, with their records |
+| `/qav race join <race>` | Joins a race with the vehicle you drive |
+| `/qav race leave` | Leaves the race |
+| `/qav race respawn` | Brings your vehicle back to the last checkpoint, when it is stuck |
+
+A player who leaves the vehicle has a few seconds to get back in, or is out of the race. When the first player finishes, the others have `races.finishSeconds` to finish too.
+
+## Creating a race
+
+<Steps>
+  <Step title="Create it">
+    Stand where the race starts and run `/qav race create <name>`.
+  </Step>
+  <Step title="Add the starting places">
+    Park where each vehicle starts and run `/qav race start <name>`, once per place. The number of places is the most players a race can have.
+  </Step>
+  <Step title="Add the checkpoints">
+    Drive the track and run `/qav race checkpoint <name> [width]` at each checkpoint, in order. The width is between 2 and 60 blocks, 10 by default. The last checkpoint is the finish line.
+  </Step>
+  <Step title="Check it">
+    Run `/qav race preview <name>` to show the gates and the starting places for a while. `/qav race undo <name>` removes the last checkpoint.
+  </Step>
+</Steps>
+
+The race menu (`/qav race`, then click a race) lets admins change:
+
+| Setting | Description |
+| --- | --- |
+| Laps | Laps of the track |
+| Players needed | Players needed to start |
+| Entry fee | What each player pays to join. Needs Vault |
+| Prize | Money added to the entry fees, only when more than one player races |
+| Edit the track | Left click adds a checkpoint where you are, right click a starting place, shift click removes the last checkpoint. Deletes the best times |
+| Show the gates | The same as `/qav race preview` |
+| Delete the race | Click twice. Players in the race get their money back |
+
+`/qav race vehicle <race> <vehicle|any>` makes a race for only one vehicle.
+
+### Prizes and rewards
+
+The prize and the entry fees are shared by the first players, by `races.prizeShares` (60%, 30% and 10% by default). When fewer players finish, the shares are split among them.
+
+To run commands for the winner, add `winnerCommands` to the race in `races.yml`. `%player%` is the winner and `%race%` the race:
+
+```yaml races.yml
+my_race:
+  winnerCommands:
+    - "give %player% diamond 3"
+```
+
+## Settings
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `races.enabled` | `true` | Turns races on |
+| `races.lobbySeconds` | `20` | Seconds before the start once enough players joined. At least 3. Shorter when the grid is full |
+| `races.finishSeconds` | `60` | Seconds the others have to finish after the winner |
+| `races.announce` | `true` | Tells everyone when a player waits for opponents |
+| `races.prizeShares` | `[60, 30, 10]` | How the money is shared, from the first place |

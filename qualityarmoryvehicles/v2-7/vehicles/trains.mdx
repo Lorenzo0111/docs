@@ -1,0 +1,46 @@
+---
+title: "Trains and tracks"
+description: "Run trains that drive on their own between stations"
+icon: "train"
+---
+
+Trains drive on rails. Players can drive them like any vehicle, or you can make a **track**: a route of stations that trains follow on their own, like a tram or a metro line.
+
+All track commands need `qualityarmoryvehicles.tracks.admin`. Tracks are saved in `tracks.yml`.
+
+## Making a track
+
+<Steps>
+  <Step title="Build the rails">
+    Build the rails of the route, as one line.
+  </Step>
+  <Step title="Create the track">
+    Stand in the world of the rails and run `/qav tracks create <id>`.
+  </Step>
+  <Step title="Add the stations">
+    Run `/qav tracks edit <id>`, open **Stops** and click **Add stop**. Left click a rail block, then write the name of the station in the chat (or leave it empty for "Station 1", "Station 2"…) and how many seconds trains wait there, from 0 to 3600. Add the stations in the order trains visit them, and run `/qav tracks cancel` when you are done.
+  </Step>
+  <Step title="Add trains">
+    Run `/qav tracks assigntrain <id> <train> [delay]`. A preview of the train appears at the first station: click it to turn it, then run the same command again to save it. The delay is how many seconds after the track starts the train leaves, so several trains can share a track.
+  </Step>
+  <Step title="Start it">
+    Run `/qav tracks start <id>`.
+  </Step>
+</Steps>
+
+Riders see the current and next station as a title. A track that **loops** goes back to the first station after the last one. A track that doesn't loop stops at the last station. Switch it in the edit menu.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `/qav tracks` | Opens the menu with every track |
+| `/qav tracks list` | Lists the tracks |
+| `/qav tracks create <id>` | Creates a track in your world |
+| `/qav tracks edit <id>` | Opens the menu of a track: stops, trains and looping |
+| `/qav tracks assigntrain <id> <train> [delay]` | Adds a train to the track, after a preview |
+| `/qav tracks start <id>` / `stop <id>` | Starts or stops the trains of the track |
+| `/qav tracks cancel` | Leaves station selection or a train preview |
+| `/qav tracks delete <id>` | Deletes a track |
+
+In the stops and trains menus, right click an entry to remove it.

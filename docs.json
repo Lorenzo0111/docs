@@ -75,32 +75,108 @@
       {
         "product": "QualityArmory",
         "icon": "gun",
-        "pages": [
-          "qualityarmory/getting-started",
+        "versions": [
           {
-            "group": "Configuration",
-            "pages": [
-              "qualityarmory/config/main",
-              "qualityarmory/config/menu",
-              "qualityarmory/config/resourcepack"
+            "version": "2.x",
+            "default": true,
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "qualityarmory/v2/introduction",
+                  "qualityarmory/v2/commands"
+                ]
+              },
+              {
+                "group": "Configuration",
+                "pages": [
+                  "qualityarmory/v2/configuration/config",
+                  "qualityarmory/v2/configuration/protection",
+                  "qualityarmory/v2/configuration/resource-pack",
+                  "qualityarmory/v2/configuration/menus"
+                ]
+              },
+              {
+                "group": "Items",
+                "pages": [
+                  "qualityarmory/v2/items/overview",
+                  "qualityarmory/v2/items/guns",
+                  "qualityarmory/v2/items/ammo",
+                  "qualityarmory/v2/items/armor",
+                  "qualityarmory/v2/items/misc",
+                  "qualityarmory/v2/items/models"
+                ]
+              },
+              {
+                "group": "Integrations",
+                "pages": [
+                  "qualityarmory/v2/integrations/mythicmobs"
+                ]
+              },
+              {
+                "group": "Developers",
+                "pages": [
+                  "qualityarmory/v2/developers/dependency",
+                  "qualityarmory/v2/developers/api"
+                ]
+              }
             ]
           },
           {
-            "group": "Items Config",
-            "pages": [
-              "qualityarmory/items/model",
-              "qualityarmory/items/gun",
-              "qualityarmory/items/ammo",
-              "qualityarmory/items/armor",
-              "qualityarmory/items/grenade"
-            ]
-          },
-          "qualityarmory/mythicmobs",
-          {
-            "group": "Developers",
-            "pages": [
-              "qualityarmory/developers/dependency",
-              "qualityarmory/developers/api"
+            "version": "3.0",
+            "tag": "Beta",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "qualityarmory/v3/introduction",
+                  "qualityarmory/v3/whats-new",
+                  "qualityarmory/v3/commands"
+                ]
+              },
+              {
+                "group": "Configuration",
+                "pages": [
+                  "qualityarmory/v3/configuration/config",
+                  "qualityarmory/v3/configuration/protection",
+                  "qualityarmory/v3/configuration/resource-pack",
+                  "qualityarmory/v3/configuration/menus"
+                ]
+              },
+              {
+                "group": "Items",
+                "pages": [
+                  "qualityarmory/v3/items/overview",
+                  "qualityarmory/v3/items/guns",
+                  "qualityarmory/v3/items/attachments",
+                  "qualityarmory/v3/items/skins",
+                  "qualityarmory/v3/items/ammo",
+                  "qualityarmory/v3/items/armor",
+                  "qualityarmory/v3/items/misc",
+                  "qualityarmory/v3/items/models"
+                ]
+              },
+              {
+                "group": "Gameplay",
+                "pages": [
+                  "qualityarmory/v3/gameplay/ballistics",
+                  "qualityarmory/v3/gameplay/gun-handling",
+                  "qualityarmory/v3/gameplay/editor"
+                ]
+              },
+              {
+                "group": "Integrations",
+                "pages": [
+                  "qualityarmory/v3/integrations/mythicmobs"
+                ]
+              },
+              {
+                "group": "Developers",
+                "pages": [
+                  "qualityarmory/v3/developers/dependency",
+                  "qualityarmory/v3/developers/api"
+                ]
+              }
             ]
           }
         ]
@@ -108,37 +184,80 @@
       {
         "product": "QualityArmoryVehicles",
         "icon": "car",
-        "pages": [
+        "versions": [
           {
-            "group": "Installation",
-            "icon": "download",
-            "pages": [
-              "qualityarmoryvehicles/getting-started",
-              "qualityarmoryvehicles/installation/resourcepack"
-            ]
-          },
-          {
-            "group": "Customization",
-            "icon": "palette",
-            "pages": [
-              "qualityarmoryvehicles/configuration",
+            "version": "2.6",
+            "default": true,
+            "groups": [
               {
-                "group": "Creating a vehicle",
+                "group": "Getting started",
                 "pages": [
-                  "qualityarmoryvehicles/vehicles/creating-vehicle",
-                  "qualityarmoryvehicles/vehicles/model",
-                  "qualityarmoryvehicles/vehicles/hitboxes",
-                  "qualityarmoryvehicles/vehicles/attachments",
-                  "qualityarmoryvehicles/vehicles/carriages"
+                  "qualityarmoryvehicles/v2-6/introduction",
+                  "qualityarmoryvehicles/v2-6/commands",
+                  "qualityarmoryvehicles/v2-6/configuration"
+                ]
+              },
+              {
+                "group": "Vehicles",
+                "pages": [
+                  "qualityarmoryvehicles/v2-6/vehicles/creating-vehicle",
+                  "qualityarmoryvehicles/v2-6/vehicles/model",
+                  "qualityarmoryvehicles/v2-6/vehicles/hitboxes",
+                  "qualityarmoryvehicles/v2-6/vehicles/attachments",
+                  "qualityarmoryvehicles/v2-6/vehicles/carriages",
+                  "qualityarmoryvehicles/v2-6/vehicles/trains"
+                ]
+              },
+              {
+                "group": "Developers",
+                "pages": [
+                  "qualityarmoryvehicles/v2-6/developers/api"
                 ]
               }
             ]
           },
           {
-            "group": "Developers",
-            "icon": "code",
-            "pages": [
-              "qualityarmoryvehicles/developers/api"
+            "version": "2.7",
+            "tag": "Beta",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "qualityarmoryvehicles/v2-7/introduction",
+                  "qualityarmoryvehicles/v2-7/whats-new",
+                  "qualityarmoryvehicles/v2-7/commands",
+                  "qualityarmoryvehicles/v2-7/configuration"
+                ]
+              },
+              {
+                "group": "Vehicles",
+                "pages": [
+                  "qualityarmoryvehicles/v2-7/vehicles/creating-vehicle",
+                  "qualityarmoryvehicles/v2-7/vehicles/vehicle-types",
+                  "qualityarmoryvehicles/v2-7/vehicles/model",
+                  "qualityarmoryvehicles/v2-7/vehicles/hitboxes",
+                  "qualityarmoryvehicles/v2-7/vehicles/attachments",
+                  "qualityarmoryvehicles/v2-7/vehicles/carriages",
+                  "qualityarmoryvehicles/v2-7/vehicles/trains"
+                ]
+              },
+              {
+                "group": "Features",
+                "pages": [
+                  "qualityarmoryvehicles/v2-7/features/driving",
+                  "qualityarmoryvehicles/v2-7/features/garage",
+                  "qualityarmoryvehicles/v2-7/features/customization",
+                  "qualityarmoryvehicles/v2-7/features/stations",
+                  "qualityarmoryvehicles/v2-7/features/races",
+                  "qualityarmoryvehicles/v2-7/features/editor"
+                ]
+              },
+              {
+                "group": "Developers",
+                "pages": [
+                  "qualityarmoryvehicles/v2-7/developers/api"
+                ]
+              }
             ]
           }
         ]
@@ -207,8 +326,92 @@
       "destination": "/rocketjoin/proxy"
     },
     {
+      "source": "/qualityarmory/getting-started",
+      "destination": "/qualityarmory/v2/introduction"
+    },
+    {
+      "source": "/qualityarmory/config/main",
+      "destination": "/qualityarmory/v2/configuration/config"
+    },
+    {
+      "source": "/qualityarmory/config/menu",
+      "destination": "/qualityarmory/v2/configuration/menus"
+    },
+    {
+      "source": "/qualityarmory/config/resourcepack",
+      "destination": "/qualityarmory/v2/configuration/resource-pack"
+    },
+    {
+      "source": "/qualityarmory/items/model",
+      "destination": "/qualityarmory/v2/items/models"
+    },
+    {
+      "source": "/qualityarmory/items/gun",
+      "destination": "/qualityarmory/v2/items/guns"
+    },
+    {
+      "source": "/qualityarmory/items/ammo",
+      "destination": "/qualityarmory/v2/items/ammo"
+    },
+    {
+      "source": "/qualityarmory/items/armor",
+      "destination": "/qualityarmory/v2/items/armor"
+    },
+    {
+      "source": "/qualityarmory/items/grenade",
+      "destination": "/qualityarmory/v2/items/misc"
+    },
+    {
+      "source": "/qualityarmory/mythicmobs",
+      "destination": "/qualityarmory/v2/integrations/mythicmobs"
+    },
+    {
+      "source": "/qualityarmory/developers/dependency",
+      "destination": "/qualityarmory/v2/developers/dependency"
+    },
+    {
+      "source": "/qualityarmory/developers/api",
+      "destination": "/qualityarmory/v2/developers/api"
+    },
+    {
       "source": "/qav",
-      "destination": "/qualityarmoryvehicles/getting-started"
+      "destination": "/qualityarmoryvehicles/v2-6/introduction"
+    },
+    {
+      "source": "/qualityarmoryvehicles/getting-started",
+      "destination": "/qualityarmoryvehicles/v2-6/introduction"
+    },
+    {
+      "source": "/qualityarmoryvehicles/installation/resourcepack",
+      "destination": "/qualityarmoryvehicles/v2-6/introduction"
+    },
+    {
+      "source": "/qualityarmoryvehicles/configuration",
+      "destination": "/qualityarmoryvehicles/v2-6/configuration"
+    },
+    {
+      "source": "/qualityarmoryvehicles/vehicles/creating-vehicle",
+      "destination": "/qualityarmoryvehicles/v2-6/vehicles/creating-vehicle"
+    },
+    {
+      "source": "/qualityarmoryvehicles/vehicles/model",
+      "destination": "/qualityarmoryvehicles/v2-6/vehicles/model"
+    },
+    {
+      "source": "/qualityarmoryvehicles/vehicles/hitboxes",
+      "destination": "/qualityarmoryvehicles/v2-6/vehicles/hitboxes"
+    },
+    {
+      "source": "/qualityarmoryvehicles/vehicles/attachments",
+      "destination": "/qualityarmoryvehicles/v2-6/vehicles/attachments"
+    },
+    {
+      "source": "/qualityarmoryvehicles/vehicles/carriages",
+      "destination": "/qualityarmoryvehicles/v2-6/vehicles/carriages"
+    },
+    {
+      "source": "/qualityarmoryvehicles/developers/api",
+      "destination": "/qualityarmoryvehicles/v2-6/developers/api"
     }
   ],
   "integrations": {

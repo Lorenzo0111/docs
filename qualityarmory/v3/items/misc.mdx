@@ -1,0 +1,103 @@
+---
+title: "Misc items"
+description: "Grenades, mines, melee weapons, medkits, ammo bags and armor plates"
+icon: "bomb"
+---
+
+The files in the `misc` folder are every item that is not a gun, ammo or armor. `misc-type` decides what the item does. They also use the [options of every item](/qualityarmory/v3/items/overview#options-of-every-item).
+
+## Types
+
+| `misc-type` | Item |
+| --- | --- |
+| `GRENADES` | Explodes after its fuse time |
+| `STICKYGRENADE` | Sticks to what it hits, then explodes |
+| `PROXYMINES` | Explodes when someone gets close |
+| `SMOKE_GRENADES` | Makes a cloud of smoke |
+| `FLASHBANGS` | Blinds the players around it |
+| `INCENDARY_GRENADES` | Sets the area on fire |
+| `MOLOTOV` | Sets the area on fire when it lands |
+| `MELEE` | A melee weapon |
+| `MEDKIT` | Heals the player |
+| `AMMO_BAG` | Stores ammo |
+| `ARMOR_PLATE` | Repairs the plates of body armor |
+
+## Throwables
+
+Grenades, mines, smoke grenades, flashbangs, incendiary grenades and molotovs. Players pull the pin, then throw them, unless `features.enable-auto-arm-grenades` is on in `config.yml`.
+
+```yaml misc/my_grenade.yml
+version: 1
+name: my_grenade
+display-name: "&aFrag Grenade"
+material: DIAMOND_AXE
+id: 80
+misc-type: GRENADES
+damage: 20
+radius: 5
+throw-speed: 1.5
+fuse-time: 4
+price: 500
+max-item-stack: 8
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `damage` | `1` | Damage of the explosion. It drops with the distance |
+| `radius` | `0` | Radius of the explosion or of the effect, in blocks |
+| `throw-speed` | `1.5` | How fast it is thrown |
+| `fuse-time` | `5.0` | Seconds between pulling the pin and the explosion, or the start of the effect. Not used by `STICKYGRENADE` and `PROXYMINES` |
+| `use-modern-particles` | `false` | `SMOKE_GRENADES` only: thicker campfire smoke. Needs 1.14+ |
+
+Where protection plugins block explosions, a thrown grenade is disarmed and stays in the player's hand. See [Protection](/qualityarmory/v3/configuration/protection).
+
+## Melee weapons
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `damage` | `1` | Damage per hit |
+| `sound-equip` / `sound-equip-volume` | | Played when it is equipped |
+| `sound-melee-hit` / `sound-melee-hit-volume` | | Played when it hits |
+
+## Ammo bags
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `max` | `5` | How much ammo the bag holds |
+
+Ammo in bags counts when reloading.
+
+## Medkits
+
+How fast medkits heal is set in the [`medkit`](/qualityarmory/v3/configuration/config#medkit) section of `config.yml`.
+
+## Armor plates
+
+Right clicking an armor plate repairs the plates of the most damaged [body armor](/qualityarmory/v3/items/armor#plates) the player wears.
+
+```yaml misc/armorplate.yml
+version: 1
+name: armorplate
+display-name: "&fArmor Plate"
+material: CROSSBOW
+id: 104
+misc-type: ARMOR_PLATE
+max: 120
+max-item-stack: 4
+price: 400
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `max` | `5` | How much plate damage one item repairs |
+
+## Keys renamed in 3.0
+
+| 2.x key | 3.0 key |
+| --- | --- |
+| `MiscType` | `misc-type` |
+| `ThrowSpeed` | `throw-speed` |
+| `FuseTime` | `fuse-time` |
+| `useModernParticles` | `use-modern-particles` |
+| `sound_equip`, `sound_equip_volume` | `sound-equip`, `sound-equip-volume` |
+| `sound_meleehit`, `sound_meleehit_volume` | `sound-melee-hit`, `sound-melee-hit-volume` |

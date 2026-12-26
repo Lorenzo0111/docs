@@ -1,0 +1,239 @@
+---
+title: "Guns"
+description: "Every option of a gun file"
+icon: "gun"
+---
+
+Guns are the files in the `newGuns` folder. They also use the [options of every item](/qualityarmory/v3/items/overview#options-of-every-item) (`name`, `display-name`, `material`, `id`, `price`...).
+
+<Tip>
+The fastest way to make a gun is [`/qa editor`](/qualityarmory/v3/gameplay/editor): copy a default gun, change it in the menu and try it on the test range.
+</Tip>
+
+## Example
+
+```yaml newGuns/my_rifle.yml
+version: 1
+name: my_rifle
+display-name: "&6My Rifle"
+material: CROSSBOW
+id: 120
+weapon-type: RIFLE
+ammo-type: "556"
+damage: 6
+max-bullets: 30
+automatic: true
+delay-for-shoot: 0.1
+delay-for-reload: 2.5
+max-bullet-distance: 200
+recoil: 1
+enable-iron-sights: true
+zoom-level: 2
+fire-modes: [auto, burst, semi]
+burst-size: 3
+price: 3000
+crafting-requirements:
+  - IRON_INGOT,0,20
+  - REDSTONE,0,5
+```
+
+## Basics
+
+| Option | Description |
+| --- | --- |
+| `weapon-type` | The kind of gun. It picks the default sound, the [attachment slots](/qualityarmory/v3/items/attachments#slots), the [ballistics](/qualityarmory/v3/gameplay/ballistics) preset and how the weapon limiter counts it. See [Weapon types](#weapon-types) |
+| `ammo-type` | The `name` of the [ammo](/qualityarmory/v3/items/ammo) it uses |
+| `max-bullets` | Bullets in a full magazine |
+| `unlimited-ammo` | `true` to never use ammo or reload |
+| `primary-weapon` | `true` for a primary weapon, `false` for a secondary, for the [weapon limiter](/qualityarmory/v3/configuration/config#limiter) |
+| `max-item-stack` | Usually `1` |
+| `allow-crafting` | Whether it can be crafted |
+| `attachment-slots` | The [slots](/qualityarmory/v3/items/attachments#slots) attachments can use, such as `[sight, barrel]`. Leave it out for the slots of its weapon type. `[]` turns attachments off for this gun |
+
+## Firing
+
+| Option | Description |
+| --- | --- |
+| `automatic` | `true` keeps shooting while the button is held. `false` shoots once per click |
+| `delay-for-shoot` | Seconds between two shots |
+| `fire-rate` | Shots fired per firing cycle of automatic guns. Usually `1`: the speed comes from `delay-for-shoot` |
+| `bullets-per-shot` | Bullets fired at once, for shotguns. Each one deals its own damage |
+| `delay-for-reload` | Seconds a reload takes. Reloading a gun that still has bullets is faster, see `weapons.tactical-reload-multiplier` |
+| `delay-for-switch` | Seconds before it can shoot after switching to it. Leave it out to use `weapons.switch-delay-seconds` |
+| `max-bullet-distance` | How far bullets go, in blocks |
+| `firing-knockback` | Pushes the shooter back when firing |
+
+## Fire modes, recoil and heat
+
+See [Gun handling](/qualityarmory/v3/gameplay/gun-handling) for how they work.
+
+| Option | Description |
+| --- | --- |
+| `fire-modes` | The modes players can switch between: `semi`, `burst`, `auto` and `safe`. Leave it out for the mode the gun already has |
+| `burst-size` | Shots in a burst. Leave it out to use `bullets-per-shot` |
+| `recoil` | How much the camera moves per shot |
+| `recoil-pattern` | A preset (`vertical`, `rifle`, `smg` or `heavy`), or one `horizontal, vertical` line per shot |
+| `overheating.shots` | Shots in a row that overheat the gun. Leave it out or `0` to never overheat |
+| `overheating.cooldown` | Seconds to cool down completely. Default `5` |
+| `jam-multiplier` | How much more often than other guns it jams |
+
+## Ballistics
+
+The `ballistics` section sets how the bullets fly: speed, drop, falloff, penetration and ricochets. It overrides the ballistics of the ammo. See [Ballistics](/qualityarmory/v3/gameplay/ballistics).
+
+## Damage
+
+| Option | Description |
+| --- | --- |
+| `damage` | Damage per bullet |
+| `headshot-multiplier` | Damage multiplier for headshots. `1.0` means no extra damage |
+| `destructable-materials` | Blocks the bullets of this gun can break |
+| `killed-by-message` | Death message of players killed with it. Placeholders: `%player%`, `%killer%`, `%name%` |
+
+## Accuracy
+
+`sway` is the random spread of the bullets. Lower is more accurate.
+
+| Option | Description |
+| --- | --- |
+| `sway.default-value` | The spread when standing still |
+| `sway.default-multiplier` | Multiplies the spread in every situation |
+| `sway.unscoped-modifier` | Multiplies the spread when not aiming down the sights |
+| `sway.sneak-modifier` | `true` applies `weapons.sway.sneak` while sneaking |
+| `sway.move-modifier` | `true` applies `weapons.sway.walk` while walking |
+| `sway.run-modifier` | `true` applies `weapons.sway.run` while sprinting |
+
+## Aiming
+
+| Option | Description |
+| --- | --- |
+| `enable-iron-sights` | Lets players aim down the sights. When `false`, the aim button reloads instead. A scope attachment adds aiming to any gun |
+| `zoom-level` | How much aiming zooms in, as a Slowness level. `0` is no zoom |
+| `night-vision-on-scope` | Gives night vision while aiming |
+| `enable-better-model-scopes` | Uses the scope models of the resource pack while aiming |
+
+## Durability and repair
+
+Only used when `weapons.durability` is on.
+
+| Option | Description |
+| --- | --- |
+| `durability` | How many shots it lasts |
+| `repair-item` | The item that repairs it: a material or a QualityArmory item. `none` stops item repairs. Leave it out to use `weapons.repair.default-item` |
+| `repair-amount` | Durability restored by each repair item. Leave it out to use `weapons.repair.default-amount` |
+
+## Sounds
+
+| Option | Description |
+| --- | --- |
+| `weapon-sounds` | The shot sound, or a list of sounds picked at random. Leave it out for the default sound of the `weapon-type` |
+| `weapon-sounds-volume` | The volume of the shot |
+| `reloading-sound` | The reload sound |
+| `charging-sound` | The sound of the charging handler, for example a bolt being pulled |
+
+## Effects
+
+| Option | Description |
+| --- | --- |
+| `add-muzzle-smoke` | Shows smoke at the barrel when shooting |
+| `light-level-on-shoot` | With LightAPI, the light level (0-15) of the muzzle flash |
+| `slowness-on-equip` | Slowness level while holding it. `0` for none |
+| `drop-glow-color` | Glow color of the item when dropped, such as `RED`. Needs `features.enable-glow-effects` |
+| `particles.bullet-particle` | The particle of the bullet trail. `REDSTONE` can be colored |
+| `particles.bullet-particle-r` / `-g` / `-b` | The color of `REDSTONE` trails, from `0.0` to `1.0` |
+| `particles.bullet-particle-data` | Extra data of the particle, usually `0` |
+| `particles.bullet-particle-material` | The block of block particles. Default `COAL_BLOCK` |
+
+## Explosive guns
+
+Rocket launchers, grenade launchers and flamethrowers shoot a projectile instead of a bullet:
+
+| Option | Description |
+| --- | --- |
+| `custom-projectiles.projectile-type` | `RPG`, `HomingRPG`, `MiniNuke`, `ExplodingRound` or `FlameThrower` |
+| `custom-projectiles.velocity` | Speed of the projectile |
+| `custom-projectiles.explosion-radius` | Radius of the explosion |
+| `custom-projectiles.explosion-knockback` | Pushes the entities in the radius away, more the closer they are. `0` turns it off |
+
+## Handlers
+
+Handlers change how a gun shoots or reloads. Leave them out, or use `none`, for the normal behavior.
+
+| Option | Values |
+| --- | --- |
+| `charging-handler` | `BoltAction`, `Revolver`, `PumpAction`, `BreakAction`, `BurstFire`, `DelayedBurstFire`, `PushBackCharger`, `RequireAimCharger` |
+| `reloading-handler` | `SingleBulletReload`, `PumpActionReload`, `SlideReload` |
+
+## Weapon types
+
+`PISTOL`, `SMG`, `RIFLE`, `SHOTGUN`, `SNIPER`, `BIG_GUN`, `RPG`, `FLAMER`, `LAZER`, `MELEE`, `CUSTOM`. The other types (`GRENADES`, `MEDKIT`...) are used by [misc items](/qualityarmory/v3/items/misc).
+
+## Gun variants
+
+A file in the `attachments` folder with a `base-gun` (and no `slot`) is a whole new gun based on another one: it keeps every setting of its base gun and changes the ones it sets.
+
+```yaml attachments/gold_ak47.yml
+version: 1
+name: gold_ak47
+display-name: "&6Golden AK-47"
+base-gun: ak47
+material: CROSSBOW
+id: 130
+damage: 7
+price: 10000
+```
+
+## Keys renamed in 3.0
+
+<Accordion title="Show the 2.x and 3.0 keys">
+
+| 2.x key | 3.0 key |
+| --- | --- |
+| `guntype`, `weapontype` | `weapon-type` |
+| `ammotype` | `ammo-type` |
+| `maxbullets` | `max-bullets` |
+| `isAutomatic` | `automatic` |
+| `isPrimaryWeapon` | `primary-weapon` |
+| `allowCrafting` | `allow-crafting` |
+| `firerate` | `fire-rate` |
+| `delayForReload` | `delay-for-reload` |
+| `delayForShoot` | `delay-for-shoot` |
+| `delayForSwitch` | `delay-for-switch` |
+| `maxBulletDistance` | `max-bullet-distance` |
+| `unlimitedAmmo` | `unlimited-ammo` |
+| `enableIronSights` | `enable-iron-sights` |
+| `setZoomLevel` | `zoom-level` |
+| `hasNightVisionOnScope` | `night-vision-on-scope` |
+| `enableBetterModelScopes` | `enable-better-model-scopes` |
+| `repairItem` | `repair-item` |
+| `repairAmount` | `repair-amount` |
+| `headshotMultiplier` | `headshot-multiplier` |
+| `slownessOnEquip` | `slowness-on-equip` |
+| `firing_knockback` | `firing-knockback` |
+| `addMuzzleSmoke` | `add-muzzle-smoke` |
+| `LightLeveOnShoot` | `light-level-on-shoot` |
+| `ChargingHandler` | `charging-handler` |
+| `ReloadingHandler` | `reloading-handler` |
+| `DestructableMaterials` | `destructable-materials` |
+| `KilledByMessage` | `killed-by-message` |
+| `weaponsounds` | `weapon-sounds` |
+| `weaponsounds_volume` | `weapon-sounds-volume` |
+| `weaponsounds_reloadingSound` | `reloading-sound` |
+| `weaponsounds_chargingSound` | `charging-sound` |
+| `baseGun` | `base-gun` |
+| `sway.defaultValue` | `sway.default-value` |
+| `sway.defaultMultiplier` | `sway.default-multiplier` |
+| `sway.sneakModifier` | `sway.sneak-modifier` |
+| `sway.moveModifier` | `sway.move-modifier` |
+| `sway.runModifier` | `sway.run-modifier` |
+| `sway.unscopedModifier` | `sway.unscoped-modifier` |
+| `particles.bullet_particle` | `particles.bullet-particle` |
+| `particles.bullet_particleR` / `G` / `B` | `particles.bullet-particle-r` / `-g` / `-b` |
+| `particles.bullet_particleData` | `particles.bullet-particle-data` |
+| `particles.bullet_particleMaterial` | `particles.bullet-particle-material` |
+| `CustomProjectiles.projectileType` | `custom-projectiles.projectile-type` |
+| `CustomProjectiles.Velocity` | `custom-projectiles.velocity` |
+| `CustomProjectiles.explosionRadius` | `custom-projectiles.explosion-radius` |
+| `CustomProjectiles.explosionKnockback` | `custom-projectiles.explosion-knockback` |
+
+</Accordion>

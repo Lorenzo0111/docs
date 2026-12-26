@@ -1,0 +1,151 @@
+---
+title: "Attachments"
+description: "Sights, barrels, grips, magazines and lasers that change the stats of any gun"
+icon: "crosshairs"
+---
+
+Attachments are items that players mount on their guns. Each one goes in a **slot** of the gun and changes its **stats**: a suppressor makes it quieter, an extended magazine holds more bullets, a grip lowers the recoil. Some also do something special, like a scope or a laser.
+
+The default files include red dot, holographic, ACOG, sniper and night vision scopes, a suppressor, a compensator, a heavy barrel, vertical and angled grips, a bipod, extended, drum and fast magazines, and red and green lasers.
+
+## Using attachments
+
+<Steps>
+  <Step title="Get an attachment">
+    Buy it in the shop, craft it, or `/qa give` it.
+  </Step>
+  <Step title="Attach it">
+    Pick it up in your inventory and click the gun with it. If the slot is already used, the old attachment comes back to you.
+  </Step>
+  <Step title="Change it later">
+    Right click the gun in your inventory, or hold it and run `/qa gunsmith`, to open the gunsmith menu.
+  </Step>
+</Steps>
+
+### The gunsmith menu
+
+The menu shows the gun, its stats and one button per slot:
+
+- Click a used slot to remove its attachment.
+- Click an empty slot to attach one of the attachments in your inventory that fit.
+- Switch the fire mode of the gun.
+- Use a renamed name tag to [name the gun](/qualityarmory/v3/items/skins#name-tags).
+
+The gun is locked while the menu is open, and can't be changed while it reloads.
+
+## Creating an attachment
+
+Attachments are files in the `attachments` folder with a `slot`. They also use the [options of every item](/qualityarmory/v3/items/overview#options-of-every-item).
+
+```yaml attachments/acog.yml
+version: 1
+name: acog
+display-name: "&fACOG 4x Scope"
+material: CROSSBOW
+id: 90
+slot: sight
+type: scope
+fits:
+  weapon-types: [RIFLE, SMG, SNIPER, BIG_GUN, SHOTGUN, LAZER]
+modifiers:
+  zoom: "=4"
+  sway: "-30%"
+  hip-sway: "+15%"
+price: 1200
+crafting-requirements:
+  - IRON_INGOT,0,8
+  - GLASS,0,4
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `slot` | Required | Where it goes. See [Slots](#slots) |
+| `type` | `stats` | What it does besides changing stats. See [Types](#types) |
+| `modifiers` | | How it changes the stats of the gun. See [Modifiers](#modifiers) |
+| `options` | | Settings of its type |
+| `fits.weapon-types` | Any | Only fits guns of these weapon types |
+| `fits.guns` | Any | Only fits these guns, by `name` |
+| `fits.excluded-guns` | None | Never fits these guns |
+| `model` | The name | The model the resource pack shows on the gun (1.21.4+) |
+| `rarity` | | `common`, `uncommon`, `rare`, `epic`, `legendary` or `mythic`. Colors the name and adds it to the lore |
+
+## Slots
+
+| Slot | For |
+| --- | --- |
+| `sight` | Scopes and red dots |
+| `barrel` | Suppressors, compensators, heavy barrels |
+| `underbarrel` | Grips and bipods |
+| `magazine` | Magazines |
+| `laser` | Lasers |
+| `skin` | [Skins](/qualityarmory/v3/items/skins) |
+| `counter` | [Kill counters](/qualityarmory/v3/items/skins#kill-counters) |
+
+Every gun has the slots of its weapon type, plus `skin` and `counter`:
+
+| Weapon type | Slots |
+| --- | --- |
+| `PISTOL` | sight, barrel, magazine, laser |
+| `SMG`, `RIFLE`, `SHOTGUN` | sight, barrel, underbarrel, magazine, laser |
+| `SNIPER` | sight, barrel, underbarrel, magazine |
+| `BIG_GUN` | sight, underbarrel, magazine, laser |
+| `LAZER` | sight, underbarrel, laser |
+| Others | None |
+
+A gun can choose its own with `attachment-slots`, for example `attachment-slots: [sight, laser]`, or turn them off with `attachment-slots: []`.
+
+## Types
+
+| Type | What it does | `options` |
+| --- | --- | --- |
+| `stats` | Only changes stats | |
+| `scope` | Lets any gun aim down the sights | `night-vision`: see in the dark while aiming. Default `false` |
+| `suppressor` | Another shot sound, and no muzzle smoke or flash | `sound`: the shot sound. Default: the silenced shot |
+| `laser` | Draws a dot where the gun points, also on players and mobs | `color`: hex color, default `#ff2020`. `range`: in blocks, default `40` |
+| `skin` | See [Skins](/qualityarmory/v3/items/skins) | |
+| `kill-counter` | See [Kill counters](/qualityarmory/v3/items/skins#kill-counters) | |
+
+## Modifiers
+
+Each modifier changes one stat, written the way you would say it:
+
+| Written as | Means |
+| --- | --- |
+| `"+10"` / `"-10"` | Adds or removes 10 |
+| `"+20%"` / `"-20%"` | 20% more or less |
+| `"x1.5"` | Multiplies by 1.5 |
+| `"=4"` | Sets it to 4 |
+
+When several attachments change the same stat, the `=` values are applied first, then `+`/`-`, then `%` and `x`. The order of the attachments doesn't matter.
+
+| Stat | Changes |
+| --- | --- |
+| `damage` | Damage per bullet |
+| `headshot` | Headshot multiplier |
+| `range` | Max bullet distance |
+| `recoil` | Recoil |
+| `sway` | Spread |
+| `hip-sway` | Spread when not aiming |
+| `magazine` | Magazine size |
+| `reload-time` | Seconds to reload |
+| `fire-rate` | Shots per cycle (max 10) |
+| `shot-delay` | Seconds between shots |
+| `pellets` | Bullets per shot |
+| `zoom` | Zoom while aiming |
+| `volume` | Shot volume |
+| `durability` | Durability |
+| `weight` | Slowness while held |
+| `knockback` | Knockback on the shooter |
+| `explosion-radius` | Explosion radius of projectiles |
+| `bullet-speed` | Speed of the bullets. Bullets that hit instantly are not changed by `%` |
+| `penetration` | How far bullets go through blocks |
+
+The gun lore and the gunsmith menu show the changes in green or red.
+
+## Settings
+
+The `attachments` section of [`config.yml`](/qualityarmory/v3/configuration/config#attachments) turns the system on or off, and chooses how players open the menu and whether they need `qualityarmory.attachments`.
+
+<Note>
+Developers can add slots, types and other gun parts. See the [API](/qualityarmory/v3/developers/api#attachments).
+</Note>

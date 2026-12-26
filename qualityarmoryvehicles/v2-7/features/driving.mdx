@@ -1,0 +1,112 @@
+---
+title: "Driving"
+description: "Gears, grip, drifting, crashes and the driving HUD of cars in 2.7"
+icon: "gauge-high"
+---
+
+In 2.7 cars, tractors and other wheeled vehicles drive with real physics: they speed up through gears, grip less on ice and sand, slow down on slopes, crash into walls and drift with the handbrake.
+
+<Tip>
+To keep the old driving, where vehicles reach top speed in a second with no gears, grip or drifting, set `driving.physics: false` in the [config](/qualityarmoryvehicles/v2-7/configuration#driving).
+</Tip>
+
+## Controls
+
+| Key | Does |
+| --- | --- |
+| <kbd>W</kbd> | Accelerate |
+| <kbd>S</kbd> | Brake, then reverse when stopped |
+| <kbd>A</kbd> / <kbd>D</kbd> | Steer |
+| <kbd>Space</kbd> | Handbrake, to drift |
+| <kbd>Shift</kbd> | Get out |
+| Mouse wheel | Change gear, with [manual gears](#manual-gears) |
+
+Each vehicle can change these. See [Controls](/qualityarmoryvehicles/v2-7/vehicles/creating-vehicle#controls).
+
+## Gears
+
+By default the gearbox is automatic: the vehicle changes through five gears as it speeds up, and pulls harder in the low ones.
+
+### Manual gears
+
+With manual gears the driver chooses the gear: **R**, **N** and **1** to **5**, changed with the mouse wheel. Each gear has its own top speed and pulls less when the vehicle is too slow for it. <kbd>S</kbd> only brakes, so shift to **R** to reverse.
+
+The speedometer shows the engine with the gears above it, and an arrow when it's time to change.
+
+Manual gears are off by default. Turn them on:
+
+- for every car, with `driving.manualGears: true` in the config
+- for one vehicle, with `manualGears: true` in its file, or in the [editor](/qualityarmoryvehicles/v2-7/features/editor)
+
+To use keys instead of the mouse wheel, set two keys to `GEAR_UP` and `GEAR_DOWN` in the [controls](/qualityarmoryvehicles/v2-7/vehicles/creating-vehicle#controls) of the vehicle.
+
+## Ground
+
+Each kind of ground has its own **grip** (how much the vehicle goes where it points) and **speed** (a multiplier of the top speed). Change them in `driving.terrain`, as `"grip, speed"`:
+
+```yaml
+driving:
+  terrain:
+    BLUE_ICE: "0.07, 1.15"
+    ICE: "0.12, 1"
+    SAND: "0.5, 0.75"
+    GRASS_BLOCK: "0.75, 0.9"
+```
+
+The key is part of a block name: `ICE` also matches `PACKED_ICE`, and the first matching key wins, so put the longer names first. Blocks that match no key have full grip and speed. The grip is kept between `0.02` and `1`.
+
+<Accordion title="Default ground values">
+
+| Key | Grip | Speed |
+| --- | --- | --- |
+| `BLUE_ICE` | 0.07 | 1.15 |
+| `ICE` | 0.12 | 1 |
+| `SNOW` | 0.35 | 0.8 |
+| `SOUL_S` | 0.6 | 0.55 |
+| `SANDSTONE` | 1 | 1 |
+| `SAND` | 0.5 | 0.75 |
+| `GRAVEL` | 0.55 | 0.88 |
+| `MUD_BRICK` | 1 | 1 |
+| `PACKED_MUD` | 0.85 | 0.95 |
+| `MUD` | 0.4 | 0.6 |
+| `FARMLAND` | 0.6 | 0.7 |
+| `DIRT_PATH` | 0.9 | 0.97 |
+| `GRASS_BLOCK` | 0.75 | 0.9 |
+| `DIRT` | 0.7 | 0.88 |
+| `PODZOL` | 0.7 | 0.88 |
+| `SLIME` | 0.5 | 0.5 |
+| `HONEY` | 1 | 0.4 |
+
+</Accordion>
+
+[Tires upgrades](/qualityarmoryvehicles/v2-7/features/customization#upgrades) add grip on bad ground.
+
+## Drifting
+
+Hold <kbd>Space</kbd> in a turn to drift. A long drift gives a speed boost when it ends, and a longer drift a bigger one. Turn drifting off with `driving.drifting`, and only the boost with `driving.driftBoost`.
+
+## Slopes and crashes
+
+Vehicles slow down uphill and speed up downhill. On 1.21+ they climb blocks smoothly instead of jumping.
+
+With `driving.hullCollisions`, the whole length of the vehicle stops against walls, not only its center. A crash damages the vehicle depending on its speed, up to `driving.collisionDamage`, but never destroys it. `0` turns crash damage off.
+
+## The HUD
+
+The driver sees a speedometer with the gear, the fuel and the health, and warning lights:
+
+| Light | When |
+| --- | --- |
+| Drift | Drifting |
+| Boost | A drift boost is on |
+| Brake | Braking |
+| Engine | The health is under 30% |
+| Fuel | The fuel is under 15% |
+
+The HUD and the menus use the 1.21.4+ resource pack. Players without it see the same information as text. Turn the pack graphics off with `interface.useResourcePack: false`.
+
+## Models and camera
+
+On 1.19.4+, vehicles are drawn with display entities, so they turn, lean in turns and climb smoothly. Turn it off with `interface.smoothModels: false`. It is also off for vehicles animated with ModelEngine.
+
+On 1.21.6+, the third person camera stays outside big vehicles, so players don't see them from the inside.

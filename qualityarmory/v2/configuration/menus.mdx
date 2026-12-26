@@ -1,0 +1,103 @@
+---
+title: "Menus"
+description: "Change the categories and the layout of the shop and crafting menus"
+icon: "table-cells"
+---
+
+`menu.yml` controls the menus of `/qa shop` and `/qa craft`: their categories, their layout and their buttons. Edit it, then run `/qa reload`.
+
+<Info>
+The shop and crafting must be enabled with `enableShop` and `enableCrafting` in [`config.yml`](/qualityarmory/v2/configuration/config#general). The shop only lists items with a `price` of `0` or more and `allowInShop` on. The crafting menu only lists items with `craftingRequirements`.
+</Info>
+
+## Categories
+
+Categories are listed under `categories.shop` and `categories.crafting`, in the order they appear in the menu.
+
+```yaml
+categories:
+  shop:
+    explosives:
+      name: "&cExplosives"
+      icon:
+        type: "TNT"
+        name: "&c&lExplosives"
+        lore:
+          - "&7All explosive weapons"
+      filter: "MISC"
+```
+
+| Key | Description |
+| --- | --- |
+| `name` | The name of the category. Supports `&` colors |
+| `icon.type` | The material of the icon |
+| `icon.name` | The name of the icon |
+| `icon.lore` | The lore of the icon |
+| `filter` | Which items the category shows. See below |
+
+| Filter | Shows |
+| --- | --- |
+| `ALL` | Every item |
+| `GUN` | Guns |
+| `AMMO` | Ammo |
+| `ARMOR` | Armor |
+| `MISC` | Everything else: grenades, medkits, ammo bags... |
+
+Any other value works like `ALL`.
+
+## Layouts
+
+Each menu has a `title` and a `structure` under `menus`:
+
+| Menu | Shows |
+| --- | --- |
+| `shop_categories` | The categories of the shop |
+| `shop_items` | The items of a shop category. The title can use `%category%` |
+| `crafting_categories` | The categories of the crafting menu |
+| `crafting_items` | The items of a crafting category. The title can use `%category%` |
+
+`structure` is a list of rows. Each row has 9 symbols separated by spaces, one per slot:
+
+| Symbol | Slot |
+| --- | --- |
+| `.` | A category or an item, filled in order |
+| `#` | Filler, from `items.custom.#` |
+| `B` | Back to the categories |
+| `<` | Previous page |
+| `>` | Next page |
+| Any other | The item defined for it in `items.custom` |
+
+```yaml
+menus:
+  shop_items:
+    title: "&6&lShop &8- &7%category%"
+    structure:
+      - "# # # # # # # # #"
+      - "# . . . . . . . #"
+      - "# . . . . . . . #"
+      - "B # # < # > # # #"
+```
+
+Rows that don't have 9 slots are ignored.
+
+## Buttons
+
+| Key | Description |
+| --- | --- |
+| `items.previous` | The previous page button. Can use `%prevpage%` and `%pages%` |
+| `items.next` | The next page button. Can use `%nextpage%` and `%pages%` |
+| `items.back` | The button that goes back to the categories |
+| `items.custom.<symbol>` | The item of each extra symbol used in `structure` |
+
+To add a decoration, use a new symbol in `structure` and define it:
+
+```yaml
+items:
+  custom:
+    "*":
+      type: "GRAY_STAINED_GLASS_PANE"
+      name: "&r"
+      lore: []
+```
+
+A symbol with no item leaves its slot empty.

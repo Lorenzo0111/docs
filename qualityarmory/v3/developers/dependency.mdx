@@ -1,0 +1,81 @@
+---
+title: "Dependency"
+description: "Add QualityArmory to your Maven or Gradle project"
+icon: "box"
+---
+
+Add QualityArmory as a `provided` / `compileOnly` dependency. Replace `VERSION` with the latest version:
+
+![GitHub release](https://img.shields.io/github/v/release/Lorenzo0111/QualityArmory)
+
+## Build tool
+
+<Tabs>
+<Tab title="Maven">
+To add QA to your project using maven, copy the following into the POM.xml.
+
+```xml
+<repository>
+    <id>codemc-repo</id>
+    <url>https://repo.codemc.io/repository/maven-public/</url>
+</repository>
+
+<dependency>
+    <groupId>me.zombie_striker</groupId>
+    <artifactId>QualityArmory</artifactId>
+    <version>VERSION</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+</Tab>
+
+<Tab title="Gradle">
+To add QA to your project using gradle, copy the following into the build.gradle.
+
+```gradle
+repositories {
+    maven {
+        name = "codemc-repo"
+        url = "https://repo.codemc.io/repository/maven-public/"
+    }
+}
+
+dependencies {
+    compileOnly 'me.zombie_striker:QualityArmory:VERSION'
+}
+```
+
+</Tab>
+
+<Tab title="Gradle KTS">
+To add QA to your project using gradle, copy the following into the build.gradle.kts.
+
+```gradle
+repositories {
+    maven {
+        name = "codemc-repo"
+        url = uri("https://repo.codemc.io/repository/maven-public/")
+    }
+}
+
+dependencies {
+    compileOnly("me.zombie_striker:QualityArmory:VERSION")
+}
+```
+
+</Tab>
+</Tabs>
+
+## plugin.yml
+
+Add QualityArmory to your `plugin.yml`, so your plugin loads after it:
+
+```yaml
+# Use this if QualityArmory is required
+depend: [QualityArmory]
+# Use this if QualityArmory is optional
+softdepend: [QualityArmory]
+```
+
+With `softdepend`, check that QualityArmory is enabled before using its classes.

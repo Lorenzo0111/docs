@@ -1,0 +1,31 @@
+---
+title: "Armor"
+description: "Every option of an armor file"
+icon: "helmet-safety"
+---
+
+Armor items are the files in the `armor` folder. In 2.x they are helmets that protect a part of the player's height. They also use the [options of every item](/qualityarmory/v2/items/overview#options-of-every-item).
+
+```yaml armor/my_helmet.yml
+name: my_helmet
+displayname: "&6Combat Helmet"
+material: DIAMOND_AXE
+id: 60
+MiscType: HELMET
+minProtectionHeight: 1.4
+maxProtectionHeight: 2.0
+protection: 3
+stopsHeadshots: true
+price: 1500
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `MiscType` | | `HELMET` |
+| `minProtectionHeight` | `0` | The lowest point it protects, in blocks from the player's feet |
+| `maxProtectionHeight` | `0` | The highest point it protects, in blocks from the player's feet |
+| `protection` | `0` | Armor points it gives (the `generic.armor` attribute) |
+| `stopsHeadshots` | `false` | Bullets that hit it don't count as headshots |
+| `material` | `DIAMOND_AXE` | The vanilla item it is based on |
+
+How much armor reduces weapon damage is set in [`config.yml`](/qualityarmory/v2/configuration/config#damage-and-armor) with `armorEffectiveness`.

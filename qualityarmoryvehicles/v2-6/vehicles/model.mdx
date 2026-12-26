@@ -1,0 +1,60 @@
+---
+title: "Creating the model"
+description: "Make a 3D model for your vehicle and add it to the resource pack"
+icon: "cube"
+---
+
+A vehicle is shown as an item model, worn by an invisible armor stand. To add your own vehicle you make the model, add it to a resource pack and point the vehicle file at it.
+
+<Steps>
+  <Step title="Model it">
+    Make the model in [Blockbench](https://www.blockbench.net/) as a **Java Block/Item** model, and export it as JSON. The videos below show the whole process.
+  </Step>
+  <Step title="Add it to the pack">
+    Put the model in your resource pack and add an override to the item used for vehicles (`RABBIT_HIDE` in the default vehicles), with `custom_model_data` set to the `id` of the vehicle.
+
+    ```json assets/minecraft/models/item/rabbit_hide.json
+    {
+      "parent": "item/generated",
+      "textures": { "layer0": "item/rabbit_hide" },
+      "overrides": [
+        { "predicate": { "custom_model_data": 4 }, "model": "vehicles/jeep" }
+      ]
+    }
+    ```
+
+    Start from the default pack, so the other vehicles keep working.
+  </Step>
+  <Step title="Use your pack">
+    Upload the pack, set `QAMini.resourcepackurl` to its link and `QAMini.resourcepackurl_override` to `true`. With QualityArmory installed, set the pack in QualityArmory instead.
+  </Step>
+  <Step title="Point the vehicle at it">
+    In the vehicle file, set `vehicle_texture_material` to the item and `id` to the `custom_model_data`. Choose how big it is shown with `model.ModelSize`.
+  </Step>
+</Steps>
+
+<Tip>
+Attachments such as wheels and turrets are models too, each with its own `material` and `id`. See [Attachments](/qualityarmoryvehicles/v2-6/vehicles/attachments).
+</Tip>
+
+## Video tutorials
+
+### Making the model
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/wm-giZnkUk4"
+  title="Creating a model - YouTube video"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>
+
+### Making the vehicle
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/Px1E4Xd9jB0"
+  title="Creating a vehicle - YouTube video"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>

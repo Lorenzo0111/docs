@@ -1,0 +1,112 @@
+---
+title: "Armor"
+description: "Body armor with armor classes and plates, helmets and hit zones"
+icon: "shield-halved"
+---
+
+Armor items are the files in the `armor` folder. 3.0 adds **body armor**: vests and leg armor that stop part of every bullet, with plates that break and can be replaced. They also use the [options of every item](/qualityarmory/v3/items/overview#options-of-every-item).
+
+The default files include a Kevlar vest, a tactical vest, a juggernaut vest, combat pants and plated leggings.
+
+## Example
+
+```yaml armor/tacticalvest.yml
+version: 1
+name: tacticalvest
+display-name: "&6Tactical Vest"
+material: LEATHER_CHESTPLATE
+id: 2
+slot: chest
+armor-class: 4
+plates: 120
+protection: 4
+speed: -0.04
+color: "#5b5f3e"
+model: qualityarmory:tacticalvest
+price: 3500
+```
+
+## Options
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `slot` | | Where it is worn: `head`, `chest`, `legs` or `feet` |
+| `armor-class` | `1` | From `1` to `6`. Each class stops more of the bullet damage. See [Armor classes](#armor-classes) |
+| `plates` | `0` | Damage the plates absorb before they break. `0` never breaks |
+| `covers` | The slot | The hit zones it protects: `HEAD`, `CHEST`, `ARMS`, `LEGS`, `FEET`. For example a vest with `[CHEST, ARMS]` |
+| `protection` | `0` | Vanilla armor points, against everything that isn't a bullet |
+| `speed` | `0` | Change in movement speed while worn. `-0.1` is 10% slower |
+| `color` | | Hex color of leather armor, such as `#5b5f3e` |
+| `model` | | The model shown on players by the resource pack (1.21.2+), such as `qualityarmory:tacticalvest` |
+
+## Armor classes
+
+When a bullet hits a zone the armor covers, the armor stops part of the damage:
+
+```
+stopped = (armor-class - armor-piercing of the ammo) × combat.protection-per-armor-class
+```
+
+With the default `protection-per-armor-class` of `0.15`:
+
+| Armor class | Damage stopped |
+| --- | --- |
+| 1 | 15% |
+| 2 | 30% |
+| 3 | 45% |
+| 4 | 60% |
+| 5 | 75% |
+| 6 | 90% |
+
+At most 95% is stopped. Ammo with `armor-piercing: 2` against class 4 armor counts as class 2.
+
+## Plates
+
+Armor with `plates` wears out: every hit removes the damage it stopped from the plates, and the lore shows how much is left. When they break, the player is told and the armor only stops a quarter of its normal protection.
+
+Players repair them with an **armor plate** item: right clicking it adds its strength to the most damaged armor they wear. See [Armor plates](/qualityarmory/v3/items/misc#armor-plates).
+
+## Hit zones
+
+Bullets that hit a player deal different damage depending on where they hit. The multipliers are in [`combat.hit-zones`](/qualityarmory/v3/configuration/config#hit-zones):
+
+| Zone | Default multiplier |
+| --- | --- |
+| Head | The gun's `headshot-multiplier` |
+| Chest | `1.0` |
+| Arms | `0.8` |
+| Legs | `0.75` |
+| Feet | `0.6` |
+
+## Helmets
+
+Helmets without an armor class work like in 2.x: they protect a band of the player's height, and a bullet that hits them only deals 10% of its damage.
+
+```yaml armor/my_helmet.yml
+version: 1
+name: my_helmet
+display-name: "&6Combat Helmet"
+material: DIAMOND_AXE
+id: 60
+misc-type: HELMET
+min-protection-height: 1.4
+max-protection-height: 2.0
+protection: 3
+stops-headshots: true
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `misc-type` | | `HELMET` |
+| `min-protection-height` | `0` | The lowest point it protects, in blocks from the player's feet |
+| `max-protection-height` | `0` | The highest point it protects |
+| `stops-headshots` | `false` | Bullets that hit it don't count as headshots |
+
+## Keys renamed in 3.0
+
+| 2.x key | 3.0 key |
+| --- | --- |
+| `MiscType` | `misc-type` |
+| `minProtectionHeight` | `min-protection-height` |
+| `maxProtectionHeight` | `max-protection-height` |
+| `stopsHeadshots` | `stops-headshots` |

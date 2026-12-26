@@ -1,0 +1,74 @@
+---
+title: "Skins, kill counters and name tags"
+description: "Change how a gun looks and keep track of its kills"
+icon: "palette"
+---
+
+Skins, kill counters and name tags only change how a gun looks. They never change its stats.
+
+## Skins
+
+A skin replaces the model of the gun, and can color its bullet trail and the effect shown when it kills. Players put skins on like any other [attachment](/qualityarmory/v3/items/attachments#using-attachments).
+
+The default skins are `gold`, `carbon`, `crimson`, `arctic`, `woodland`, `desert`, `toxic`, `royal`, `neon` and `blossom`.
+
+```yaml attachments/crimson.yml
+version: 1
+name: crimson
+display-name: "&cCrimson Skin"
+material: PAPER
+slot: skin
+type: skin
+model: crimson
+rarity: epic
+options:
+  trail: "#ff2020"
+  kill-effect: "#ff2020"
+```
+
+| Option | Description |
+| --- | --- |
+| `slot`, `type` | Always `skin` |
+| `model` | The folder of the skin in the resource pack. A gun shows the model `gun/skins/<model>/<gun name>` |
+| `rarity` | `common`, `uncommon`, `rare`, `epic`, `legendary` or `mythic`. Colors the name and adds it to the lore |
+| `options.trail` | Hex color of the bullet trail |
+| `options.kill-effect` | Hex color of the particles when the gun kills |
+| `fits` | Which guns can use it, like [other attachments](/qualityarmory/v3/items/attachments#creating-an-attachment) |
+
+<Note>
+Skin models need Minecraft 1.21.4 or newer and the resource pack of QualityArmory 3.0. On older versions the skin still works, but the gun keeps its normal model.
+</Note>
+
+## Kill counters
+
+A kill counter shows how many kills the gun has in its name. The count belongs to the gun, so it stays when the counter is removed or the gun changes owner.
+
+```yaml attachments/killcounter.yml
+version: 1
+name: killcounter
+display-name: "&eKill Counter"
+material: PAPER
+slot: counter
+type: kill-counter
+options:
+  players-only: false
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `options.players-only` | `false` | Only count players, not mobs |
+
+## Name tags
+
+Players can give their gun a name:
+
+<Steps>
+  <Step title="Rename a name tag">
+    Use an anvil to write the name on a name tag.
+  </Step>
+  <Step title="Use it on the gun">
+    Click the gun with the name tag, or put it in the name tag slot of the [gunsmith menu](/qualityarmory/v3/items/attachments#the-gunsmith-menu).
+  </Step>
+</Steps>
+
+Color codes in the name only work with the `qualityarmory.nametag.color` permission.

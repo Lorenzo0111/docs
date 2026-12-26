@@ -1,0 +1,60 @@
+---
+title: "Upgrades, paint and plates"
+description: "Tune vehicles, paint them any color and give them a license plate"
+icon: "paintbrush"
+---
+
+The vehicle menu (<kbd>Sneak</kbd> + right click) has three new buttons: **Tuning**, **Paint** and **Plate**. Each one is saved on the vehicle, so it stays through the garage and the vehicle item.
+
+## Upgrades
+
+Each vehicle has five parts that can be improved, up to level 3:
+
+| Upgrade | Improves | Each level adds | Price of levels 1, 2, 3 |
+| --- | --- | --- | --- |
+| Engine | Speed and acceleration | 10% | 20%, 35%, 60% |
+| Armor | Max health | 25% | 15%, 30%, 50% |
+| Tank | Fuel capacity | 35% | 8%, 15%, 25% |
+| Tires | Steering and grip on bad ground | 12% | 10%, 20%, 30% |
+| Trunk | Trunk size | One row | 10%, 20%, 35% |
+
+Prices are a share of the `cost` of the vehicle. An upgrade only shows when it does something on that vehicle: carriages have no engine, drills have no tires, and the trunk stops at 54 slots.
+
+Upgrades are for **mechanics**: players with `qualityarmoryvehicles.tuning` (only OPs by default). They buy them from the **Tuning** button of the vehicle menu. <kbd>Sneak</kbd> + right click on the vehicle of another player opens its tuning menu directly. Give the permission to a mechanic job or rank to make them a service.
+
+Change them in `upgrades` of the [config](/qualityarmoryvehicles/v2-7/configuration#upgrades-paint-and-plates):
+
+```yaml
+upgrades:
+  enabled: true
+  engine:
+    enabled: true
+    bonusPerLevel: 0.1
+    pricePercentages: [20, 35, 60]
+```
+
+`bonusPerLevel` is a share (`0.1` is 10%), except for the trunk where it is in rows.
+
+## Paint
+
+Owners with `qualityarmoryvehicles.paint` can paint their vehicle in the **Paint** menu:
+
+- a main color, any color
+- a second color, used by one of 7 liveries: stripes, camo, carbon, flames, checker, two-tone and splash
+
+Nothing changes until the player pays. The price is `paint.price` (500) for the color and `paint.liveryPrice` (1500) for a livery.
+
+<Note>
+Paint needs Minecraft 1.21.4+ and the 2.7 resource pack. Only vehicles whose model has a paintable version can be painted.
+</Note>
+
+## License plates
+
+Owners with `qualityarmoryvehicles.plate` can write a plate in the vehicle menu: up to 8 letters, numbers, spaces and `-`. The plate is shown on the vehicle, with its own letters in the 1.21.4+ resource pack. Turn plates off with `paint.enablePlates: false`.
+
+Where the plate goes on each model is in `plates.yml`, by the `id` of the vehicle. Each line is one plate: `x y z width height rotation`, in blocks from the armor stand. Add a line for your own models, or several for a plate in the front and one in the back.
+
+```yaml plates.yml
+'4': # jeep
+- -0.542 0.423 2.244 0.645 0.117 -0.000
+```

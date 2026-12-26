@@ -1,0 +1,70 @@
+---
+title: "What's new in 3.0"
+description: "The new features of QualityArmory 3.0 and how to update from 2.x"
+icon: "sparkles"
+---
+
+## New features
+
+<CardGroup cols={2}>
+  <Card title="Attachments" icon="crosshairs" href="/qualityarmory/v3/items/attachments">
+    Sights, barrels, grips, magazines and lasers that change the stats of any gun
+  </Card>
+  <Card title="Skins & cosmetics" icon="palette" href="/qualityarmory/v3/items/skins">
+    Skins with their own trails and kill effects, kill counters, name tags and rarity tiers
+  </Card>
+  <Card title="Body armor" icon="shield-halved" href="/qualityarmory/v3/items/armor">
+    Vests and leg armor with armor classes, plates that break, and hit zones
+  </Card>
+  <Card title="Ballistics" icon="bullseye" href="/qualityarmory/v3/gameplay/ballistics">
+    Bullet speed, drop, damage falloff, wall penetration and ricochets
+  </Card>
+  <Card title="Gun handling" icon="hand" href="/qualityarmory/v3/gameplay/gun-handling">
+    Fire modes, recoil patterns, overheating, jams and faster tactical reloads
+  </Card>
+  <Card title="Item editor" icon="pen-ruler" href="/qualityarmory/v3/gameplay/editor">
+    Create and change guns, ammo and armor in a menu, with a test range
+  </Card>
+</CardGroup>
+
+Also new:
+
+- The shop and crafting menus have tabs, and categories for attachments and skins. See [Menus](/qualityarmory/v3/configuration/menus).
+- Medkits can be tuned with the [`medkit`](/qualityarmory/v3/configuration/config#medkit) section.
+- Developers can use the `IQualityArmoryAPI` service and new events. See [API](/qualityarmory/v3/developers/api).
+
+## Fixes
+
+- Files you edited no longer go back to the default values when an update adds new settings to them.
+- The protection of armor files is now applied to items that were given, bought or crafted.
+- Damage changes made in `QAWeaponDamageEntityEvent` are no longer ignored.
+- Dead mobs no longer stop bullets while they fall.
+- Gun variants no longer lose the range, reload time, sounds and other values of their base gun.
+- No more errors when shooting guns with muzzle smoke on 1.21.9+.
+
+## Updating from 2.x
+
+<Steps>
+  <Step title="Back up the plugin folder">
+    The conversion rewrites your files.
+  </Step>
+  <Step title="Replace the jar and start the server">
+    Nothing else is needed. 3.0 converts your files on startup.
+  </Step>
+  <Step title="Check the new files">
+    - `config.yml` is reorganized into sections, with comments. Every option keeps its value. See [Old and new option names](/qualityarmory/v3/configuration/config#old-and-new-option-names).
+    - Item files get kebab-case keys and `version: 1`, for example `displayname` becomes `display-name`. See [Item file keys](/qualityarmory/v3/items/overview#keys-renamed-in-30).
+    - The messages move from `message_<language>.yml` to `messages_<language>.yml`.
+  </Step>
+  <Step title="Get the new menus (optional)">
+    Delete `menu.yml` and restart to get the tabs and the attachment and skin categories.
+  </Step>
+</Steps>
+
+<Info>
+Some old options were removed: `generalModifiers.sway.Ironsights`, `enableExplosionDamageDrop` and `ignoreArmorStands`. With `ignoreArmorStands: true`, `ARMOR_STAND` is added to `weapons.impenetrable-entities` instead. The three `ManuallyOverrideTo_*` options became [`general.version-override`](/qualityarmory/v3/configuration/config#general).
+</Info>
+
+<Tip>
+Addons that read item files with the old key names keep working: QualityArmory translates them.
+</Tip>
