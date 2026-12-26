@@ -1,0 +1,89 @@
+---
+title: "Gun handling"
+description: "Fire modes, recoil patterns, overheating, jams and tactical reloads"
+icon: "hand"
+---
+
+QualityArmory 3.0 adds a few mechanics that make guns feel different from each other. Each one is set per gun in its [file](/qualityarmory/v3/items/guns#fire-modes-recoil-and-heat), and some can be turned on or off for the whole server in [`config.yml`](/qualityarmory/v3/configuration/config#recoil-fire-modes-and-jams).
+
+## Fire modes
+
+A gun can have several modes that players switch between:
+
+| Mode | What it does |
+| --- | --- |
+| `semi` | One shot per click |
+| `burst` | A few shots per click. `burst-size` sets how many |
+| `auto` | Keeps firing while the button is held |
+| `safe` | Can't fire |
+
+```yaml newGuns/ak47.yml
+fire-modes: [auto, burst, semi]
+burst-size: 3
+```
+
+Players switch with <kbd>Sneak</kbd> + <kbd>F</kbd> while holding the gun, or with the button in the [gunsmith menu](/qualityarmory/v3/items/attachments#the-gunsmith-menu). The current mode is saved on the gun item.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `weapons.fire-modes.enabled` | `true` | Turns fire modes on |
+| `weapons.fire-modes.switch-with-sneak-swap` | `true` | Switch with <kbd>Sneak</kbd> + <kbd>F</kbd> |
+| `weapons.fire-modes.safety` | `false` | Adds `safe` to every gun without its own `fire-modes` |
+
+## Recoil patterns
+
+Automatic guns don't just climb: they move in the same shape every time, so players can learn to control them. The size of each step is the `recoil` of the gun.
+
+By default the pattern depends on the weapon type:
+
+| Pattern | Used by |
+| --- | --- |
+| `rifle` | `RIFLE` |
+| `smg` | `SMG` |
+| `heavy` | `BIG_GUN` |
+| `vertical` | Every other gun. Straight up |
+
+Choose another preset, or write your own with one `horizontal, vertical` line per shot. The values are parts of the recoil, so `0, 1` is straight up with the full recoil and `-0.5, 0.5` is half to the left and half up. When the pattern ends, its second half repeats for as long as the player keeps firing.
+
+<CodeGroup>
+
+```yaml Preset
+recoil-pattern: smg
+```
+
+```yaml Custom
+recoil-pattern:
+  - "0, 1"
+  - "0.2, 1"
+  - "-0.3, 0.8"
+  - "0.4, 0.6"
+```
+
+</CodeGroup>
+
+Turn patterns off for the whole server with `weapons.recoil.patterns: false`.
+
+## Overheating
+
+Guns with `overheating` get hotter with each shot instead of reloading. The heat is shown as a bar. When it's full the gun shows **OVERHEATED** and can't fire until it has cooled to a quarter. Guns start cooling a moment after the last shot.
+
+```yaml newGuns/minigun.yml
+overheating:
+  shots: 60
+  cooldown: 5
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `overheating.shots` | Off | Shots in a row that overheat the gun |
+| `overheating.cooldown` | `5` | Seconds to cool down completely |
+
+## Jams
+
+When `weapons.jamming.enabled` is `true`, guns can jam after a shot. A jammed gun shows **JAMMED**: click or reload to clear it.
+
+The chance of a jam is `weapons.jamming.chance`, plus up to `weapons.jamming.worn-chance` as the gun gets close to breaking (from half of its durability). The `jam-multiplier` of a gun makes it jam more or less often than others, so `2` jams twice as often and `0` never jams.
+
+## Tactical reloads
+
+Reloading a gun that still has bullets in it is faster than reloading an empty one. By default it takes 80% of the time. Change it with `weapons.tactical-reload-multiplier`, or set it to `1` to turn it off.

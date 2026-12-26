@@ -1,0 +1,47 @@
+---
+title: "Vehicle editor"
+description: "Place seats, hitboxes and attachments on the vehicle itself, and tune its stats in a menu"
+icon: "pen-to-square"
+---
+
+The vehicle editor changes a vehicle type while you look at it in the world: seats, hitboxes and attachments move on the vehicle as you edit them, and the stats change in a menu. It needs `qualityarmoryvehicles.editor`.
+
+## Starting
+
+Spawn the vehicle, look at it (or drive it) and run `/qav editor`. Every vehicle of that type shows your changes while you edit. Only one player can edit a type at a time.
+
+## Moving parts
+
+| Key | Does |
+| --- | --- |
+| Mouse wheel | Moves the selected part. Hold <kbd>Shift</kbd> to move it slower |
+| <kbd>F</kbd> | Changes the direction: forward, up or side, and for hitboxes also length, height and width |
+| Left click | Opens the menu |
+
+The parts are the driver seat, the passenger seats, the hitbox boxes and the attachments. In the menu, each part has a button:
+
+| Click | Does |
+| --- | --- |
+| Left click | Selects it |
+| Right click | Copies it to the other side of the vehicle |
+| Shift click | Removes it |
+
+## The menu
+
+| Button | Does |
+| --- | --- |
+| **Add a passenger seat** | Adds a seat |
+| **Add a hitbox** | Adds a hitbox box |
+| **Add an attachment** | Adds an attachment. Write its type and model id in the chat, like `wheel 44` |
+| **Bring here** | Moves the selected part where you stand |
+| **Write the position** | Write the exact value of the selected direction |
+| **Manual gears** | Turns [manual gears](/qualityarmoryvehicles/v2-7/features/driving#manual-gears) on or off for this vehicle |
+| Stats | Top speed, reverse speed, acceleration, turn speed, health, fuel capacity, trunk size and price |
+| **Save and exit** | Writes the vehicle file |
+| **Discard and exit** | Goes back to how the vehicle was. Hold <kbd>Shift</kbd> if there are changes |
+
+When you save, the old file is copied to the `backups` folder first, so you can always go back.
+
+<Note>
+Only vehicles loaded from a file can be edited.
+</Note>

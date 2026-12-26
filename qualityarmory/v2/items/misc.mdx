@@ -1,0 +1,66 @@
+---
+title: "Misc items"
+description: "Grenades, mines, melee weapons, medkits and ammo bags"
+icon: "bomb"
+---
+
+The files in the `misc` folder are every item that is not a gun, ammo or armor. `MiscType` decides what the item does. They also use the [options of every item](/qualityarmory/v2/items/overview#options-of-every-item).
+
+## Types
+
+| `MiscType` | Item |
+| --- | --- |
+| `GRENADES` | Explodes after its fuse time |
+| `STICKYGRENADE` | Sticks to what it hits, then explodes |
+| `PROXYMINES` | Explodes when someone gets close |
+| `SMOKE_GRENADES` | Makes a cloud of smoke |
+| `FLASHBANGS` | Blinds the players around it |
+| `INCENDARY_GRENADES` | Sets the area on fire |
+| `MOLOTOV` | Sets the area on fire when it lands |
+| `MELEE` | A melee weapon |
+| `MEDKIT` | Heals the player |
+| `AMMO_BAG` | Stores ammo |
+
+## Throwables
+
+Grenades, mines, smoke grenades, flashbangs, incendiary grenades and molotovs. Players pull the pin, then throw them, unless `Enable_AutoArm_Grenades` is on in `config.yml`.
+
+```yaml misc/my_grenade.yml
+name: my_grenade
+displayname: "&aFrag Grenade"
+material: DIAMOND_AXE
+id: 80
+MiscType: GRENADES
+damage: 20
+radius: 5
+ThrowSpeed: 1.5
+FuseTime: 4
+price: 500
+maxItemStack: 8
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `damage` | `1` | Damage of the explosion. It drops with the distance |
+| `radius` | `0` | Radius of the explosion or of the effect, in blocks |
+| `ThrowSpeed` | `1.5` | How fast it is thrown |
+| `FuseTime` | `5.0` | Seconds between pulling the pin and the explosion, or the start of the effect. Not used by `STICKYGRENADE` and `PROXYMINES` |
+| `useModernParticles` | `false` | `SMOKE_GRENADES` only: thicker campfire smoke. Needs 1.14+ |
+
+Where protection plugins block explosions, a thrown grenade is disarmed and stays in the player's hand. See [Protection](/qualityarmory/v2/configuration/protection).
+
+## Melee weapons
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `damage` | `1` | Damage per hit |
+| `sound_equip` / `sound_equip_volume` | | Played when it is equipped |
+| `sound_meleehit` / `sound_meleehit_volume` | | Played when it hits |
+
+## Ammo bags
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `max` | `5` | How much ammo the bag holds |
+
+Ammo in bags counts when reloading.

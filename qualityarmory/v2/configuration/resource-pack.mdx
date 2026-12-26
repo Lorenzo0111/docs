@@ -1,0 +1,77 @@
+---
+title: "Resource pack"
+description: "Send the right resource pack to every player"
+icon: "box-archive"
+---
+
+The resource pack gives guns and items their 3D models. Players are asked to download it when they join. Without it, items look like the vanilla item they are based on.
+
+## Options
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `useDefaultResourcepack` | `true` | Sends the resource pack to players |
+| `sendOnJoin` | `true` | Sends it when a player joins |
+| `SecondsTillRPIsSent` | `0.0` | Seconds to wait after joining before sending it |
+| `sendTitleOnJoin` | `false` | Shows a title while it is sent |
+| `KickPlayerIfDeniedResourcepack` | `false` | Kicks players who decline it |
+| `resourcepackInvincibility` | `false` | Players can't be hurt while it downloads |
+| `Auto-Detect-Resourcepack` | `true` | Sends the pack made for each player's Minecraft version |
+| `DefaultResourcepackOverride` | `false` | Uses your own pack from `DefaultResourcepack` instead of the built-in one |
+| `DefaultResourcepack` | | Your pack: one URL, or one URL per version (see below) |
+
+## Which setup do I need?
+
+<Tabs>
+  <Tab title="Built-in pack (recommended)">
+    Keep the defaults. QualityArmory sends its own pack, picking the right one for each version when [ViaVersion](https://www.spigotmc.org/resources/19254/) is installed.
+
+    ```yaml
+    useDefaultResourcepack: true
+    Auto-Detect-Resourcepack: true
+    DefaultResourcepackOverride: false
+    ```
+  </Tab>
+  <Tab title="One custom pack">
+    Everyone gets the same pack, whatever their version.
+
+    ```yaml
+    useDefaultResourcepack: true
+    DefaultResourcepackOverride: true
+    DefaultResourcepack: 'https://example.com/my-pack.zip'
+    ```
+  </Tab>
+  <Tab title="A custom pack per version">
+    Each player gets the pack of the highest version that is not newer than theirs. Needs [ViaVersion](https://www.spigotmc.org/resources/19254/).
+
+    ```yaml
+    useDefaultResourcepack: true
+    DefaultResourcepackOverride: true
+    DefaultResourcepack:
+      '0': 'https://example.com/fallback.zip'    # required: any other version
+      '19': 'https://example.com/1.19.zip'       # 1.19.x
+      '20': 'https://example.com/1.20.zip'       # 1.20 and 1.20.1
+      '20-2': 'https://example.com/1.20.2.zip'   # 1.20.2 to 1.20.6
+      '21': 'https://example.com/1.21.zip'       # 1.21 and newer
+    ```
+
+    Keys are `"minor"` or `"minor-patch"`, in quotes. The `'0'` key is required: it is used when no other key matches or the version is unknown.
+  </Tab>
+</Tabs>
+
+## Forcing an old item system
+
+If auto-detection does not work for you, turn it off and force one system. Only use one at a time.
+
+| Option | Forces the models and mechanics of |
+| --- | --- |
+| `ManuallyOverrideTo_1_8_systems` | 1.8 |
+| `ManuallyOverrideTo_1_13_systems` | 1.9 to 1.13 |
+| `ManuallyOverrideTo_1_14_systems` | 1.14 and newer |
+
+The fallback `'0'` URL is used in this case.
+
+## Players with problems
+
+- `/qa getResourcepack` sends the download link and stops the prompts, for players who want to install the pack by hand.
+- `/qa sendResourcepack` turns the prompts back on.

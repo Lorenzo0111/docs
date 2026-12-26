@@ -1,0 +1,63 @@
+---
+title: "Commands & permissions"
+description: "Every QualityArmory command and the permission it needs"
+icon: "terminal"
+---
+
+The main command is `/qualityarmory`, or `/qa` for short. `<arguments>` are required, `[arguments]` are optional.
+
+## Player commands
+
+| Command | Description | Permission |
+| --- | --- | --- |
+| `/qa shop` | Opens the shop | `qualityarmory.shop` |
+| `/qa craft [item]` | Opens the crafting menu, or crafts the item directly | `qualityarmory.craft` |
+| `/qa gunsmith` | Changes the attachments and fire mode of the gun in your hand. See [Attachments](/qualityarmory/v3/items/attachments#the-gunsmith-menu) | `qualityarmory.attachments` if `attachments.require-permission` is on |
+| `/qa getResourcepack` | Sends the link to the resource pack and stops the download prompts | None |
+| `/qa sendResourcepack` | Sends the resource pack prompt again and turns the prompts back on | None |
+| `/qa version` | Shows the version of the plugin | None |
+
+`/qa shop <player>` opens the shop for another player and needs `qualityarmory.shop.other`. `/qa sendResourcepack <player>` sends the prompt to another player and needs `qualityarmory.sendresourcepack.other`.
+
+## Admin commands
+
+| Command | Description | Permission |
+| --- | --- | --- |
+| `/qa give <item> [player] [amount]` | Gives an item to you or to another player | `qualityarmory.give` |
+| `/qa drop <item> <x> <y> <z> [world]` | Drops an item at a location. Use `~` for your own position | `qualityarmory.drop` |
+| `/qa reload` | Reloads the configuration and all the item files | `qualityarmory.reload` |
+| `/qa editor` | Creates and changes guns, ammo and armor in a menu. See [Item editor](/qualityarmory/v3/gameplay/editor) | `qualityarmory.editor` |
+| `/qa createNewAmmo <name>` | Creates an ammo type that looks like the item in your hand | `qualityarmory.createnewitem` |
+| `/qa listItemIds` | Lists the materials and ids already used by items | `qualityarmory.getmaterialsused` |
+| `/qa override` | Lets you use guns without accepting the resource pack | None |
+| `/qa debug` | Turns debug messages in the console on or off | `qualityarmory.debug` |
+| `/qa dumpItem` | Shows the data of the item in your hand | `qualityarmory.debug` |
+
+## Permissions
+
+### Permission groups
+
+| Permission | Default | Includes |
+| --- | --- | --- |
+| `qualityarmory.*` | OP | Everything |
+| `qualityarmory.admin` | OP | All admin permissions and `qualityarmory.default` |
+| `qualityarmory.default` | Everyone | `craft`, `shop`, `usegun`, `repair`, `attachments` and `hitsound` |
+
+### Other permissions
+
+The admin group also includes `qualityarmory.editor` and `qualityarmory.nametag.color` (colors in the names given with name tags).
+
+These are only checked when the matching option of [`config.yml`](/qualityarmory/v3/configuration/config#permissions) is on:
+
+| Permission | Lets the player | Option |
+| --- | --- | --- |
+| `qualityarmory.usegun` | Shoot | `permissions.require-shoot` |
+| `qualityarmory.craftgun` | Craft guns | `permissions.require-craft` |
+| `qualityarmory.shopgun` | Buy guns | `permissions.require-buy` |
+| `qualityarmory.use.<item>` | Use one specific item | `permissions.per-weapon.shoot` |
+| `qualityarmory.craftgun.<item>` | Craft one specific item | `permissions.per-weapon.craft` |
+| `qualityarmory.shopgun.<item>` | Buy one specific item | `permissions.per-weapon.buy` |
+| `qualityarmory.attachments` | Change the attachments of a gun | `attachments.require-permission` |
+| `qualityarmory.repair` | Repair guns with items | `weapons.repair.require-permission` |
+| `qualityarmory.hitsound` | Hear the hit sound | `weapons.hit-sound.require-permission` |
+| `qualityarmory.debugmessages` | See debug messages in the chat | `debug.enabled` |

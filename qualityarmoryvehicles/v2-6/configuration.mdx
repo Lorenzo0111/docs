@@ -1,0 +1,108 @@
+---
+title: "Configuration"
+description: "Every option of the QualityArmoryVehicles config.yml"
+icon: "gear"
+---
+
+All options are in `plugins/QualityArmoryVehicles2/config.yml`. Run `/qav reload` after changing them.
+
+## General
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `prefix` | `&6&lQAVehicles &f&l»&7` | The prefix of every message. `""` removes it |
+| `Enable_Creation_Of_Default_Files` | `true` | Creates the example vehicles in `vehicles/` |
+| `BlacklistedWorlds` | `[example_world_name]` | Worlds where vehicles can't be used |
+| `maxYHeight` | `256` | The highest Y vehicles can reach |
+| `enable_UseHeadsForGUI` | `true` | Uses player heads as icons in the menus |
+| `sendActionBarOnMove` | `true` | Shows a message above the hotbar while driving. Change it in `messages.yml` |
+| `enable_useChatForOutOfdFuelMessage` | `false` | Sends the "out of fuel" message in the chat instead of above the hotbar |
+| `enableShopCooldown` | `false` | Adds a short delay between purchases in the shop, against double purchases |
+| `enable_RequirePermToBuyVehicle` | `false` | Players need `qualityarmoryvehicles.candrive.<vehicle>` to buy a vehicle |
+
+## Ownership and garage
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enable_SetOwnerOnVehicleSpawn` | `true` | The player who places a vehicle owns it |
+| `enable_SetOwnerOfVehicleIfUnowned` | `false` | The first player to drive a vehicle with no owner becomes its owner |
+| `makeVehiclesPublic` | `false` | Every vehicle is public: anyone can ride as a passenger |
+| `enable_RequirePermsToDriveType` | `false` | Players need `qualityarmoryvehicles.candrive.<vehicle>` to drive it |
+| `enable_VehicleLimiter` | `false` | Limits how many vehicles a player can own, with `qualityarmoryvehicles.vehiclelimit.<amount>` |
+| `enable_PickupVehicles` | `true` | Owners can pick up their vehicles from the vehicle menu |
+| `enable_UnlockableVehicles` | `false` | Turns on garages: picked up and bought vehicles go to the garage of the player, who can take them out as many times as they want |
+| `enable_GarageCallback` | `false` | Clicking a vehicle that is out in `/garage` brings it back |
+| `enable_FuelCarsWhenSpawnedFromGarage` | `true` | Vehicles taken out of the garage have a full tank |
+
+## Removing vehicles
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enable_RemoveVehiclesOnDismount` | `false` | Picks up a vehicle when its driver gets out |
+| `enable_RemoveVehiclesOnEmpty` | `false` | Picks up a vehicle when nobody is in it |
+| `enable_RemoveVehiclesOnPlayerQuit` | `false` | Picks up the vehicles of a player who leaves |
+| `enable_DestroyVehiclesOnPlayerQuit` | `false` | Destroys the vehicles of a player who leaves |
+| `enable_DestroyVehiclesOnWater` | `true` | Destroys land vehicles that go into water |
+| `freezeOnDestroy` | `false` | Destroyed vehicles stay in the world, frozen, instead of disappearing |
+| `enable_StopCreativeDuplication` | `false` | Stops players in creative from copying vehicle items |
+
+## Driving
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enable_VehicleDamage` | `true` | Vehicles can be damaged by hits and guns |
+| `enable_VehiclePlayerCollision` | `true` | Vehicles push players and mobs they hit. Can cause a short lag spike on the first collision |
+| `enable_CrossVehicleCollision` | `false` | Vehicles collide with each other |
+| `enable_VehiclesHaveTrunks` | `true` | Vehicles have a trunk |
+| `bypassCoalInCreative` | `true` | Players in creative don't need fuel |
+| `enable_Debug_RemoveFuelChecks` | `false` | No vehicle needs fuel |
+| `modernPlaneMovements` | `true` | Easier controls for planes and helicopters |
+| `enable_AntiCheatHook` | `false` | Stops the server from kicking drivers for flying |
+| `enable_SwapEndermiteWithCheckenForLowRider` | `false` | Uses chickens for passenger seats |
+| `blockAccelerationReduction` | | Speed multipliers for blocks. See below |
+
+### Speed on blocks
+
+`blockAccelerationReduction` changes the speed of vehicles on some blocks. `1.0` is the normal speed, `0.5` half and `2.0` double. Use the names of the [Material list](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).
+
+```yaml
+blockAccelerationReduction:
+  SAND: 0.6
+  SOUL_SAND: 0.4
+```
+
+## Hitboxes
+
+See [Hitboxes](/qualityarmoryvehicles/v2-6/vehicles/hitboxes).
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `hitboxes.reach` | `4.5` | How far, in blocks, players can click a vehicle |
+| `hitboxes.seatSelectRadius` | `1.0` | Clicking this close to a seat sits in it. `0` always uses the driver seat, or the first free seat |
+| `hitboxes.useInteractionEntities` | `true` | On 1.19.4+, covers the hitbox with invisible entities, so the whole vehicle can be clicked and hit |
+| `hitboxes.interactionEntitySize` | `1.25` | The size of those entities, at least `0.5`. Smaller follows the shape better but spawns more entities |
+
+## Resource pack
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `QAMini.sendResourcepack` | `true` | Sends the pack to players |
+| `QAMini.sendResourcepackOnJoin` | `true` | Sends it when they join |
+| `QAMini.sendResourcepackTitleOnJoin` | `true` | Shows a title while it downloads |
+| `QAMini.kickIfRejectResourcepack` | `true` | Kicks players who refuse it |
+| `QAMini.resourcepackurl_override` | `false` | Uses the pack in `QAMini.resourcepackurl` instead of the default one |
+| `QAMini.resourcepackurl` | The default pack | The link of the pack |
+
+These are ignored when QualityArmory is installed: it sends one pack with guns and vehicles.
+
+## Advanced
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `USE_1_13_MODEL_SYSTEM` | `false` | Uses the item durability for models, like on 1.13 and older |
+| `unsafe.useDamageInsteadOfCustomModelData` | `false` | The same, for resource packs made for durability models |
+| `unsafe.separateModelAndDriver` | `false` | The model and the driver seat are separate entities, and the model follows the seat. A negative Y in `driverseat.Offset` is then read as `0` |
+| `hooks.ModelEngine` | `false` | Uses ModelEngine for vehicles with `model.Animations` |
+| `ENABLE_DEBUG` | `false` | Logs debug messages |
+| `override_debug_withCommand` | `false` | Only players who ran `/qav debug` see the debug messages |
+| `QAMini.verboseItemLogging` | `false` | Logs every item loaded |

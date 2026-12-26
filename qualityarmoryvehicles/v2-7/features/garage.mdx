@@ -1,0 +1,44 @@
+---
+title: "Garage and storage"
+description: "Vehicles that keep their own health, fuel and trunk, the garage, and where everything is saved"
+icon: "warehouse"
+---
+
+## Every vehicle is unique
+
+In 2.7 every vehicle has its own ID, and keeps its own health, fuel, trunk, whitelist, upgrades, paint, plate and driven distance. It keeps them when it goes to the garage, and when it is picked up as an item. A vehicle taken from the garage is not repaired or refuelled for free anymore.
+
+Spawned vehicles are saved while the server is running, every `autoSaveSeconds` (60 by default), and always a few seconds after one is spawned or removed. A crash no longer deletes them.
+
+## The garage
+
+The garage needs `enable_UnlockableVehicles: true`. Players open it with `/garage` or `/qav garage`.
+
+- Bought and picked up vehicles go to the garage. Players can own several vehicles of the same type.
+- Click a vehicle to take it out.
+- The garage also lists the vehicles of the player that are out in the world. With `enable_GarageCallback: true`, clicking one brings it back.
+- With `garageKeepsTrunk: false`, the items of the trunk are given to the player when the vehicle goes back to the garage.
+
+Admins with `qualityarmoryvehicles.garage.other` can open the garage of another player with `/garage <player>`.
+
+## Storage
+
+Vehicles and garages are saved in a SQLite database, `vehicles.db`, by default. The files of older versions are imported the first time the server starts. If the server has no driver for the database, the YAML files are used instead.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `storage.type` | `SQLITE` | `SQLITE`, `MYSQL` or `YAML` |
+| `storage.serverName` | `default` | The name of this server. Servers that share a MySQL database each keep their own spawned vehicles, and share the garages |
+| `storage.mysql.host` | `localhost` | |
+| `storage.mysql.port` | `3306` | |
+| `storage.mysql.database` | `minecraft` | |
+| `storage.mysql.username` | `root` | |
+| `storage.mysql.password` | `""` | |
+| `storage.mysql.useSSL` | `false` | |
+| `storage.mysql.tablePrefix` | `qav_` | Added to the names of the tables |
+| `autoSaveSeconds` | `60` | Seconds between two saves of the spawned vehicles |
+| `garageKeepsTrunk` | `true` | Vehicles keep their trunk in the garage |
+
+<Tip>
+Use MySQL to share garages between the servers of a network: give each server its own `storage.serverName`.
+</Tip>

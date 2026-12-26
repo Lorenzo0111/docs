@@ -1,0 +1,116 @@
+---
+title: "Introduction"
+description: "Install QualityArmoryVehicles and get your first vehicle on the road"
+icon: "car"
+---
+
+QualityArmoryVehicles adds cars, planes, helicopters, boats, trains, drills, tractors and horse-drawn carriages to your server. Each vehicle is a 3D model from the resource pack, with seats, fuel, health and a trunk.
+
+## Installation
+
+<Steps>
+  <Step title="Install ProtocolLib">
+    Download [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) and put it in your `plugins` folder. QualityArmoryVehicles needs it.
+  </Step>
+  <Step title="Install QualityArmoryVehicles">
+    Put the jar in your `plugins` folder.
+  </Step>
+  <Step title="Start the server">
+    The plugin creates its config and a set of example vehicles.
+  </Step>
+</Steps>
+
+QualityArmoryVehicles runs on Spigot, Paper and their forks, from Minecraft 1.9 to the latest release. It also runs on [Folia](https://papermc.io/software/folia) with no extra setup: each vehicle is ticked by the region that owns it.
+
+### Optional plugins
+
+| Plugin | Adds |
+| --- | --- |
+| [QualityArmory](/qualityarmory/v2/introduction) | Guns on vehicles use its damage and explosions, and its resource pack includes the vehicles |
+| Vault | Prices in the vehicle shop |
+| WorldGuard, Towny | Region protection |
+| ModelEngine | Animated vehicle models, with `model.Animations` and `hooks.ModelEngine: true` |
+| QuickShop | Selling vehicles in shops |
+
+## The resource pack
+
+Players need the resource pack to see the vehicles. By default it is sent when they join, and players who refuse it are kicked.
+
+| Option in `config.yml` | Default | Description |
+| --- | --- | --- |
+| `QAMini.sendResourcepack` | `true` | Sends the pack to players |
+| `QAMini.sendResourcepackOnJoin` | `true` | Sends it as soon as they join. When `false`, players get it with `/qav getresourcepack` |
+| `QAMini.sendResourcepackTitleOnJoin` | `true` | Shows a title while the pack downloads |
+| `QAMini.kickIfRejectResourcepack` | `true` | Kicks players who refuse the pack |
+| `QAMini.resourcepackurl_override` | `false` | Uses your own pack from `QAMini.resourcepackurl` |
+
+<Warning>
+When QualityArmory is installed, it sends the resource pack instead, and these options are ignored.
+</Warning>
+
+## Your first vehicle
+
+<Steps>
+  <Step title="Get a vehicle">
+    Buy one in `/qav shop`, or run `/qav give <vehicle>`. `/qav list` lists the vehicles.
+  </Step>
+  <Step title="Place it">
+    Right click the ground with the vehicle item.
+  </Step>
+  <Step title="Add fuel">
+    <kbd>Sneak</kbd> + right click the vehicle to open its menu, then put coal or another fuel in the fuel tank. Vehicles in creative mode don't need fuel.
+  </Step>
+  <Step title="Drive">
+    Right click the vehicle to get in. See the controls below.
+  </Step>
+</Steps>
+
+| Key | Does |
+| --- | --- |
+| <kbd>W</kbd> / <kbd>S</kbd> | Accelerate and brake or reverse |
+| <kbd>A</kbd> / <kbd>D</kbd> | Turn |
+| <kbd>Space</kbd> | Brake in cars. Take off in planes and helicopters |
+| <kbd>Shift</kbd> | Get out |
+| <kbd>F</kbd>, left and right click | Horn, siren or weapons, depending on the vehicle. In helicopters <kbd>F</kbd> switches between going up and down |
+
+The lore of each vehicle item lists its own controls.
+
+### The vehicle menu
+
+<kbd>Sneak</kbd> + right click a vehicle you can drive to open its menu. From there you can:
+
+- check the fuel tank and health
+- open the trunk
+- choose a seat
+- add or remove players from the whitelist, or make the vehicle public so anyone can ride as a passenger
+- pick the vehicle up, with everything in its trunk
+- give up ownership
+
+## Plugin folder
+
+| File or folder | Contains |
+| --- | --- |
+| `config.yml` | The main settings. See [Configuration](/qualityarmoryvehicles/v2-6/configuration) |
+| `vehicles/` | One file per vehicle. See [Creating a vehicle](/qualityarmoryvehicles/v2-6/vehicles/creating-vehicle) |
+| `items/fuels.yml` | The items that work as fuel, and how much fuel each one gives |
+| `items/repair.yml` | The repair item, given with `/qav give repair` |
+| `playerdata/` | The garage of each player |
+| `messages.yml` | Every message and menu name |
+| `tracks.yml` | The [train tracks](/qualityarmoryvehicles/v2-6/vehicles/trains) |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Commands and permissions" icon="terminal" href="/qualityarmoryvehicles/v2-6/commands">
+    Every command and who can use it.
+  </Card>
+  <Card title="Configuration" icon="gear" href="/qualityarmoryvehicles/v2-6/configuration">
+    Fuel, ownership, garages and more.
+  </Card>
+  <Card title="Creating a vehicle" icon="wrench" href="/qualityarmoryvehicles/v2-6/vehicles/creating-vehicle">
+    Add your own vehicles.
+  </Card>
+  <Card title="API" icon="code" href="/qualityarmoryvehicles/v2-6/developers/api">
+    Use vehicles from your plugin.
+  </Card>
+</CardGroup>

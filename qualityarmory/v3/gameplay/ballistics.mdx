@@ -1,0 +1,76 @@
+---
+title: "Ballistics"
+description: "Bullets that travel, drop, lose damage, go through walls and ricochet"
+icon: "bullseye"
+---
+
+By default bullets hit instantly, in a straight line, with the same damage at any distance, just like in 2.x. Ballistics make them behave like real bullets:
+
+- **Travel time**: bullets take time to reach far targets, so players have to lead moving ones.
+- **Drop**: bullets fall with distance.
+- **Falloff**: bullets do less damage far away.
+- **Penetration**: bullets go through thin walls, and lose some power doing it.
+- **Ricochets**: bullets can bounce off hard blocks hit at a shallow angle.
+- **Tracers**: the bullets of some guns can be seen flying.
+
+## Turning it on
+
+<Tabs>
+  <Tab title="For every gun">
+    Set `weapons.realistic-ballistics: true` in [`config.yml`](/qualityarmory/v3/configuration/config#shooting). Each gun gets the [preset of its weapon type](#presets).
+  </Tab>
+  <Tab title="For some guns">
+    Add a `ballistics` section to the gun or to its ammo. Only those guns change.
+  </Tab>
+</Tabs>
+
+## The ballistics section
+
+Guns and [ammo](/qualityarmory/v3/items/ammo) can both have one. Each value is taken from the gun first, then from its ammo, then from the preset (or from instant bullets when `realistic-ballistics` is off). So a gun only needs the values it wants to change.
+
+```yaml newGuns/awp.yml
+ballistics:
+  speed: 600
+  gravity: 8
+  falloff:
+    start: 150
+    end: 350
+    damage: 0.8
+  penetration: 10
+  tracer: true
+```
+
+| Option | Description |
+| --- | --- |
+| `speed` | Blocks per second. `0` hits instantly |
+| `gravity` | How fast bullets drop, in blocks per second squared. Only for bullets with a speed |
+| `drag` | Part of the speed lost every second, from `0` to `1`. Only for bullets with a speed |
+| `penetration` | How much a bullet can go through, as the blast resistance of a full block: `3` goes through planks, `6` through stone |
+| `ricochet-chance` | Chance to bounce off stone, metal and harder blocks hit at a shallow angle, from `0` to `1` |
+| `tracer` | The bullet can be seen flying |
+| `falloff.start` | Blocks before the bullet starts losing damage |
+| `falloff.end` | Blocks after which it doesn't lose any more. `0` never loses damage |
+| `falloff.damage` | Part of the damage left after `falloff.end`, from `0` to `1` |
+
+The damage goes down evenly between `falloff.start` and `falloff.end`. With `start: 20`, `end: 70` and `damage: 0.5`, a bullet does full damage up to 20 blocks, 75% at 45 blocks and 50% from 70 blocks on.
+
+<Tip>
+Attachments with the `bullet-speed` or `penetration` [modifiers](/qualityarmory/v3/items/attachments#modifiers) change these values too. To get through body armor instead of blocks, use [`armor-piercing`](/qualityarmory/v3/items/armor) ammo.
+</Tip>
+
+## Presets
+
+These are used for each weapon type when `realistic-ballistics` is on. Other weapon types keep instant bullets.
+
+| Weapon type | Speed | Gravity | Drag | Falloff (start → end, damage left) | Penetration | Ricochet | Tracer |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `PISTOL` | 220 | 12 | 0.3 | 15 → 60, 50% | 1.5 | 25% | No |
+| `SMG` | 240 | 12 | 0.3 | 20 → 70, 50% | 1.5 | 25% | No |
+| `SHOTGUN` | 200 | 14 | 0.5 | 8 → 35, 25% | 1 | 15% | No |
+| `RIFLE` | 400 | 11 | 0.2 | 45 → 150, 60% | 4 | 30% | Yes |
+| `BIG_GUN` | 420 | 11 | 0.2 | 60 → 180, 60% | 6 | 30% | Yes |
+| `SNIPER` | 500 | 10 | 0.1 | 120 → 300, 75% | 9 | 20% | Yes |
+
+<Note>
+Bullets with travel time stop when they reach a chunk that isn't loaded.
+</Note>

@@ -1,0 +1,166 @@
+---
+title: "Creating a vehicle"
+description: "Every option of a vehicle file, with an example"
+icon: "wrench"
+---
+
+Each vehicle is a file in the `vehicles` folder. The easiest way to make one is to copy an example vehicle and change it. Run `/qav reload` to load your changes.
+
+<Steps>
+  <Step title="Make the model">
+    Model the vehicle and add it to the resource pack. See [Creating the model](/qualityarmoryvehicles/v2-6/vehicles/model).
+  </Step>
+  <Step title="Copy a vehicle file">
+    Copy a vehicle of the same type, give the copy a new `name` and `id`, and set `vehicle_texture_material` and `id` to the item of your model.
+  </Step>
+  <Step title="Place the seats and the hitbox">
+    Spawn the vehicle and use `/qav hitbox` to check the seats and the [hitbox](/qualityarmoryvehicles/v2-6/vehicles/hitboxes).
+  </Step>
+  <Step title="Tune it">
+    Change the speed, health, fuel and controls.
+  </Step>
+</Steps>
+
+## Example
+
+```yaml vehicles/jeep.yml
+name: jeep
+id: 4
+vehicle_type: Car
+displayname: Jeep
+vehicle_texture_material: RABBIT_HIDE
+model:
+  ModelSize: BABY_ARMORSTAND_HEAD
+center: {==: Vector, x: -0.8, y: 0.0, z: 0.5}
+front_vector_offset: 3.1
+back_vector_offset: 1.1
+passagers:
+  - {==: Vector, x: 0.0, y: 1.0, z: 1.0}
+  - {==: Vector, x: -1.0, y: 1.0, z: 0.0}
+  - {==: Vector, x: -1.0, y: 1.0, z: 1.0}
+RequiresFuel: true
+trunksize: 18
+maxHealth: 100
+cost: 2000
+allowedInShop: true
+InputManager:
+  keys:
+    LMB: HONK
+    RMB: none
+    F: none
+ItemLore:
+  - "&7Press [Space] to brake"
+  - "&7Press [LMB] to honk"
+```
+
+## Basics
+
+| Option | Description |
+| --- | --- |
+| `name` | The name used in commands. Must be unique |
+| `id` | The model id of the vehicle item. Must be unique |
+| `vehicle_type` | `Car`, `Plane`, `Boat`, `Helicopter`, `Train`, `Drill`, `Tractor` or `Carriage`. See [Vehicle types](#vehicle-types) |
+| `displayname` | The name shown to players |
+| `ItemLore` | The lore of the vehicle item |
+| `vehicle_texture_material` | The item of the model. Default `DIAMOND_AXE` |
+| `cost` | The price in the shop. `-1` can't be bought |
+| `allowedInShop` | Shows the vehicle in `/qav shop` |
+
+## Model and seats
+
+| Option | Description |
+| --- | --- |
+| `model.ModelSize` | How the model is shown: `BABY_ARMORSTAND_HEAD`, `ADULT_ARMORSTAND_HEAD`, `ADULT_ARMORSTAND_HAND` or `TURTLE` |
+| `model.SeatsSize` | The same, for the passenger seats. Defaults to `model.ModelSize` |
+| `model.Animations` | ModelEngine animations, as `type:animation`. Needs `hooks.ModelEngine` |
+| `center` | The center of the vehicle |
+| `driverseat.Offset` | Where the driver sits |
+| `passagers` | Where the passengers sit. The first one is seat `0`, the next seat `1`, and so on |
+
+<Note>
+In `passagers`, the whole part of Y (from 0 to 2) is the size of the seat and doesn't move it. Only the rest moves the seat up or down: `1` doesn't move it, `1.5` moves it up 0.5, `3` up 1 and `-0.5` down 0.5.
+</Note>
+
+## Movement
+
+| Option | Description |
+| --- | --- |
+| `baseAcceleration` | How fast it speeds up |
+| `maxAcceleration` | The top speed |
+| `maxReverseAcceleration` | The top speed in reverse |
+| `TurnSpeedInRadians` | How fast it turns |
+| `rotationMultiplier` | Multiplies the turning of the model |
+| `canJumpOnBlocks` | Climbs blocks in its way |
+| `jumpHeight` | How high it can climb |
+| `descentSpeed` | How fast planes and helicopters come down |
+
+## Health, fuel and trunk
+
+| Option | Description |
+| --- | --- |
+| `maxHealth` | The health of the vehicle |
+| `stopProjectileDamage` | Can't be damaged by guns and arrows |
+| `stopMeleeDamage` | Can't be damaged by hits |
+| `RequiresFuel` | Needs fuel to move |
+| `trunksize` | Slots in the trunk, in rows of 9 |
+
+## Sounds
+
+| Option | Description |
+| --- | --- |
+| `playDrivingSounds` | Plays a sound while driving |
+| `sound` | The sound |
+| `soundVolume` | Its volume |
+
+## Hitbox
+
+| Option | Description |
+| --- | --- |
+| `hitbox` | The shape of the vehicle. See [Hitboxes](/qualityarmoryvehicles/v2-6/vehicles/hitboxes) |
+| `front_vector_offset` | How far the vehicle goes to the front, from the center |
+| `back_vector_offset` | How far it goes to the back |
+| `widthOffset` | The width, when `hitbox` is not set |
+| `heightOffset` | The height, when `hitbox` is not set |
+
+## Controls
+
+`InputManager.keys` adds actions to <kbd>F</kbd>, left click (`LMB`) and right click (`RMB`):
+
+| Input | Does |
+| --- | --- |
+| `HONK` | Honks the horn |
+| `SIREN` | Turns the siren on or off |
+| `BULLETS_556` | Fires a machine gun |
+| `40MM_LAUNCHER` | Fires a 40mm grenade |
+| `TNT_BOMBER` | Drops TNT |
+| `MININUKE_BOMBER` | Drops a mini nuke |
+| `none` | Nothing |
+
+When QualityArmory is installed, the weapons use the damage and explosions of its guns.
+
+## Attachments
+
+`attachments` adds moving parts, like wheels that roll and turrets that turn. See [Attachments](/qualityarmoryvehicles/v2-6/vehicles/attachments).
+
+## Old options
+
+These are still in older files:
+
+| Option | Now |
+| --- | --- |
+| `increaseSize` | The same as `model.ModelSize: ADULT_ARMORSTAND_HEAD` |
+| `canDeconstructByEnvironment`, `enablePlayerBodyDirectionFix` | No longer do anything |
+| `complexadditions` | Converted to [attachments](/qualityarmoryvehicles/v2-6/vehicles/attachments) when the vehicle loads |
+
+## Vehicle types
+
+| Type | Moves |
+| --- | --- |
+| `Car` | On the ground |
+| `Boat` | On water |
+| `Plane` | Takes off with speed, and flies |
+| `Helicopter` | Goes straight up and down |
+| `Train` | On rails. Can follow [tracks](/qualityarmoryvehicles/v2-6/vehicles/trains) on its own |
+| `Drill` | Like a car, and digs the blocks in front of it. What it digs goes to its trunk |
+| `Tractor` | Like a car, and plants wheat on the farmland it drives over |
+| `Carriage` | Pulled by animals. See [Carriages](/qualityarmoryvehicles/v2-6/vehicles/carriages) |

@@ -1,0 +1,192 @@
+---
+title: "config.yml"
+description: "Every option of the main QualityArmory configuration, grouped by topic"
+icon: "gear"
+---
+
+`config.yml` is in the plugin folder. Options missing from your file are added with their default value when the server starts. Run `/qa reload` after a change.
+
+<Tip>
+The protection plugins have their own page: [Protection](/qualityarmory/v2/configuration/protection). The resource pack options are explained in [Resource pack](/qualityarmory/v2/configuration/resource-pack).
+</Tip>
+
+## General
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `language` | `en` | The messages file used from the `lang` folder |
+| `AUTO-UPDATE` | `true` | Downloads new versions on startup |
+| `Enable_Creation_Of_Default_Files` | `true` | Creates the default guns, ammo and items when they are missing |
+| `FriendlyFireEnabled` | `false` | Lets players of the same team or party hurt each other |
+| `enableCrafting` | `true` | Turns `/qa craft` on or off |
+| `enableShop` | `true` | Turns `/qa shop` on or off |
+| `Order-Shop-By-Price` | `false` | Sorts the shop by price |
+| `Shop_Purchase_Sound` | `default` | Sound played when buying. `default`, `none` or any sound name, also from your resource pack |
+| `Crafting_Sound` | `default` | Sound played when crafting. Same values as `Shop_Purchase_Sound` |
+| `overrideAnvil` | `false` | Replaces anvils with the QualityArmory crafting bench |
+
+## Shooting
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `allowGunReload` | `true` | Lets players reload guns |
+| `automaticallyReloadGunWhenOutOfAmmo` | `false` | Starts reloading when a player shoots with an empty gun |
+| `enableRecoil` | `true` | Moves the camera up when shooting |
+| `useMoveForRecoil` | `true` | Applies recoil by moving the camera, which is smoother |
+| `weaponSwitchDelay` | `0` | Seconds before a player can shoot after switching weapon. Guns can override it with `delayForSwitch` |
+| `allowGunHitEntities` | `true` | Lets players hit entities with the gun itself |
+| `hitDistance` | `5` | The reach, in blocks, of those melee hits |
+| `BulletDetection.step` | `0.1` | Blocks between two hit checks of a bullet. Lower is more precise but slower |
+| `gravityConstantForDropoffCalculations` | `0.05` | The gravity used for bullet drop |
+| `impenetrableEntityTypes` | `[ARROW]` | Entity types that bullets go through |
+| `preventHiddenPlayers` | `true` | Bullets do not hit players hidden with the `hidePlayer` API |
+| `bulletsPassThroughNPCs` | `false` | Bullets go through protected NPCs (for example Citizens). Unprotected NPCs take damage and the bullet keeps going. See [Making NPCs damageable](/qualityarmory/v2/developers/api#making-npcs-damageable) |
+
+### Blocks that stop bullets
+
+By default bullets go through these blocks. Set an option to `true` to make the block stop them.
+
+| Option | Default |
+| --- | --- |
+| `BlockBullets.door` | `false` |
+| `BlockBullets.halfslabs` | `false` |
+| `BlockBullets.leaves` | `false` |
+| `BlockBullets.water` | `false` |
+| `BlockBullets.glass` | `false` |
+
+### Accuracy
+
+Sway is the random spread of the bullets. These multipliers are applied to the sway of every gun that enables them (see [`sway`](/qualityarmory/v2/items/guns#accuracy)).
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `generalModifiers.sway.Run` | `2.0` | While sprinting |
+| `generalModifiers.sway.Walk` | `1.5` | While walking |
+| `generalModifiers.sway.Sneak` | `0.7` | While sneaking |
+| `generalModifiers.sway.Ironsights` | `0.8` | While aiming down the sights |
+
+### Headshots and hits
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `Enable_Headshot_Instantkill` | `false` | Headshots kill instantly |
+| `Headshot_Blacklist` | `[]` | Entity types that can't be killed instantly by headshots |
+| `Enable_Headshot_Notification_Sound` | `false` | Plays a sound to the shooter on headshots |
+| `Headshot_Notification_Sound` | `entity.experience_orb.pickup` | The headshot sound |
+| `Enable_Headshot_Sounds` | `true` | Plays the impact sounds of headshots |
+| `Enable_Hit_Sound` | `false` | Plays a sound to the shooter when a bullet hits |
+| `Hit_Notification_Sound` | `entity.experience_orb.pickup` | The hit sound |
+| `Hit_Sound_Require_Permission` | `false` | Only players with `qualityarmory.hitsound` hear it |
+
+## Controls
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `Swap-Reload-and-Shooting-Controls` | `false` | Shoot with right click and reload with left click. Right clicking a door, trapdoor, button or lever uses the block unless the player sneaks (iron doors and trapdoors excluded) |
+| `IronSightsOnRightClick` | `false` | Aim with right click instead of sneaking |
+| `SwapSneakToSingleFire` | `false` | Automatic guns fire single shots while sneaking |
+| `enableReloadingOnDrop` | `false` | Reload with the drop key (<kbd>Q</kbd>) |
+| `enableUnloadingOnDrop` | `false` | Unload the magazine with the drop key (<kbd>Q</kbd>) |
+| `enableReloadingWhenSwapToOffhand` | `true` | Reload with the swap hands key (<kbd>F</kbd>) |
+| `enableReloadOnlyWhenSwapToOffhand` | `false` | Reload **only** with the swap hands key |
+| `restoreOffHand` | `false` | Gives back the off-hand item after aiming |
+| `enableInteract.Chests` | `false` | Lets players open chests while holding a gun |
+
+## Damage and armor
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enableIgnoreArmorProtection` | `false` | Bullets ignore armor |
+| `armorEffectiveness` | `1.0` | How much armor reduces weapon damage. `1.0` is vanilla, `0.5` is half as effective, `0.0` ignores armor |
+| `armorDurabilityDamageMultiplier` | `1.0` | How much durability armor loses when hit by weapons. `0.0` turns it off |
+| `useProjectileDamageType` | `false` | Bullets deal projectile damage, so Projectile Protection and shields work. Needs 1.20.4+ |
+| `deathmessages.enable` | `true` | Death messages name the gun that was used |
+
+### Bleeding (experimental)
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `experimental.BulletWounds.enableBleeding` | `false` | Shot players bleed until they use a medkit |
+| `experimental.BulletWounds.InitialBloodLevel` | `1500.0` | The blood a player starts with |
+| `experimental.BulletWounds.BloodIncreasePerSecond` | `0.01` | How fast blood comes back |
+| `experimental.BulletWounds.Medkit_Heal_Bloodloss_Rate` | `0.05` | How fast medkits stop the bleeding |
+
+## Explosions and blocks
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enableExplosionDamage` | `false` | Explosions break blocks |
+| `enableExplosionDamageDrop` | `false` | Blocks broken by explosions drop items |
+| `DestructableMaterials` | `[MATERIAL_NAME_HERE]` | Blocks that bullets and explosions can break |
+| `RegenDestructableBlocksAfter` | `-1` | Seconds before broken blocks come back. `-1` never |
+| `Break-Block-Texture-If-Shot` | `true` | Shows block particles where bullets hit |
+
+## Durability and repair
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `EnableWeaponDurability` | `false` | Guns lose durability when used |
+| `Items.enable_Unbreaking` | `true` | Makes QualityArmory items unbreakable as vanilla items |
+| `enableIgnoreUnbreakingChecks` | `false` | Ignores the Unbreaking enchantment when guns lose durability |
+| `WeaponRepair.enable` | `false` | Repair guns by clicking them with a repair item. Left click repairs fully, right click uses one item. Not while reloading or in creative |
+| `WeaponRepair.requirePermission` | `false` | Requires `qualityarmory.repair` |
+| `WeaponRepair.defaultRepairItem` | `IRON_INGOT` | A vanilla material or a QualityArmory item. `none` turns item repairs off. Guns can change it with `repairItem` |
+| `WeaponRepair.defaultRepairAmount` | `250` | Durability restored by each item. Guns can change it with `repairAmount` |
+| `WeaponRepair.Mending.enable` | `false` | Guns with Mending are repaired with the experience the player picks up. Not on 1.8 |
+| `WeaponRepair.Mending.durabilityPerXP` | `2` | Durability per experience point. `2` is vanilla |
+
+## Interface
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `showAmmoInXPBar` | `false` | Shows the ammo in the experience bar |
+| `showOutOfAmmoOnTitle` | `false` | Shows a title when the gun is empty |
+| `showReloadingTitle` | `false` | Shows a title while reloading |
+| `disableHotbarMessages.OutOfAmmo` | `false` | Hides the out of ammo message above the hotbar |
+| `disableHotbarMessages.Shoot` | `false` | Hides the ammo count while shooting |
+| `disableHotbarMessages.Reload` | `false` | Hides the reloading message |
+| `enable_lore_gun-info_messages` | `true` | Shows damage, ammo and other stats in the lore |
+| `enable_lore_gun-bullets` | `false` | Shows the bullets in the lore. The item moves up and down while shooting |
+| `enable_lore_control-help_messages` | `true` | Shows the controls in the lore |
+| `enableBulletTrails` | `true` | Shows particle trails behind bullets |
+| `BulletTrailsSpacing` | `0.5` | Blocks between two trail particles |
+| `forceParticleRendering` | `false` | Shows gun particles from far away. Heavier for the clients |
+| `EnableGlowEffects` | `false` | Dropped items glow in their `drop-glow-color` |
+
+## Permissions
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enable_permssionsToShoot` | `false` | Requires `qualityarmory.usegun` to shoot |
+| `enable_permssionsToCraft` | `false` | Requires `qualityarmory.craftgun` to craft guns |
+| `enable_permssionsToBuy` | `false` | Requires `qualityarmory.shopgun` to buy guns |
+| `perWeaponPermission` | `false` | Requires `qualityarmory.use.<item>` for each item |
+| `perWeaponCraftPermission` | `false` | Requires `qualityarmory.craftgun.<item>` for each item |
+| `perWeaponBuyPermission` | `false` | Requires `qualityarmory.shopgun.<item>` for each item |
+
+## Weapon limiter
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enablePrimaryWeaponLimiter` | `false` | Limits how many weapons a player carries |
+| `weaponlimiter_primaries` | `2` | Max primary weapons (guns with `isPrimaryWeapon: true`) |
+| `weaponlimiter_secondaries` | `2` | Max secondary weapons |
+
+## Grenades
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `Enable_AutoArm_Grenades` | `false` | Grenades are armed when thrown, without pulling the pin first |
+
+## Compatibility and debug
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `ENABLE-DEBUG` | `false` | Shows debug messages to players with `qualityarmory.debugmessages` |
+| `verboseItemLogging` | `false` | Logs every item loaded at startup |
+| `anticheatFix` | `false` | Damages entities directly. Turn it on if an anticheat blocks gun damage |
+| `preventGunsInHoppers` | `true` | Stops hoppers from moving guns, which prevents some duplication bugs |
+| `overrideAttackSpeed` | `true` | Removes the attack cooldown from guns (1.14+) |
+| `unknownTranslationKeyFixer` | `false` | Removes colors from the hotbar message if clients show translation keys |
+| `showPossibleCrashHelpMessage` | `true` | Tells players to use `/qa getResourcepack` if the pack crashes their game |
+| `enableIgnoreSkipForBasegameItems` | `false` | Debug option for how vanilla items are handled |

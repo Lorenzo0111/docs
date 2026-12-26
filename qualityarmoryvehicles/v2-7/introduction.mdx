@@ -1,0 +1,127 @@
+---
+title: "Introduction"
+description: "Install QualityArmoryVehicles and get your first vehicle on the road"
+icon: "car"
+---
+
+QualityArmoryVehicles adds cars, planes, helicopters, boats, trains, drills, tractors, submarines, hovercrafts and horse-drawn carriages to your server. Each vehicle is a 3D model from the resource pack, with seats, fuel, health and a trunk.
+
+<Warning>
+2.7 is in beta, on the `feat/big-update` branch. For the stable release, switch to 2.6 with the version menu. See [What's new](/qualityarmoryvehicles/v2-7/whats-new) for the changes.
+</Warning>
+
+## Installation
+
+<Steps>
+  <Step title="Install ProtocolLib">
+    Download [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) and put it in your `plugins` folder. QualityArmoryVehicles needs it.
+  </Step>
+  <Step title="Install QualityArmoryVehicles">
+    Put the jar in your `plugins` folder.
+  </Step>
+  <Step title="Start the server">
+    The plugin creates its config and a set of example vehicles.
+  </Step>
+</Steps>
+
+QualityArmoryVehicles runs on Spigot, Paper and their forks, from Minecraft 1.9 to the latest release. It also runs on [Folia](https://papermc.io/software/folia) with no extra setup: each vehicle is ticked by the region that owns it.
+
+### Optional plugins
+
+| Plugin | Adds |
+| --- | --- |
+| [QualityArmory](/qualityarmory/v2/introduction) | Guns on vehicles use its damage and explosions, and its resource pack includes the vehicles |
+| Vault | Prices in the shop, stations, races, upgrades and paint |
+| WorldGuard, Towny | Region protection |
+| ModelEngine | Animated vehicle models, with `model.Animations` and `hooks.ModelEngine: true` |
+| QuickShop | Selling vehicles in shops |
+
+## The resource pack
+
+Players need the resource pack to see the vehicles. By default it is sent when they join, and players who refuse it are kicked. With the 1.21.4+ pack, the menus and the driving HUD have their own graphics; players without it see them as text.
+
+| Option in `config.yml` | Default | Description |
+| --- | --- | --- |
+| `QAMini.sendResourcepack` | `true` | Sends the pack to players |
+| `QAMini.sendResourcepackOnJoin` | `true` | Sends it as soon as they join. When `false`, players get it with `/qav getresourcepack` |
+| `QAMini.sendResourcepackTitleOnJoin` | `true` | Shows a title while the pack downloads |
+| `QAMini.kickIfRejectResourcepack` | `true` | Kicks players who refuse the pack |
+| `QAMini.resourcepackurl_override` | `false` | Uses your own pack from `QAMini.resourcepackurl` |
+
+Players who installed the pack on their own can run `/qav getresourcepack installed`, so the menus use it even if they refuse the one of the server.
+
+<Warning>
+When QualityArmory is installed, it sends the resource pack instead, and these options are ignored.
+</Warning>
+
+## Your first vehicle
+
+<Steps>
+  <Step title="Get a vehicle">
+    Buy one in `/qav shop`, or run `/qav give <vehicle>`. `/qav list` lists the vehicles.
+  </Step>
+  <Step title="Place it">
+    Right click the ground with the vehicle item.
+  </Step>
+  <Step title="Add fuel">
+    <kbd>Sneak</kbd> + right click the vehicle to open its menu, then put coal or another fuel in the fuel tank, or drive to a [fuel pump](/qualityarmoryvehicles/v2-7/features/stations). Vehicles in creative mode don't need fuel.
+  </Step>
+  <Step title="Drive">
+    Right click the vehicle to get in. See the controls below.
+  </Step>
+</Steps>
+
+| Key | Does |
+| --- | --- |
+| <kbd>W</kbd> / <kbd>S</kbd> | Accelerate and brake or reverse |
+| <kbd>A</kbd> / <kbd>D</kbd> | Steer |
+| <kbd>Space</kbd> | Handbrake in cars, to drift. Take off in planes and helicopters |
+| <kbd>Shift</kbd> | Get out |
+| <kbd>F</kbd>, left and right click | Horn, siren, weapons or tools, depending on the vehicle |
+
+Each vehicle can change its keys, and the lore of its item lists them. See [Driving](/qualityarmoryvehicles/v2-7/features/driving) for gears, grip and drifting.
+
+### The vehicle menu
+
+<kbd>Sneak</kbd> + right click a vehicle you can drive to open its menu. From there you can:
+
+- check the fuel tank and health
+- open the trunk
+- choose a seat
+- add or remove players from the whitelist, or make the vehicle public so anyone can ride as a passenger
+- pick the vehicle up, with everything in its trunk
+- give up ownership
+- [tune, paint](/qualityarmoryvehicles/v2-7/features/customization) and give it a license plate
+
+## Plugin folder
+
+| File or folder | Contains |
+| --- | --- |
+| `config.yml` | The main settings. See [Configuration](/qualityarmoryvehicles/v2-7/configuration) |
+| `vehicles/` | One file per vehicle. See [Creating a vehicle](/qualityarmoryvehicles/v2-7/vehicles/creating-vehicle) |
+| `vehicles.db` | The spawned vehicles and the garages. See [Garage and storage](/qualityarmoryvehicles/v2-7/features/garage) |
+| `items/fuels.yml` | The items that work as fuel, and how much fuel each one gives |
+| `items/repair.yml` | The repair item, given with `/qav give repair` |
+| `plates.yml` | Where the [license plate](/qualityarmoryvehicles/v2-7/features/customization#license-plates) goes on each model |
+| `stations.yml` | The [fuel pumps and mechanics](/qualityarmoryvehicles/v2-7/features/stations) |
+| `races.yml` | The [races](/qualityarmoryvehicles/v2-7/features/races) and their best times |
+| `tracks.yml` | The [train tracks](/qualityarmoryvehicles/v2-7/vehicles/trains) |
+| `backups/` | Vehicle files saved before the [editor](/qualityarmoryvehicles/v2-7/features/editor) changed them |
+| `messages.yml` | Every message and menu name |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Commands and permissions" icon="terminal" href="/qualityarmoryvehicles/v2-7/commands">
+    Every command and who can use it.
+  </Card>
+  <Card title="Configuration" icon="gear" href="/qualityarmoryvehicles/v2-7/configuration">
+    Fuel, ownership, garages and more.
+  </Card>
+  <Card title="Creating a vehicle" icon="wrench" href="/qualityarmoryvehicles/v2-7/vehicles/creating-vehicle">
+    Add your own vehicles.
+  </Card>
+  <Card title="What's new" icon="sparkles" href="/qualityarmoryvehicles/v2-7/whats-new">
+    Everything 2.7 adds.
+  </Card>
+</CardGroup>

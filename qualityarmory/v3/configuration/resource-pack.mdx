@@ -1,0 +1,78 @@
+---
+title: "Resource pack"
+description: "Send the right resource pack to every player"
+icon: "box-archive"
+---
+
+The resource pack gives guns and items their 3D models. Players are asked to download it when they join. Without it, items look like the vanilla item they are based on.
+
+<Info>
+Skins and the attachment models need the new resource pack and Minecraft 1.21.4+. The body armor models need 1.21.2+.
+</Info>
+
+## Options
+
+All options are in the `resourcepack` section of `config.yml`.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Asks players to download the resource pack |
+| `send-on-join.enabled` | `true` | Sends it when a player joins |
+| `send-on-join.delay` | `0.0` | Seconds to wait after joining before sending it |
+| `send-on-join.title` | `false` | Shows a title while it is sent |
+| `kick-if-denied` | `false` | Kicks players who decline it |
+| `invincibility` | `false` | Players can't be hurt while it downloads |
+| `auto-detect-version` | `true` | Sends the pack made for each player's Minecraft version |
+| `override-default` | `false` | Uses your own pack from `default-pack` instead of the built-in one |
+| `default-pack` | | Your pack: one URL, or one URL per version (see below) |
+
+## Which setup do I need?
+
+<Tabs>
+  <Tab title="Built-in pack (recommended)">
+    Keep the defaults. QualityArmory sends its own pack, picking the right one for each version when [ViaVersion](https://www.spigotmc.org/resources/19254/) is installed.
+
+    ```yaml
+    resourcepack:
+      enabled: true
+      auto-detect-version: true
+      override-default: false
+    ```
+  </Tab>
+  <Tab title="One custom pack">
+    Everyone gets the same pack, whatever their version.
+
+    ```yaml
+    resourcepack:
+      enabled: true
+      override-default: true
+      default-pack: 'https://example.com/my-pack.zip'
+    ```
+  </Tab>
+  <Tab title="A custom pack per version">
+    Each player gets the pack of the highest version that is not newer than theirs. Needs [ViaVersion](https://www.spigotmc.org/resources/19254/).
+
+    ```yaml
+    resourcepack:
+      enabled: true
+      override-default: true
+      default-pack:
+        '0': 'https://example.com/fallback.zip'    # required: any other version
+        '19': 'https://example.com/1.19.zip'       # 1.19.x
+        '20': 'https://example.com/1.20.zip'       # 1.20 and 1.20.1
+        '20-2': 'https://example.com/1.20.2.zip'   # 1.20.2 to 1.20.6
+        '21': 'https://example.com/1.21.zip'       # 1.21 and newer
+    ```
+
+    Keys are `"minor"` or `"minor-patch"`, in quotes. The `'0'` key is required: it is used when no other key matches or the version is unknown.
+  </Tab>
+</Tabs>
+
+## Forcing an old item system
+
+If auto-detection does not work for you, set `general.version-override` to `1.8`, `1.13` or `1.14`. Leave it on `none` otherwise.
+
+## Players with problems
+
+- `/qa getResourcepack` sends the download link and stops the prompts, for players who want to install the pack by hand.
+- `/qa sendResourcepack` turns the prompts back on.

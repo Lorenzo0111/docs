@@ -1,0 +1,72 @@
+---
+title: "Introduction"
+description: "Install QualityArmory and find your way around its files"
+icon: "flag"
+---
+
+QualityArmory (QA) adds guns, ammo, armor, grenades and other items to your server. Every item is a small YAML file, so you can change the default ones or create as many new ones as you want. A resource pack gives them their 3D models.
+
+## Installation
+
+<Steps>
+  <Step title="Download the plugin">
+    Get the latest jar from [Modrinth](https://modrinth.com/plugin/qualityarmory) or [Spigot](https://www.spigotmc.org/resources/quality-armory.47561/).
+  </Step>
+  <Step title="Install it">
+    Put the jar in the `plugins` folder of your server. QualityArmory has no required dependencies.
+  </Step>
+  <Step title="Start the server">
+    The plugin creates its folder with the configuration and the default items.
+  </Step>
+  <Step title="Join and accept the resource pack">
+    Players are asked to download the resource pack when they join. Without it, guns look like the vanilla item they are based on. See [Resource pack](/qualityarmory/v2/configuration/resource-pack).
+  </Step>
+</Steps>
+
+## Optional plugins
+
+These plugins are not needed, but QualityArmory uses them when they are installed:
+
+| Plugin | What it adds |
+| --- | --- |
+| [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) | Smoother recoil |
+| [Vault](https://www.spigotmc.org/resources/vault.34315/) | Money for the shop. Needs an economy plugin such as [EssentialsX](https://www.spigotmc.org/resources/9089/) |
+| [ViaVersion](https://www.spigotmc.org/resources/viaversion.19254/) | Sends each player the resource pack made for their Minecraft version |
+| [LightAPI](https://www.spigotmc.org/resources/lightapi.4510/) | Muzzle flashes that light up the area |
+| [Parties](https://www.spigotmc.org/resources/parties-an-advanced-parties-manager.3709/) | Turns off friendly fire between party members |
+| WorldGuard, Towny, Residence, GriefPrevention, Kingdoms | Stop weapons in protected areas. See [Protection](/qualityarmory/v2/configuration/protection) |
+| [MythicMobs](https://mythiccraft.io/) | Mobs that hold and shoot guns. See [MythicMobs](/qualityarmory/v2/integrations/mythicmobs) |
+| [ItemBridge](https://www.spigotmc.org/resources/77080/) | Lets other plugins use QualityArmory items |
+| Citizens, Sentinel | NPCs that use guns |
+
+## The plugin folder
+
+| File or folder | What it contains |
+| --- | --- |
+| `config.yml` | The main settings. See [config.yml](/qualityarmory/v2/configuration/config) |
+| `menu.yml` | The layout of the shop and crafting menus. See [Menus](/qualityarmory/v2/configuration/menus) |
+| `lang/` | The messages, one file per language |
+| `newGuns/` | One file per gun. See [Guns](/qualityarmory/v2/items/guns) |
+| `ammo/` | One file per ammo type. See [Ammo](/qualityarmory/v2/items/ammo) |
+| `armor/` | Helmets and other armor. See [Armor](/qualityarmory/v2/items/armor) |
+| `misc/` | Grenades, medkits, ammo bags and other items. See [Misc items](/qualityarmory/v2/items/misc) |
+| `attachments/` | Variants of existing guns. See [Gun variants](/qualityarmory/v2/items/guns#gun-variants) |
+
+After changing a file, run `/qa reload`.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Commands & permissions" icon="terminal" href="/qualityarmory/v2/commands">
+    Everything players and admins can run
+  </Card>
+  <Card title="Create a gun" icon="gun" href="/qualityarmory/v2/items/guns">
+    Every option of a gun file
+  </Card>
+  <Card title="Configuration" icon="gear" href="/qualityarmory/v2/configuration/config">
+    Tune the plugin for your server
+  </Card>
+  <Card title="Developers" icon="code" href="/qualityarmory/v2/developers/api">
+    Use QualityArmory from your plugin
+  </Card>
+</CardGroup>

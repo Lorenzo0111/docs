@@ -1,0 +1,78 @@
+---
+title: "Protection"
+description: "Stop weapons in areas protected by WorldGuard, Towny, Residence, GriefPrevention and Kingdoms"
+icon: "shield"
+---
+
+QualityArmory can respect protection plugins, so guns, grenades and explosives don't work where those plugins protect an area. Each hook is turned on or off under `compat.hooks` in `config.yml`:
+
+```yaml
+compat:
+  hooks:
+    worldguard: false
+    towny: true
+    residence: true
+    kingdoms: true
+    griefprevention:
+      enabled: true
+      bypass-trust: none
+      protect-players: true
+      protect-entities: true
+      protect-blocks: true
+      protect-explosions: true
+```
+
+| Hook | Default | Protects |
+| --- | --- | --- |
+| `worldguard` | `false` | Regions, with flags. See [WorldGuard](#worldguard) |
+| `towny` | `true` | Towns |
+| `residence` | `true` | Residences |
+| `kingdoms` | `true` | Kingdom land |
+| `griefprevention.enabled` | `true` | Claims. See [GriefPrevention](#griefprevention) |
+
+- A hook is only used if its plugin is installed.
+- Turning a hook on or off needs a server restart.
+- A grenade, smoke grenade, flashbang, incendiary grenade or molotov thrown where explosions are not allowed is disarmed and stays in the player's hand.
+
+## WorldGuard
+
+The hook is off by default. Set `compat.hooks.worldguard: true` to use these region flags:
+
+| Flag | Set to `deny` to |
+| --- | --- |
+| `pvp` | Stop weapons from hurting players, mobs and other entities |
+| `other-explosion` | Stop grenades, rockets and other explosions |
+| `block-break` | Stop bullets from breaking blocks |
+
+A flag that is not set counts as allowed. Flags are resolved like WorldGuard does: region priority, parent regions, region groups and `__global__` all apply. For example, a `pvp allow` arena with a higher priority works inside a `pvp deny` spawn.
+
+
+## GriefPrevention
+
+By default weapons are blocked inside every claim for everyone, the claim owner included. Change it in the `compat.hooks.griefprevention` section:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Turns the hook on or off. Needs a restart |
+| `bypass-trust` | `none` | The trust a player needs in a claim to use weapons freely. See below |
+| `protect-players` | `true` | Weapons can't hurt players inside claims |
+| `protect-entities` | `true` | Weapons can't hurt mobs and other entities. A player riding an entity is covered by `protect-players` |
+| `protect-blocks` | `true` | Bullets can't break blocks |
+| `protect-explosions` | `true` | No grenades, rockets or other explosions |
+
+### bypass-trust
+
+| Value | Who can use weapons in the claim |
+| --- | --- |
+| `none` | Nobody |
+| `access` | Players with `/accesstrust`, `/containertrust` or `/trust` |
+| `container` | Players with `/containertrust` or `/trust` |
+| `build` | Players with `/trust` |
+| `manage` | Players with `/permissiontrust` only |
+| `owner` | Only the owner |
+
+Unless the value is `none`, the claim owner and admins in `/ignoreclaims` mode are always let through.
+
+<Note>
+In 2.x the hook was `hooks.GriefPrevention`, either `true`/`false` or a section with `Enabled`, `BypassTrust`, `ProtectPlayers`... Both forms are converted to the new section automatically.
+</Note>

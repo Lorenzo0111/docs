@@ -1,0 +1,144 @@
+---
+title: "API"
+description: "Read and give QualityArmory items, manage ammo and listen to weapon events"
+icon: "code"
+---
+
+The API is the `me.zombie_striker.qg.api.QualityArmory` class: every method is static. Add the plugin to your project first, see [Dependency](/qualityarmory/v2/developers/dependency).
+
+```java
+ItemStack held = player.getInventory().getItemInMainHand();
+if (QualityArmory.isGun(held)) {
+    Gun gun = QualityArmory.getGun(held);
+    player.sendMessage("You are holding " + gun.getDisplayName());
+}
+```
+
+## Events
+
+All events are in `me.zombie_striker.qg.api`.
+
+| Event | Called when | Cancellable |
+| --- | --- | --- |
+| `QAWeaponPrepareShootEvent` | A player is about to shoot | Yes |
+| `QAWeaponDamageEntityEvent` | A weapon damages an entity. The damage can be changed | Yes |
+| `QAWeaponDamageBlockEvent` | A bullet hits a block | Yes |
+| `QAHeadShotEvent` | A bullet hits the head of an entity | Yes |
+| `QAProjectileExplodeEvent` | A rocket or other projectile explodes | Yes |
+| `QAThrowableExplodeEvent` | A grenade or other throwable explodes | Yes |
+| `QAGunGiveEvent` | A gun is given, bought or crafted | Yes |
+| `QACustomItemInteractEvent` | A player uses a QualityArmory item | Yes |
+| `WeaponInteractEvent` | A player shoots, aims or reloads | No |
+
+```java
+@EventHandler
+public void onDamage(QAWeaponDamageEntityEvent event) {
+    if (event.getDamaged() instanceof Villager) {
+        event.setCancelled(true);
+    }
+}
+```
+
+## Finding items
+
+| Method | Returns |
+| --- | --- |
+| `getCustomItem(ItemStack)` | The QualityArmory item of a stack (gun, ammo, armor or misc), or `null` |
+| `getGun(ItemStack)` / `getAmmo(ItemStack)` / `getArmor(ItemStack)` / `getMisc(ItemStack)` | The item of that type, or `null` |
+| `getCustomItemByName(String)` | Any item by its `name`, or `null` |
+| `getGunByName(String)` / `getAmmoByName(String)` / `getArmorByName(String)` / `getMiscByName(String)` | An item of that type by its `name`, or `null` |
+| `getCustomItem(Material, int id, int variant)` | The item with that look, or `null` |
+| `getGunInHand(HumanEntity)` | The gun held or aimed with, or `null` |
+| `getGuns()` / `getAmmo()` / `getArmor()` / `getMisc()` | An `Iterator` over all the items of that type |
+| `getCustomItems()` / `getCustomItemsAsList()` | All the items |
+
+## Checking items
+
+| Method | Returns `true` if the stack is |
+| --- | --- |
+| `isCustomItem(ItemStack)` | Any QualityArmory item, or an item registered by an addon |
+| `isGun(ItemStack)` | A gun |
+| `isAmmo(ItemStack)` | Ammo |
+| `isArmor(ItemStack)` | Armor |
+| `isMisc(ItemStack)` | A misc item |
+| `isAmmoBag(ItemStack)` | An ammo bag |
+| `isIronSights(ItemStack)` | The item shown while aiming |
+
+## Creating item stacks
+
+| Method | Description |
+| --- | --- |
+| `getCustomItemAsItemStack(String name)` | A new stack of the item with that name |
+| `getCustomItemAsItemStack(CustomBaseObject)` | A new stack of the item, or `null` |
+| `giveOrDrop(HumanEntity, ItemStack)` | Gives the stack, or drops it if the inventory is full |
+
+## Ammo
+
+| Method | Description |
+| --- | --- |
+| `getAmmoInInventory(Player, Ammo)` | The ammo of that type the player has, ammo bags included. `99999` in creative |
+| `getAmmoInInventory(Player, Ammo, boolean ignoreBag)` | The same, without ammo bags if `ignoreBag` is `true` |
+| `getAmmoInBag(Player, Ammo)` | The ammo of that type in the player's ammo bags |
+| `addAmmoToInventory(Player, Ammo, int)` | Adds ammo. Returns `false` if it didn't all fit |
+| `removeAmmoFromInventory(Player, Ammo, int)` | Removes ammo, from the inventory first and then from bags. Returns `false` if the player didn't have enough. Does nothing in creative |
+| `getBulletsInHand(Player)` | The bullets in the held gun |
+
+## Players
+
+| Method | Description |
+| --- | --- |
+| `sendResourcepack(Player, boolean warning)` | Sends the resource pack after `SecondsTillRPIsSent`. `warning` also sends the warning messages |
+| `sendHotbarGunAmmoCount(Player, CustomBaseObject gun, ItemStack, boolean reloading)` | Shows the ammo message above the hotbar |
+| `sendHotbarGunAmmoCount(..., int current, int max)` | The same, with your own numbers. Useful for custom reload handlers |
+| `isOverLimitForPrimaryWeapons(Gun, Player)` | Whether the player is at the [weapon limit](/qualityarmory/v2/configuration/config#weapon-limiter) for that kind of weapon |
+
+## Protection
+
+| Method | Description |
+| --- | --- |
+| `allowGunsInRegion(Location)` | Whether protection plugins allow weapons there |
+| `allowGunsInRegion(Location, Entity source, Entity target)` | The same, knowing who shoots and who would be hit. Either can be `null`. Used for checks such as GriefPrevention trust. Added in 2.2.2 |
+
+### Making NPCs damageable
+
+When `bulletsPassThroughNPCs` is on, bullets ignore protected NPCs. Mark an NPC as not protected to let bullets damage it. The bullet then keeps going, so players can't use it as cover.
+
+<Tabs>
+  <Tab title="Citizens">
+    Citizens NPCs are protected by default. Turn it off on the NPC:
+
+    ```java
+    npc.setProtected(false);
+    ```
+  </Tab>
+  <Tab title="Other NPCs">
+    For entities with the `NPC` metadata that are not Citizens NPCs, set `QA_Protected` to `false`:
+
+    ```java
+    entity.setMetadata("QA_Protected", new FixedMetadataValue(plugin, false));
+    ```
+
+    Metadata is not saved: set it again each time the entity spawns or loads. It is ignored for Citizens NPCs.
+  </Tab>
+</Tabs>
+
+Added in 2.2.2.
+
+## Creating guns from code
+
+| Method | Description |
+| --- | --- |
+| `createAndLoadNewGun(name, displayname, Material, id, WeaponType, WeaponSounds, hasIronSights, ammotype, damage, maxBullets, cost)` | Writes a gun file in `newGuns` and loads it. Returns its `GunYML` |
+| `createNewGunYML(...)` | The same, without saving or loading it. Call the methods of the returned `GunYML` to save it |
+
+## Addons and models
+
+If your plugin adds its own items to the resource pack, reserve their slots so QualityArmory doesn't use them:
+
+| Method | Description |
+| --- | --- |
+| `registerNewUsedExpansionItem(Material, int id)` | Reserves a material and id, variant `0` |
+| `registerNewUsedExpansionItem(Material, int id, int variant)` | Reserves a material, id and variant |
+| `registerNewUsedExpansionItem(MaterialStorage)` | The same, with a `MaterialStorage` |
+| `findSafeSpot(Material, int start, boolean findHighest, boolean allowPockets)` | Finds an unused id for a material |
+| `findSafeSpotVariant(Material, int id, boolean findHighest)` | Finds an unused variant |

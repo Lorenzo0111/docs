@@ -1,0 +1,249 @@
+---
+title: "API"
+description: "Read and give QualityArmory items, listen to weapon events and add your own attachments"
+icon: "code"
+---
+
+There are two ways to use the API. Add the plugin to your project first, see [Dependency](/qualityarmory/v3/developers/dependency).
+
+<Tabs>
+  <Tab title="Service (new in 3.0)">
+    `IQualityArmoryAPI` is registered in the Bukkit services manager. It has the methods most plugins need, with clear names and `@Nullable` annotations.
+
+    ```java
+    IQualityArmoryAPI api = Bukkit.getServicesManager().load(IQualityArmoryAPI.class);
+
+    Gun gun = api.getGunInHand(player);
+    if (gun != null) {
+        player.sendMessage("You are holding " + gun.getDisplayName());
+    }
+    ```
+  </Tab>
+  <Tab title="Static methods">
+    The static methods of `me.zombie_striker.qg.api.QualityArmory` from 2.x still work, and have more advanced options. They are listed below the service.
+
+    ```java
+    ItemStack held = player.getInventory().getItemInMainHand();
+    if (QualityArmory.isGun(held)) {
+        Gun gun = QualityArmory.getGun(held);
+        player.sendMessage("You are holding " + gun.getDisplayName());
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## The service
+
+| Method | Description |
+| --- | --- |
+| `getGuns()` / `getAmmo()` / `getArmor()` / `getMisc()` | All loaded items of that type. Guns include attachments |
+| `isCustomItem(ItemStack)` | Whether the stack is a QualityArmory item, or one of an addon |
+| `getCustomItem(ItemStack)` / `getCustomItem(String name)` | Any item, or `null` |
+| `getGun(ItemStack)` / `getGun(String name)` | A gun, or `null` |
+| `getGunInHand(Player)` | The gun held or aimed with, or `null` |
+| `createItemStack(CustomBaseObject)` | A new stack of the item |
+| `getAmmoInInventory(Player, Ammo)` | The ammo of that type the player has, ammo bags included |
+| `addAmmo(Player, Ammo, int)` | Gives ammo. What doesn't fit is dropped |
+| `removeAmmo(Player, Ammo, int)` | Removes ammo. Returns `false` if the player didn't have enough |
+| `areGunsAllowed(Location, Entity source, Entity target)` | Whether protection plugins allow guns there. `source` and `target` can be `null` |
+| `reserveItemSlot(MaterialStorage)` | Keeps QualityArmory from using a model slot. See [Addons and models](#addons-and-models) |
+
+## Events
+
+All events are in `me.zombie_striker.qg.api`.
+
+| Event | Called when | Cancellable |
+| --- | --- | --- |
+| `QAWeaponPrepareShootEvent` | A player is about to shoot | Yes |
+| `QAWeaponDamageEntityEvent` | A weapon damages an entity. The damage can be changed, and `getHitZone()` says where it was hit (`HEAD`, `CHEST`, `ARMS`, `LEGS` or `FEET`) | Yes |
+| `QAWeaponDamageBlockEvent` | A bullet hits a block | Yes |
+| `QAHeadShotEvent` | A bullet hits the head of an entity | Yes |
+| `QAProjectileExplodeEvent` | A rocket or other projectile explodes | Yes |
+| `QAThrowableExplodeEvent` | A grenade or other throwable explodes | Yes |
+| `QAGunGiveEvent` | A gun is given, bought or crafted | Yes |
+| `QACustomItemInteractEvent` | A player uses a QualityArmory item | Yes |
+| `WeaponInteractEvent` | A player shoots, aims or reloads | No |
+| `AttachmentChangeEvent` | A player is about to attach, replace or remove an attachment. New in 3.0 | Yes |
+| `FireModeChangeEvent` | A player is about to switch the [fire mode](/qualityarmory/v3/gameplay/gun-handling#fire-modes) of a gun. New in 3.0 | Yes |
+
+```java
+@EventHandler
+public void onDamage(QAWeaponDamageEntityEvent event) {
+    if (event.getDamaged() instanceof Villager) {
+        event.setCancelled(true);
+    }
+}
+```
+
+```java
+@EventHandler
+public void onAttach(AttachmentChangeEvent event) {
+    // getPrevious() is null when the slot was empty, getAttachment() when it is emptied
+    if (event.getAttachment() != null && event.getAttachment().getName().equals("suppressor")
+            && !event.getPlayer().hasPermission("myplugin.suppressor")) {
+        event.setCancelled(true);
+    }
+}
+```
+
+## Static methods
+
+### Finding items
+
+| Method | Returns |
+| --- | --- |
+| `getCustomItem(ItemStack)` | The QualityArmory item of a stack (gun, ammo, armor or misc), or `null` |
+| `getGun(ItemStack)` / `getAmmo(ItemStack)` / `getArmor(ItemStack)` / `getMisc(ItemStack)` | The item of that type, or `null` |
+| `getCustomItemByName(String)` | Any item by its `name`, or `null` |
+| `getGunByName(String)` / `getAmmoByName(String)` / `getArmorByName(String)` / `getMiscByName(String)` | An item of that type by its `name`, or `null` |
+| `getCustomItem(Material, int id, int variant)` | The item with that look, or `null` |
+| `getGunInHand(HumanEntity)` | The gun held or aimed with, or `null` |
+| `getGuns()` / `getAmmo()` / `getArmor()` / `getMisc()` | An `Iterator` over all the items of that type |
+| `getCustomItems()` / `getCustomItemsAsList()` | All the items |
+
+### Checking items
+
+| Method | Returns `true` if the stack is |
+| --- | --- |
+| `isCustomItem(ItemStack)` | Any QualityArmory item, or an item registered by an addon |
+| `isGun(ItemStack)` | A gun |
+| `isAmmo(ItemStack)` | Ammo |
+| `isArmor(ItemStack)` | Armor |
+| `isMisc(ItemStack)` | A misc item |
+| `isAmmoBag(ItemStack)` | An ammo bag |
+| `isIronSights(ItemStack)` | The item shown while aiming |
+
+### Creating item stacks
+
+| Method | Description |
+| --- | --- |
+| `getCustomItemAsItemStack(String name)` | A new stack of the item with that name |
+| `getCustomItemAsItemStack(CustomBaseObject)` | A new stack of the item, or `null` |
+| `giveOrDrop(HumanEntity, ItemStack)` | Gives the stack, or drops it if the inventory is full |
+
+### Ammo
+
+| Method | Description |
+| --- | --- |
+| `getAmmoInInventory(Player, Ammo)` | The ammo of that type the player has, ammo bags included. `99999` in creative |
+| `getAmmoInInventory(Player, Ammo, boolean ignoreBag)` | The same, without ammo bags if `ignoreBag` is `true` |
+| `getAmmoInBag(Player, Ammo)` | The ammo of that type in the player's ammo bags |
+| `addAmmoToInventory(Player, Ammo, int)` | Adds ammo. Returns `false` if it didn't all fit |
+| `removeAmmoFromInventory(Player, Ammo, int)` | Removes ammo, from the inventory first and then from bags. Returns `false` if the player didn't have enough. Does nothing in creative |
+| `getBulletsInHand(Player)` | The bullets in the held gun |
+
+### Players
+
+| Method | Description |
+| --- | --- |
+| `sendResourcepack(Player, boolean warning)` | Sends the resource pack after `resourcepack.seconds-till-sent`. `warning` also sends the warning messages |
+| `sendHotbarGunAmmoCount(Player, CustomBaseObject gun, ItemStack, boolean reloading)` | Shows the ammo message above the hotbar |
+| `sendHotbarGunAmmoCount(..., int current, int max)` | The same, with your own numbers. Useful for custom reload handlers |
+| `isOverLimitForPrimaryWeapons(Gun, Player)` | Whether the player is at the [weapon limit](/qualityarmory/v3/configuration/config#limiter) for that kind of weapon |
+
+### Protection
+
+| Method | Description |
+| --- | --- |
+| `allowGunsInRegion(Location)` | Whether protection plugins allow weapons there |
+| `allowGunsInRegion(Location, Entity source, Entity target)` | The same, knowing who shoots and who would be hit. Either can be `null`. Used for checks such as GriefPrevention trust |
+
+## Making NPCs damageable
+
+When `weapons.bullets-pass-through-npcs` is on, bullets ignore protected NPCs. Mark an NPC as not protected to let bullets damage it. The bullet then keeps going, so players can't use it as cover.
+
+<Tabs>
+  <Tab title="Citizens">
+    Citizens NPCs are protected by default. Turn it off on the NPC:
+
+    ```java
+    npc.setProtected(false);
+    ```
+  </Tab>
+  <Tab title="Other NPCs">
+    For entities with the `NPC` metadata that are not Citizens NPCs, set `QA_Protected` to `false`:
+
+    ```java
+    entity.setMetadata("QA_Protected", new FixedMetadataValue(plugin, false));
+    ```
+
+    Metadata is not saved: set it again each time the entity spawns or loads. It is ignored for Citizens NPCs.
+  </Tab>
+</Tabs>
+
+
+## Creating guns from code
+
+| Method | Description |
+| --- | --- |
+| `createAndLoadNewGun(name, displayname, Material, id, WeaponType, WeaponSounds, hasIronSights, ammotype, damage, maxBullets, cost)` | Writes a gun file in `newGuns` and loads it. Returns its `GunYML` |
+| `createNewGunYML(...)` | The same, without saving or loading it. Call the methods of the returned `GunYML` to save it |
+
+## Addons and models
+
+If your plugin adds its own items to the resource pack, reserve their slots so QualityArmory doesn't use them:
+
+| Method | Description |
+| --- | --- |
+| `registerNewUsedExpansionItem(Material, int id)` | Reserves a material and id, variant `0` |
+| `registerNewUsedExpansionItem(Material, int id, int variant)` | Reserves a material, id and variant |
+| `registerNewUsedExpansionItem(MaterialStorage)` | The same, with a `MaterialStorage` |
+| `findSafeSpot(Material, int start, boolean findHighest, boolean allowPockets)` | Finds an unused id for a material |
+| `findSafeSpotVariant(Material, int id, boolean findHighest)` | Finds an unused variant |
+
+## Attachments
+
+Addons can add their own attachment types, slots and gun parts.
+
+### Attachment types
+
+Extend `me.zombie_striker.qg.attachments.Attachment` and register it under the name used as `type` in the files. The stats in `modifiers` are applied for you; override only what else it does.
+
+```java
+public class GlowAttachment extends Attachment {
+    private final int seconds;
+
+    public GlowAttachment(AttachmentSettings settings) {
+        super(settings);
+        // Reads "options.seconds" from the attachment file
+        this.seconds = settings.getOption("seconds", 5);
+    }
+
+    @Override
+    public void onKill(Player player, Gun gun, Entity killed) {
+        player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, seconds * 20, 0));
+    }
+}
+
+// In onLoad: QualityArmory reads the attachment files when it enables
+AttachmentTypes.add("glow", GlowAttachment::new);
+```
+
+| Method to override | Called |
+| --- | --- |
+| `customize(Gun)` | To change what isn't a stat on a copy of the gun, such as its sounds |
+| `addDetails(List<String> lore)` | To add lines to the lore of the attachment |
+| `onKill(Player, Gun, Entity)` | When the gun kills something |
+| `ticksWhileHeld()` and `onHeld(Player, Gun)` | Every few ticks while the gun is held, if `ticksWhileHeld()` returns `true` |
+
+### Slots
+
+Register slots in `onLoad` too, with `depend: [QualityArmory]` in your `plugin.yml`.
+
+```java
+AttachmentSlot STOCK = AttachmentSlot.register("stock", messages -> "Stock");
+AttachmentSlot.setDefaults(WeaponType.RIFLE, AttachmentSlot.SIGHT, AttachmentSlot.BARREL, STOCK);
+```
+
+`registerCosmetic` adds a slot that every gun has, like `skin`. Guns can also list the new slot in `attachment-slots`.
+
+### Other gun parts
+
+What a gun is customized with is stored on the item as a `GunLoadout`, a value per key (for example `sight=acog;mode=auto`). Register a `GunPartResolver` for a new key to change guns in any way: it returns a `GunPart`, which can change stats with `getModifiers()`, change the gun with `apply(Gun)` and add lore with `describe`.
+
+```java
+GunLoadout.registerResolver("upgrade", (gun, value) -> MyUpgrades.get(value));
+```
+
+Use `GunLoadout.read(item)` to read a loadout, `with(key, value)` to change it and `GunItems.setLoadout` to save it on the item.
+

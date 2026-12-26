@@ -1,0 +1,123 @@
+---
+title: "Vehicle types"
+description: "How each type of vehicle moves, and the extra options of drills, tractors, submarines and hovercrafts"
+icon: "shapes"
+---
+
+The `vehicle_type` of a vehicle file sets how it moves. Every type uses the options of [Creating a vehicle](/qualityarmoryvehicles/v2-7/vehicles/creating-vehicle). Some have their own section too.
+
+| Type | Moves |
+| --- | --- |
+| `Car` | On the ground, with [driving physics](/qualityarmoryvehicles/v2-7/features/driving) |
+| `Boat` | On water |
+| `Plane` | Takes off with speed, and flies |
+| `Helicopter` | Goes straight up and down |
+| `Train` | On rails. Can follow [tracks](/qualityarmoryvehicles/v2-7/vehicles/trains) on its own |
+| `Drill` | Bores tunnels. See [Drill](#drill) |
+| `Tractor` | Plows, plants and harvests. See [Tractor](#tractor) |
+| `Submarine` | Under water. See [Submarine](#submarine) |
+| `Hovercraft` | Glides over ground and water. See [Hovercraft](#hovercraft) |
+| `Carriage` | Pulled by animals. See [Carriages](/qualityarmoryvehicles/v2-7/vehicles/carriages) |
+
+## Drill
+
+The Tunnel Drill bores a tunnel while the driver drives forward. Harder blocks take longer, and the driver looks up or down to dig a ramp. The blocks go to the trunk, or drop when it is full.
+
+Drills need a driver and fuel, and respect protection plugins. They never break containers, bedrock, blocks harder than `drills.maxHardness` or the blocks in `drills.blacklistedBlocks` of the [config](/qualityarmoryvehicles/v2-7/configuration#drills).
+
+```yaml
+vehicle_type: Drill
+drill:
+  power: 1.2
+  front: 2
+  length: 1.5
+  radius: 1.5
+  fuelPerBlock: 2
+  tool: DIAMOND_PICKAXE
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `drill.power` | `1.2` | How fast it breaks blocks |
+| `drill.front` | `2` | How far in front of the vehicle the bit is |
+| `drill.length` | `1.5` | How long the bit is |
+| `drill.radius` | `1.5` | The radius of the tunnel. At least `0.5` |
+| `drill.height` | `radius × 2`, rounded | The height of the tunnel |
+| `drill.fuelPerBlock` | `2` | Fuel used for each block |
+| `drill.tool` | `DIAMOND_PICKAXE` | The tool used for the drops of the blocks |
+
+Its bit is a [`Drill` attachment](/qualityarmoryvehicles/v2-7/vehicles/attachments#drill) that spins while digging.
+
+## Tractor
+
+The tractor works a row of fields with the implement on its back. Press <kbd>F</kbd> to switch its mode:
+
+| Mode | Does |
+| --- | --- |
+| Farm | Harvests every ripe crop, plants it again, and sows the seeds of its trunk |
+| Plow | Turns the ground into farmland |
+| Raised | Lifts the implement and does nothing |
+
+```yaml
+vehicle_type: Tractor
+tractor:
+  width: 5
+  reach: 2.5
+  requireSeeds: true
+InputManager:
+  keys:
+    F: TRACTOR_TOOL
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `tractor.width` | `5` | How wide the row is, in blocks |
+| `tractor.reach` | `2.5` | How far behind the tractor the implement works |
+| `tractor.requireSeeds` | `true` | Plants with the seeds of the trunk. When `false`, it plants for free. Drivers in creative plant for free when `bypassCoalInCreative` is on |
+
+Its implement is an [`Implement` attachment](/qualityarmoryvehicles/v2-7/vehicles/attachments#implement).
+
+## Submarine
+
+The submarine dives where the driver looks, and <kbd>Space</kbd> uses its ballast tanks. Everyone inside breathes its oxygen until it runs out. Left click launches a guided torpedo, using the TNT in its trunk. Torpedoes only work under water.
+
+```yaml
+vehicle_type: Submarine
+submarine:
+  waterline: 1.5
+  verticalSpeed: 0.2
+  oxygen: 180
+  lights: true
+InputManager:
+  keys:
+    LMB: TORPEDO
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `submarine.waterline` | `1.5` | How high above the driver seat the cabin is. The submarine is under water when the water reaches it |
+| `submarine.verticalSpeed` | `0.2` | How fast it goes up and down |
+| `submarine.oxygen` | `180` | Seconds of air for the crew |
+| `submarine.lights` | `true` | Lights up the water around it |
+
+Its propeller is a [`Rotor` attachment](/qualityarmoryvehicles/v2-7/vehicles/attachments#rotor).
+
+<Note>
+On old Minecraft versions, players are forced out of vehicles under water, so submarines can't dive.
+</Note>
+
+## Hovercraft
+
+The hovercraft glides over the ground and the water on a cushion of air. It has almost no grip, so it keeps sliding through turns.
+
+```yaml
+vehicle_type: Hovercraft
+hovercraft:
+  height: 0.2
+  grip: 0.055
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `hovercraft.height` | `0.2` | How high it floats |
+| `hovercraft.grip` | `0.055` | How fast it follows where it points, from `0` to `1`. Higher feels more like a car |

@@ -1,0 +1,77 @@
+---
+title: "What's new in 2.7"
+description: "The new vehicles, driving, garage, stations, races and editor of QualityArmoryVehicles 2.7"
+icon: "sparkles"
+---
+
+<Warning>
+2.7 is in beta, on the `feat/big-update` branch. Back up your plugin folder before updating.
+</Warning>
+
+## New features
+
+<CardGroup cols={2}>
+  <Card title="New vehicles" icon="shapes" href="/qualityarmoryvehicles/v2-7/vehicles/vehicle-types">
+    A tunnel drill, a tractor that farms, a submarine with torpedoes and a hovercraft.
+  </Card>
+  <Card title="Driving physics" icon="gauge-high" href="/qualityarmoryvehicles/v2-7/features/driving">
+    Gears, grip on each ground, slopes, crashes, drifting and a driving HUD.
+  </Card>
+  <Card title="Garage and storage" icon="warehouse" href="/qualityarmoryvehicles/v2-7/features/garage">
+    Every vehicle keeps its own health, fuel and trunk. Saved in SQLite or MySQL.
+  </Card>
+  <Card title="Upgrades, paint and plates" icon="paintbrush" href="/qualityarmoryvehicles/v2-7/features/customization">
+    Tune five parts, paint any color with liveries, and write a license plate.
+  </Card>
+  <Card title="Fuel pumps and mechanics" icon="gas-pump" href="/qualityarmoryvehicles/v2-7/features/stations">
+    Stations run by the server or owned by players.
+  </Card>
+  <Card title="Races" icon="flag-checkered" href="/qualityarmoryvehicles/v2-7/features/races">
+    Checkpoints, laps, a starting grid, best times and prizes.
+  </Card>
+  <Card title="Vehicle editor" icon="pen-to-square" href="/qualityarmoryvehicles/v2-7/features/editor">
+    Place seats, hitboxes and attachments on the vehicle itself.
+  </Card>
+  <Card title="Controls" icon="keyboard" href="/qualityarmoryvehicles/v2-7/vehicles/creating-vehicle#controls">
+    Choose what every key does, for each vehicle.
+  </Card>
+</CardGroup>
+
+## Other changes
+
+- On 1.19.4+ vehicles are drawn with display entities, so they turn, lean and climb smoothly.
+- On 1.21.6+ the third person camera stays outside big vehicles. On 1.21+ vehicles climb blocks without jumping.
+- Redesigned menus. With the 1.21.4+ resource pack they have their own background and icons.
+- The shop shows the stats of each vehicle.
+- New `fuelCapacity` option. The tank is refilled as soon as a fuel item fits.
+- New `/qav getresourcepack installed` for players who installed the pack on their own.
+- New attachment types: `Rotor`, `Drill` and `Implement`. New inputs: `TORPEDO` and `TRACTOR_TOOL`.
+- Drills need a driver and fuel, respect protection plugins, and don't break containers, bedrock or blacklisted blocks.
+
+## Fixes
+
+- Vehicles no longer lose their direction after a restart.
+- Vehicles no longer drive through blocks placed or removed in the last 5 minutes, or collide with blocks already broken.
+- Vehicles keep working after their chunk is unloaded, and crashes don't leave armor stands behind.
+- Fixed errors with vehicles that have no owner.
+
+## Updating from 2.6
+
+<Steps>
+  <Step title="Back up">
+    Copy the `QualityArmoryVehicles2` folder.
+  </Step>
+  <Step title="Replace the jar">
+    Your config, vehicles and garages are kept. Garages and spawned vehicles are imported into the new database the first time the server starts.
+  </Step>
+  <Step title="Update the resource pack">
+    The new vehicles, the HUD, the menus, paint and plates need the 2.7 pack. If you use your own pack, merge the new models into it.
+  </Step>
+  <Step title="Check the changed defaults">
+    `enable_FuelCarsWhenSpawnedFromGarage` is now `false`, because vehicles keep their fuel, and vehicles from the garage keep their health. Cars drive with physics: set `driving.physics: false` to keep the old driving.
+  </Step>
+</Steps>
+
+<Note>
+**For developers:** use `VehicleEntity#getDriver()` and `setDriver(Entity)` instead of the passengers of the driver seat. See the [API](/qualityarmoryvehicles/v2-7/developers/api#drivers-and-vehicle-state).
+</Note>

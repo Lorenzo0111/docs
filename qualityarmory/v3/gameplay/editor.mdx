@@ -1,0 +1,57 @@
+---
+title: "Item editor"
+description: "Create and change guns, ammo and armor from a menu, and test them right away"
+icon: "pen-to-square"
+---
+
+The item editor lets you change guns, ammo and armor without opening their files or reloading the server. Open it with `/qa editor` (permission `qualityarmory.editor`).
+
+## Choosing an item
+
+The first menu has a tab for **Guns**, **Ammo** and **Armor**.
+
+| Click | Does |
+| --- | --- |
+| Left click | Edits the item |
+| Right click | Creates a copy. Write its name in the chat, with only letters, numbers and `_`. The copy uses the same model |
+
+<Note>
+Only items that come from a file of QualityArmory can be edited. Items added by other plugins show "This item doesn't come from a file of QualityArmory".
+</Note>
+
+## Changing values
+
+Each setting is a button in the menu. Its lore shows the current value, the value before your changes and how to change it:
+
+| Kind | How to change it |
+| --- | --- |
+| Number | <kbd>Click</kbd> adds a step, <kbd>Right click</kbd> removes it, <kbd>Shift</kbd> uses a bigger step, <kbd>Q</kbd> writes it in the chat |
+| Yes or no | <kbd>Click</kbd> switches it |
+| Choice | <kbd>Click</kbd> next, <kbd>Right click</kbd> previous, <kbd>Q</kbd> writes it in the chat |
+| Text | <kbd>Click</kbd> writes it in the chat |
+| List | <kbd>Click</kbd> writes it in the chat, with a separator between values. <kbd>Right click</kbd> removes the last one |
+
+On any setting, <kbd>Ctrl</kbd> + <kbd>Q</kbd> goes back to the default value. When writing in the chat, write `cancel` to go back without changing anything. Values that would break the item are refused.
+
+| Button | Does |
+| --- | --- |
+| **Undo** | Undoes the last change |
+| **Save** | Writes the file and updates the item for everyone |
+| **Back** | Leaves without saving |
+
+## Testing
+
+You don't have to save to try your changes:
+
+<CardGroup cols={2}>
+  <Card title="Test gun" icon="gun">
+    Gives you a copy of the gun with your changes. It follows them as you make them, and only it has them. Shoot with it, then run `/qa editor` to continue.
+  </Card>
+  <Card title="Test range" icon="bullseye">
+    Places targets where you look, or removes them. Targets never die and show the damage of each hit, the damage per second and their distance. Headshots are marked with ☠.
+  </Card>
+</CardGroup>
+
+## Edited files and updates
+
+When QualityArmory updates, it also updates its default item files. Files you saved with the editor are left as they are, so your changes are never lost.

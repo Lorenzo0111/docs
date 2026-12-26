@@ -1,0 +1,32 @@
+---
+title: "Ammo"
+description: "Every option of an ammo file"
+icon: "circle-dot"
+---
+
+Ammo types are the files in the `ammo` folder. Guns use them with `ammotype`. They also use the [options of every item](/qualityarmory/v2/items/overview#options-of-every-item).
+
+```yaml ammo/556.yml
+name: "556"
+displayname: "&f5.56 NATO"
+material: DIAMOND_AXE
+id: 14
+maxItemStack: 50
+craftingReturnAmount: 4
+price: 1
+craftingRequirements:
+  - IRON_INGOT,0,1
+  - GUNPOWDER,0,1
+```
+
+| Option | Description |
+| --- | --- |
+| `maxItemStack` | How many fit in one stack |
+| `craftingReturnAmount` | How many one craft gives |
+| `piercingSeverity` | Multiplies the damage of the gun |
+| `skull_owner` | With `material: PLAYER_HEAD`, the player whose head it shows |
+| `skull_owner_custom_url` | With `material: PLAYER_HEAD`, a Base64 texture for the head |
+
+<Tip>
+`/qa createNewAmmo <name>` creates an ammo file that looks like the item in your hand.
+</Tip>

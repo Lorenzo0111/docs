@@ -1,0 +1,66 @@
+---
+title: "Fuel pumps and mechanics"
+description: "Stations that sell fuel and repairs, run by the server or by players"
+icon: "gas-pump"
+---
+
+Stations sell fuel by the litre and repairs by the percentage of health. There are two kinds:
+
+| Station | Sells | Stock is refilled with |
+| --- | --- | --- |
+| Fuel pump | Litres of fuel | Any fuel item |
+| Mechanic | 1% of health at a time | Iron ingots (5%) and iron blocks (45%) |
+
+A station is two blocks high. With the resource pack it has its own model, otherwise it is made of blocks.
+
+Stations need Vault for the prices. Turn them off with `stations.enabled: false`.
+
+## Using a station
+
+<Steps>
+  <Step title="Park next to it">
+    Stop your vehicle within 8 blocks of the station (`stations.range`).
+  </Step>
+  <Step title="Right click the station">
+    Choose how much to buy. The vehicle is filled or repaired a unit at a time, and each unit is paid when it is delivered.
+  </Step>
+</Steps>
+
+If the vehicle drives away, or the station runs out of stock, the sale stops. Players need `qualityarmoryvehicles.station.use`.
+
+<Note>
+One litre is 400 ticks of fuel. The default tank, `fuelCapacity: 24000`, holds 60 litres.
+</Note>
+
+## Server stations
+
+Admins with `qualityarmoryvehicles.station.admin` place stations that belong to the server. They never run out of stock, and start with the default price.
+
+| Command | Description |
+| --- | --- |
+| `/qav station create <fuel\|mechanic>` | Places a station on the block you look at |
+| `/qav station remove` | Removes the station you look at |
+| `/qav station list` | Lists every station, with its position and owner |
+| `/qav station give <player> <fuel\|mechanic>` | Gives a station item that the player can place |
+
+## Player stations
+
+Players with `qualityarmoryvehicles.station.buy` can buy their own station with `/qav station buy <fuel|mechanic>`, and place it like a block. The owner right clicks it to manage it:
+
+- **Price**: what customers pay per litre or per percent, from 0 to `stations.maxPrice`
+- **Stock**: click fuel or iron in your inventory to add it, up to `stations.maxStock` units
+- **Earnings**: click to withdraw the money customers paid
+- **Remove**: removes the station. The stock is lost and the earnings are paid out
+
+## Settings
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `stations.enabled` | `true` | Turns stations on |
+| `stations.range` | `8` | How far from the station a vehicle can be |
+| `stations.fuel.price` | `2` | Default price of a litre |
+| `stations.fuel.cost` | `5000` | Price of a fuel pump in `/qav station buy`. `-1` can't be bought |
+| `stations.mechanic.price` | `10` | Default price of 1% of health |
+| `stations.mechanic.cost` | `7500` | Price of a mechanic in `/qav station buy`. `-1` can't be bought |
+| `stations.maxStock` | `10000` | The most units a player station can hold |
+| `stations.maxPrice` | `100` | The highest price owners can choose |
